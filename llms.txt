@@ -6,7 +6,9 @@
 
 https://smartrealm.vercel.app/
 https://smartrealm.vercel.app/services
+https://smartrealm.vercel.app/tutorials/
 https://smartrealm.vercel.app/tutorials/film/
+https://smartrealm.vercel.app/tutorials/games/
 https://smartrealm.vercel.app/tutorials/ai-tools/
 https://smartrealm.vercel.app/tutorials/claude-codex/
 https://smartrealm.vercel.app/tutorials/social-scheduler/
@@ -16,3 +18,4 @@ https://smartrealm.vercel.app/tutorials/macao-cartoon-5-steps/
 https://smartrealm.vercel.app/tutorials/ai-brand-film/
 https://smartrealm.vercel.app/tutorials/uni-reel-21-versions/
 https://smartrealm.vercel.app/tutorials/gulang-yuki-delivery/
+https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/

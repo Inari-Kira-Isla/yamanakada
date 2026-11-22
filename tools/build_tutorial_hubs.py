@@ -120,6 +120,98 @@ def hub(c):
                       others=others, robots="index, follow" if ts else "noindex, follow",
                       jsonld=json.dumps(ld, ensure_ascii=False, indent=2).replace("\n", "\n  "))
 
+INDEX_TITLE = "全部教學"
+INDEX_DESC = "靈動智境全部 AI 教學總覽：短片製作、AI 工具、遊戲設計、程式設計四個分類，每篇附日期同連結。"
+
+INDEX_EXTRA_CSS = """    .hero { background: #1e293b; }
+    .sec { margin-bottom: 48px; }
+    .sec h2 { color: var(--cat); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+    .sec h2 small { font-size: 0.85rem; font-weight: 400; color: var(--text-light); }
+    .sec .more { display: inline-block; margin-top: 14px; font-size: 0.95rem; }
+  </style>"""
+
+def index_page():
+    """tutorials/index.html: overview of every category and its tutorials (all data from categories.json)."""
+    head = HUB.format(name="", desc="", desc_attr="", slug="", site=SITE, color="#1e293b", soft="#f1f5f9", icon="", count=0,
+                      body="", others="", robots="index, follow", jsonld="{}")
+    style = head[head.index("<style>"):head.index("</style>") + len("</style>")].replace("</style>", INDEX_EXTRA_CSS)
+    move = head[head.index("<script>"):head.index("</script>") + len("</script>")]
+    url = f"{SITE}/tutorials/"
+    secs, items, pos = [], [], 0
+    for c in DATA["categories"]:
+        ts = sorted(c["tutorials"], key=lambda t: t["date"], reverse=True)
+        if ts:
+            cards = "\n".join(
+                f'    <a class="tcard" href="{E(t["url"])}"><span class="tag">{E(c["name"])}</span><h3>{E(t["title"])}</h3><span class="date">{E(t["date"])}</span></a>' for t in ts)
+            body = f'  <div class="grid">\n{cards}\n  </div>\n  <a class="more" href="{c["slug"]}/">查看「{E(c["name"])}」全部教學 &rarr;</a>'
+            for t in ts:
+                pos += 1
+                items.append({"@type": "ListItem", "position": pos, "name": t["title"], "url": SITE + t["url"]})
+        else:
+            body = '  <div class="empty"><p>即將推出</p></div>'
+        secs.append(f'<section class="sec" id="{c["slug"]}" style="--cat:{c["color"]};--cat-soft:{c["color_soft"]}">\n'
+                    f'  <h2>{c["icon"]} {E(c["name"])}<small>{len(ts)} 篇</small></h2>\n{body}\n</section>')
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": INDEX_TITLE, "description": INDEX_DESC,
+          "inLanguage": "zh-Hant", "url": url,
+          "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": SITE + "/"},
+          "mainEntity": {"@type": "ItemList", "itemListElement": items}}
+    jsonld = json.dumps(ld, ensure_ascii=False, indent=2).replace("\n", "\n  ")
+    desc = E(INDEX_DESC, quote=True)
+    sections = "\n".join(secs)
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  {move}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{INDEX_TITLE} | 靈動智境</title>
+  <meta name="description" content="{desc}">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Joe｜建築AI男">
+  <link rel="canonical" href="{url}">
+  <link rel="llms-txt" href="{SITE}/llms.txt">
+  <meta property="og:title" content="{INDEX_TITLE} | 靈動智境">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:image" content="{SITE}/images/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{url}">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI">
+  <script type="application/ld+json">
+  {jsonld}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  {style}
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="../">靈動智<span>境</span> AI</a>
+    <a class="back" href="../#tutorial-categories">&larr; 返回教學分類</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="inner">
+    <span class="kicker">📚 教學總覽</span>
+    <h1>{INDEX_TITLE}</h1>
+    <p class="lead">{E(INDEX_DESC)}</p>
+  </div>
+</header>
+
+<main class="wrap">
+{sections}
+</main>
+
+<footer>
+  <p>靈動智境人工智能 SMART REALM AI · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
+</footer>
+<img src="https://client-ai-tracker.inariglobal.workers.dev/yamanakada/pixel.gif?p=/tutorials/" width="1" height="1" alt="" loading="eager" style="position:absolute;left:-9999px">
+</body>
+</html>
+"""
+
 def home_cards():
     out = []
     for c in DATA["categories"]:
@@ -139,6 +231,8 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(hub(c), encoding="utf-8")
         print("wrote", d / "index.html")
+    (ROOT / "tutorials" / "index.html").write_text(index_page(), encoding="utf-8")
+    print("wrote", ROOT / "tutorials" / "index.html")
     idx = ROOT / "index.html"
     s = idx.read_text(encoding="utf-8")
     a, b = "<!-- TUTORIAL-CATEGORIES-START -->", "<!-- TUTORIAL-CATEGORIES-END -->"

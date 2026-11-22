@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <script>/* smartrealm-move */if(/github\.io$/.test(location.hostname)){location.replace('https://smartrealm.vercel.app'+location.pathname.replace(/^\/yamanakada/,'')+location.search+location.hash)}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一個人用 AI 整澳門賽車遊戲：第一身視角＋Python 車模型 | 靈動智境</title>
+  <meta name="description" content="一個人用 AI 整網頁賽車遊戲 Macau Pocket GP v0.11.0：6 步加第一身視角、倒後鏡，同用 Python 出 7,958 三角面嘅英式跑車模型，仲有 meshopt 壓縮後車身變暗變方嘅 float32 踩坑。非官方卡通街機原型，與澳門格蘭披治賽事無關聯。">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="author" content="Joe｜建築AI男">
+  <link rel="canonical" href="https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/">
+  <link rel="llms-txt" href="https://smartrealm.vercel.app/llms.txt">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="一個人用 AI 整澳門賽車遊戲：第一身視角＋Python 車模型">
+  <meta property="og:description" content="第一身視角、倒後鏡、Python 出車模型、float32 踩坑，6 步睇晒。非官方卡通街機原型，與澳門格蘭披治賽事無關聯。">
+  <meta property="og:image" content="https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/fpv-mirror.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI">
+  <meta property="article:published_time" content="2026-11-22">
+  <meta property="article:author" content="Joe｜建築AI男">
+
+  <!-- Article Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "一個人用 AI 整澳門賽車遊戲：第一身視角＋Python 車模型",
+    "description": "以網頁賽車遊戲 Macau Pocket GP v0.11.0 為例，分 6 步講第一身視角、倒後鏡、用 Python（trimesh）出 GLB 車模型、meshopt 壓縮踩坑同測試上線。",
+    "inLanguage": "zh-Hant",
+    "datePublished": "2026-11-22",
+    "dateModified": "2026-11-22",
+    "image": "https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/fpv-mirror.webp",
+    "mainEntityOfPage": "https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/",
+    "author": { "@type": "Person", "name": "Joe", "description": "建築AI男" },
+    "publisher": { "@type": "Organization", "name": "靈動智境人工智能 SMART REALM AI", "url": "https://smartrealm.vercel.app/" },
+    "about": { "@type": "VideoGame", "name": "Macau Pocket GP", "url": "https://macau-pocket-gp.pages.dev/", "description": "非官方卡通街機原型，與澳門格蘭披治賽事無關聯。" }
+  }
+  </script>
+
+  <!-- HowTo Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "點樣用 AI 幫網頁賽車遊戲加第一身視角、倒後鏡同 Python 車模型（6 步）",
+    "description": "先定玩法同視角，再加第一身鏡頭、倒後鏡，用 Python 出車模型，處理 float32 踩坑，最後測試上線。",
+    "inLanguage": "zh-Hant",
+    "tool": [
+      { "@type": "HowToTool", "name": "AI 編程助手（寫程式、跑測試）" },
+      { "@type": "HowToTool", "name": "Python 3 + trimesh（出 GLB 模型）" },
+      { "@type": "HowToTool", "name": "Node.js（跑測試、gltf-transform meshopt 壓縮）" },
+      { "@type": "HowToTool", "name": "three.js（網頁 3D）" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "position": 1, "name": "先定玩法同視角", "url": "https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/#step-1", "text": "決定第一身係「加一個鏡頭選項」而唔係取代車後鏡頭：電腦撳 V、手機撳「鏡頭」掣切換，設定記喺瀏覽器。" },
+      { "@type": "HowToStep", "position": 2, "name": "加第一身鏡頭", "url": "https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/#step-2", "text": "逐款車定眼位，第一身隱藏車手同擋視線嘅玻璃，近距離物件做淡出，直向手機畫面向上移令車頭蓋見到。" },
+      { "@type": "HowToStep", "position": 3, "name": "加倒後鏡", "url": "https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/#step-3", "text": "第二部相機放喺眼位向後望，畫入細小 render target，再左右翻轉貼喺畫面頂部，只喺第一身顯示，可用 ?mirror=0 關閉。" },
+      { "@type": "HowToStep", "position": 4, "name": "用 Python 出車模型", "url": "https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/#step-4", "text": "唔裝 Blender，用 Python trimesh 由遊戲自己嘅車規格出 GLB，再用 meshopt 壓縮，英式跑車 7,958 三角面、65,972 bytes。" },
+      { "@type": "HowToStep", "position": 5, "name": "踩坑：meshopt 頂點被 clamp", "url": "https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/#step-5", "text": "meshopt 壓縮後頂點係 normalized int16，烘入節點縮放前要先轉 float32，否則被 clamp，車身變暗變方；加回歸測試鎖住尺寸。" },
+      { "@type": "HowToStep", "position": 6, "name": "測試同上線", "url": "https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/#step-6", "text": "跑自動測試，用 ?gfx=old 做新舊車模型對比，部署到 Cloudflare Pages，確認線上版本係 v0.11.0。" }
+    ]
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "點解唔用 Blender 出車模型？", "acceptedAnswer": { "@type": "Answer", "text": "想避免安裝大型 3D 軟件，所以用 Python 嘅 trimesh 由程式直接出 GLB，車嘅尺寸同位置由遊戲自己嘅車規格檔讀取，唔使手抄。" } },
+      { "@type": "Question", "name": "第一身視角點開？", "acceptedAnswer": { "@type": "Answer", "text": "電腦撳 V 鍵，手機撳畫面上嘅「鏡頭」掣，喺「車後」同「第一身」之間切換；倒數同比賽中都可以轉。" } },
+      { "@type": "Question", "name": "想睇舊車模型點做？", "acceptedAnswer": { "@type": "Answer", "text": "網址後面加 ?gfx=old，所有 Python 出嘅新車模型就會關閉，用返原本程式生成嘅車。" } },
+      { "@type": "Question", "name": "呢個遊戲同澳門格蘭披治賽事有關係嗎？", "acceptedAnswer": { "@type": "Answer", "text": "冇。呢個係非官方卡通街機原型，與澳門格蘭披治賽事無關聯。" } }
+    ]
+  }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cat: #7E22CE;
+      --cat-soft: #F6EEFF;
+      --accent: #6366f1;
+      --bg: #fafafa;
+      --text: #1e293b;
+      --text-light: #475569;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --ink: #1f1233;
+      --amber: #F2A33A;
+      --amber-bg: #fff6e6;
+      --red: #b42318;
+      --red-bg: #fdecea;
+      --green: #1a7f4b;
+      --green-bg: #e8f6ee;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; overflow-wrap: anywhere; overflow-x: hidden; }
+    a { color: var(--cat); }
+    a:hover { text-decoration: underline; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: #efe7f9; color: var(--ink); padding: 1px 6px; border-radius: 4px; }
+
+    nav { background: #fff; border-bottom: 1px solid var(--border); }
+    nav .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    nav .logo { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+    nav .logo span { color: var(--accent); }
+    nav .back { font-size: 0.9rem; color: var(--text-light); }
+
+    .hero { background: var(--cat); color: #fff; padding: 48px 16px 40px; border-bottom: 4px solid var(--amber); }
+    .hero .inner { max-width: 760px; margin: 0 auto; }
+    .kicker { display: inline-block; border: 1px solid rgba(255,255,255,0.85); border-radius: 4px; padding: 2px 10px; font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 18px; }
+    .hero h1 { font-size: 1.9rem; font-weight: 900; line-height: 1.35; margin-bottom: 18px; }
+    .hero .lead { font-size: 1.05rem; margin-bottom: 18px; }
+    .hero .byline { font-size: 0.85rem; color: #f0e4fb; }
+    .hero .byline strong { color: #fff; font-weight: 500; }
+    .hero .btn { display: inline-block; background: #fff; color: var(--cat); font-weight: 900; text-decoration: none; border-radius: 8px; padding: 10px 20px; margin: 4px 0 16px; }
+
+    .disclaimer { background: var(--amber-bg); border-bottom: 1px solid var(--amber); padding: 12px 16px; text-align: center; color: #4a3510; font-weight: 700; }
+
+    main { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; }
+    section { padding-top: 40px; }
+    h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.4; color: var(--ink); margin-bottom: 14px; }
+    h3 { font-size: 1.05rem; margin: 22px 0 8px; color: var(--ink); }
+    p { margin-bottom: 14px; }
+    ul.plain, ol.plain { margin: 8px 0 16px 22px; }
+    ul.plain li, ol.plain li { margin-bottom: 8px; }
+    figure { margin: 18px 0; }
+    figure img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+    figcaption { font-size: 0.85rem; color: var(--text-light); margin-top: 6px; }
+
+    .note { background: var(--cat-soft); border-left: 4px solid var(--cat); border-radius: 0 8px 8px 0; padding: 14px 16px; margin: 16px 0; }
+    .note p:last-child { margin-bottom: 0; }
+    .warn { background: var(--red-bg); border: 2px solid var(--red); border-radius: 12px; padding: 16px 16px 4px; margin: 18px 0; }
+    .warn p { color: #5b1a14; }
+
+    .scard { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px 20px; margin-top: 28px; box-shadow: 0 1px 3px rgba(31,18,51,0.06); }
+    .step-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .step-no { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: var(--cat); color: #fff; font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+    .step-head h2 { margin: 0; font-size: 1.25rem; }
+    .step-head .sub { display: block; font-size: 0.88rem; font-weight: 400; color: var(--text-light); margin-top: 2px; }
+    .lab { display: inline-block; font-size: 0.8rem; font-weight: 900; border-radius: 4px; padding: 1px 10px; margin: 12px 0 6px; }
+    .lab.how { background: #ece3fb; color: #5b1c99; }
+    .lab.cp { background: var(--amber); color: var(--ink); }
+    .lab.ok { background: var(--green-bg); color: var(--green); }
+
+    .qcard { background: var(--ink); border-radius: 12px; padding: 14px; margin: 6px 0 4px; border-left: 4px solid var(--amber); }
+    .qcard pre { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; background: transparent; }
+    .qcard pre code { background: transparent; color: #f1ebfa; padding: 0; font-size: 0.86rem; line-height: 1.75; display: block; }
+    .bigcopy { display: block; width: 100%; min-height: 48px; background: var(--amber); color: var(--ink); border: 0; border-radius: 10px; font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; }
+    .bigcopy.done { background: #b8e6c9; }
+    .qnote { font-size: 0.85rem; color: #d8c8ee; margin: 8px 0 0; }
+
+    table.rec { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 0.9rem; }
+    table.rec th, table.rec td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; background: #fff; vertical-align: top; }
+    table.rec th { background: #efe7f9; color: var(--ink); }
+    .tablewrap { overflow-x: auto; }
+
+    details { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+    summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+    details p { margin: 10px 0 0; }
+
+    .endcard { background: var(--ink); color: #fff; border: 3px solid var(--amber); border-radius: 16px; padding: 20px 16px; margin-top: 12px; }
+    .endcard h2 { color: var(--amber); font-size: 1.25rem; text-align: center; }
+    .endcard ol { list-style: none; counter-reset: s; }
+    .endcard li { counter-increment: s; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 0.95rem; line-height: 1.6; }
+    .endcard li:last-child { border-bottom: 0; }
+    .endcard li::before { content: counter(s); position: absolute; left: 0; top: 10px; width: 32px; height: 32px; border-radius: 50%; background: var(--amber); color: var(--ink); font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .endcard li b { color: var(--amber); }
+
+    footer { background: var(--ink); color: #dccdf0; text-align: center; padding: 32px 16px; margin-top: 48px; font-size: 0.88rem; }
+    footer h4 { color: #fff; margin-bottom: 6px; }
+    footer a { color: #e3c8ff; }
+    footer p { margin-bottom: 6px; }
+
+    @media (min-width: 769px) {
+      .hero { padding: 72px 24px 56px; }
+      .hero h1 { font-size: 2.4rem; }
+      main { padding: 0 24px 24px; }
+      nav .container { padding: 0 24px; }
+      .scard { padding: 24px 24px 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="../../">靈動智<span>境</span> AI</a>
+    <a class="back" href="../games/">&larr; 返回遊戲設計教學</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="inner">
+    <a class="cat-tag" href="../games/" style="display:inline-block;background:#fff;color:#7E22CE;font-size:0.8rem;font-weight:700;border-radius:4px;padding:2px 10px;margin:0 8px 18px 0;text-decoration:none">遊戲設計</a>
+    <span class="kicker">Macau Pocket GP · v0.11.0</span>
+    <h1>一個人用 AI 整澳門賽車遊戲：第一身視角＋Python 車模型</h1>
+    <p class="lead">一句講晒：喺網頁賽車遊戲加「第一身視角」同「倒後鏡」，再唔裝 Blender、用 Python 出一部 7,958 三角面嘅英式復古跑車，過程入面最大嘅坑係 meshopt 壓縮後車身變暗變方。</p>
+    <a class="btn" href="https://macau-pocket-gp.pages.dev/" rel="noopener">玩成品：macau-pocket-gp.pages.dev</a>
+    <p class="byline">作者 <strong>Joe｜建築AI男</strong> · 2026-11-22 · 本頁數字全部由遊戲原始碼同實測檔案核對</p>
+  </div>
+</header>
+
+<div class="disclaimer">非官方卡通街機原型，與澳門格蘭披治賽事無關聯。</div>
+
+<main>
+  <article>
+
+    <section id="intro">
+      <h2>呢頁會教你乜</h2>
+      <p>Macau Pocket GP 係一個喺手機同電腦瀏覽器玩嘅卡通街機賽車原型，賽道參考澳門街頭。呢頁跟住 v0.11.0 嘅兩個升級講：視角（第一身＋倒後鏡）同美術（Python 出車模型）。每步有「做法」同「可以點樣交代 AI」。</p>
+      <figure>
+        <img src="fpv-mirror.webp" width="1000" height="563" alt="Macau Pocket GP 電腦版第一身視角：畫面上方有倒後鏡，前面係英式跑車嘅綠色車頭蓋同圓頭燈" loading="eager">
+        <figcaption>遊戲實機畫面：電腦版第一身視角，頂部中間係倒後鏡。</figcaption>
+      </figure>
+      <div class="note">
+        <p><b>關於「提示詞」：</b>以下方框唔係逐字原文，而係根據實際做法整理嘅「交代 AI 嘅重點」，你可以照住改成自己嘅講法。</p>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section id="step-1" class="scard">
+      <div class="step-head">
+        <span class="step-no">1</span>
+        <h2>先定玩法同視角<span class="sub">第一身係「多一個選項」，唔係取代車後鏡頭</span></h2>
+      </div>
+      <span class="lab how">做法</span>
+      <ul class="plain">
+        <li>保留原本嘅「車後」鏡頭，再加「第一身」做第二個選項，玩家可以隨時轉。</li>
+        <li>電腦撳 <code>V</code> 鍵切換；手機撳畫面上嘅「鏡頭」掣（掣面顯示「鏡頭：車後」或「鏡頭：第一身」）。</li>
+        <li>倒數同比賽中都可以轉；暫停同完賽畫面唔可以（完賽一律環繞車身）。</li>
+        <li>揀咗邊個視角會記喺瀏覽器 <code>localStorage</code>，key 係 <code>macau-pocket-gp-camera-v1</code>，下次開返自動用。</li>
+      </ul>
+      <span class="lab cp">可以點樣交代 AI（做法摘要）</span>
+      <div class="qcard">
+        <pre><code>我哋嘅賽車遊戲而家只有車後鏡頭。請加一個「第一身」鏡頭選項：
+1. 電腦撳 V 切換，手機有一個「鏡頭」掣；
+2. 只喺倒數同比賽中可以切換；
+3. 選擇記喺 localStorage；
+4. 先寫清楚改邊啲檔、點驗收，我同意先落手。</code></pre>
+        <button class="bigcopy" type="button" data-copy>複製</button>
+      </div>
+      <span class="lab ok">點驗收</span>
+      <p>撳 V 同「鏡頭」掣都會切換；重新整理頁面後視角冇變。</p>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step-2" class="scard">
+      <div class="step-head">
+        <span class="step-no">2</span>
+        <h2>加第一身鏡頭<span class="sub">每款車自己嘅眼位，逐樣擋視線嘅嘢處理</span></h2>
+      </div>
+      <span class="lab how">做法</span>
+      <ul class="plain">
+        <li>每款車定一組第一身參數（眼位高低、前後），再逐款對住畫面檢查。</li>
+        <li>第一身隱藏車手；擋住視線嘅擋風玻璃分開成獨立網格，第一身時隱藏，淨返細框。</li>
+        <li>離鏡頭太近嘅物件做近距離淡出（以眼前約 2 米為中心），避免車身穿入鏡頭。</li>
+        <li>直向手機：畫面向上移，令車頭蓋喺落面嘅觸控踏板上面都見到。</li>
+        <li>單車、滑板車、嬰兒車等款式加上對應嘅車把；巴士加駕駛艙。</li>
+      </ul>
+      <span class="lab cp">可以點樣交代 AI（做法摘要）</span>
+      <div class="qcard">
+        <pre><code>請幫第一身鏡頭逐款車設定眼位，並處理：
+- 隱藏車手；
+- 擋風玻璃第一身時隱藏、保留細框；
+- 離眼位近嘅物件做淡出；
+- 直向手機畫面向上移，令車頭蓋喺觸控掣上面見到。
+每項都要有自動測試，唔好淨係睇截圖。</code></pre>
+        <button class="bigcopy" type="button" data-copy>複製</button>
+      </div>
+      <span class="lab ok">點驗收</span>
+      <p>每款車開第一身都睇到車頭蓋或車把、冇半透明穿插；直向手機車頭蓋唔被踏板遮住。</p>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step-3" class="scard">
+      <div class="step-head">
+        <span class="step-no">3</span>
+        <h2>加倒後鏡<span class="sub">第一身最怕唔知後面有冇人追</span></h2>
+      </div>
+      <span class="lab how">做法</span>
+      <ul class="plain">
+        <li>喺眼位放第二部相機向後望，畫入一個細小嘅 render target（384×120），再貼到畫面頂部中間。</li>
+        <li>貼出嚟嘅畫面左右翻轉先似真鏡；程式註解寫明：翻轉投影會令三角形繞向反轉，所以改為翻轉貼上去嘅畫面。</li>
+        <li>只喺第一身顯示；電腦版闊度約 26%，直向手機約 40%，位置按實際量度到嘅 HUD 方塊避開，唔同其他介面重疊。</li>
+        <li>弱機會降低更新頻率（每 2 或 3 幀更新一次）；網址加 <code>?mirror=0</code> 可以關閉。</li>
+      </ul>
+      <figure>
+        <img src="roadster.webp" width="900" height="817" alt="遊戲內英式復古綠色跑車，長車頭蓋、圓頭燈、銀色輪圈同米白間條" loading="lazy">
+        <figcaption>遊戲內嘅英式復古跑車（下一步會講點樣出呢部車）。</figcaption>
+      </figure>
+      <span class="lab cp">可以點樣交代 AI（做法摘要）</span>
+      <div class="qcard">
+        <pre><code>請喺第一身加倒後鏡：第二部相機向後望，畫入細小 render target，再左右翻轉顯示喺畫面頂部中間。
+要求：只喺第一身顯示；可以用 ?mirror=0 關閉；唔好每幀新建物件；位置要避開現有 HUD，用量度到嘅方塊計，唔好估。
+純規則（幾時顯示、幾耐更新、放邊）抽成獨立函數，方便寫測試。</code></pre>
+        <button class="bigcopy" type="button" data-copy>複製</button>
+      </div>
+      <span class="lab ok">點驗收</span>
+      <p>第一身見到倒後鏡，鏡入面左右同現實鏡一致；轉返車後鏡頭，倒後鏡消失。</p>
+    </section>
+
+    <!-- STEP 4 -->
+    <section id="step-4" class="scard">
+      <div class="step-head">
+        <span class="step-no">4</span>
+        <h2>用 Python 出車模型<span class="sub">唔裝 Blender，程式出 GLB</span></h2>
+      </div>
+      <span class="lab how">做法</span>
+      <ul class="plain">
+        <li>用 Python 嘅 <code>trimesh</code> 出 GLB 模型，流程放喺 <code>tools/car_factory</code>。</li>
+        <li>車嘅尺寸、輪位、配件位、第一身眼位，由遊戲自己嘅 <code>vehicles.js</code> 經腳本匯出成 <code>specs.json</code>，模型程式讀呢份檔，唔使手抄。</li>
+        <li>用 <code>@gltf-transform/cli</code> 嘅 meshopt 壓縮；遊戲用 meshopt decoder 讀返出嚟。</li>
+        <li>只用頂點色、冇貼圖；預算定咗每款 LOD0 ≤ 8,000 三角面、壓縮後 ≤ 300 KB。</li>
+      </ul>
+      <div class="tablewrap">
+        <table class="rec">
+          <tr><th>項目</th><th>英式復古跑車（roadster）實測</th></tr>
+          <tr><td>三角面</td><td>7,958（讀 GLB 索引數得出，自動測試亦通過）</td></tr>
+          <tr><td>檔案大小</td><td>meshopt 壓縮後 65,972 bytes（約 64 KB）</td></tr>
+          <tr><td>模型件數</td><td>壓縮前 GLB 內 11 個 mesh</td></tr>
+        </table>
+      </div>
+      <span class="lab cp">可以點樣交代 AI（做法摘要）</span>
+      <div class="qcard">
+        <pre><code>我唔想裝 Blender。請用 Python（trimesh）寫一個「車廠」流程：
+1. 由遊戲自己嘅 vehicles.js 匯出車規格 JSON，模型程式讀呢份 JSON；
+2. 出一部英式復古跑車（長車頭蓋、圓頭燈、銀色輪圈、米白間條）；
+3. 用 gltf-transform 做 meshopt 壓縮；
+4. 預算：三角面 ≤ 8,000、壓縮後 ≤ 300 KB，只用頂點色。
+先出一個測試方塊跑通流程，再出真車。</code></pre>
+        <button class="bigcopy" type="button" data-copy>複製</button>
+      </div>
+      <span class="lab ok">點驗收</span>
+      <p>用腳本讀 GLB 數三角面、用 <code>ls -l</code> 睇檔案大小，唔好信口講；兩個數字都要喺預算內。</p>
+    </section>
+
+    <!-- STEP 5 -->
+    <section id="step-5" class="scard">
+      <div class="step-head">
+        <span class="step-no">5</span>
+        <h2>踩坑：meshopt 壓縮後頂點被 clamp<span class="sub">車身變暗變方嘅真正原因</span></h2>
+      </div>
+      <div class="warn">
+        <p><b>症狀：</b>車模型放入遊戲後，睇落又暗又方，同設計稿唔一樣。</p>
+        <p><b>真正原因：</b>meshopt 壓縮後，頂點位置係 normalized int16（量化）。如果未轉做浮點數就將節點縮放烘入幾何，數值會被 clamp（限制）喺細範圍，車嘅形狀就被壓壞。</p>
+      </div>
+      <span class="lab how">做法</span>
+      <ul class="plain">
+        <li>烘入節點縮放<strong>之前</strong>，先將 position 同 normal 轉成 <code>Float32Array</code>。</li>
+        <li>加回歸測試：組裝後嘅車身包圍盒必須保持原本設計尺寸（長闊高都要喺規格範圍內），否則測試失敗。</li>
+      </ul>
+      <span class="lab cp">可以點樣交代 AI（做法摘要）</span>
+      <div class="qcard">
+        <pre><code>車模型入遊戲後變暗變方。請先查原因，唔好直接調顏色或光：
+檢查 meshopt 壓縮後嘅頂點屬性類型，如果係 normalized int16，
+喺烘入節點縮放之前先轉成 float32。
+修好之後加一個回歸測試，鎖住組裝後車身包圍盒嘅尺寸。</code></pre>
+        <button class="bigcopy" type="button" data-copy>複製</button>
+      </div>
+      <span class="lab ok">點驗收</span>
+      <p>測試入面包圍盒尺寸通過；遊戲內車身返回有弧度，尺寸同設計一致。</p>
+    </section>
+
+    <!-- STEP 6 -->
+    <section id="step-6" class="scard">
+      <div class="step-head">
+        <span class="step-no">6</span>
+        <h2>測試同上線<span class="sub">先自動測試，再對比新舊，最後確認線上版本</span></h2>
+      </div>
+      <span class="lab how">做法</span>
+      <ul class="plain">
+        <li>自動測試：車模型測試 5 項通過、第一身鏡頭測試 10 項通過、倒後鏡測試 6 項通過（2026-11-22 重跑）。</li>
+        <li>新舊對比：網址加 <code>?gfx=old</code> 就關閉所有 Python 出嘅車模型，用返原本程式生成嘅車，方便 A/B 比較同出事時一鍵退回。</li>
+        <li>任何載入失敗（模型檔缺失、解碼失敗等）都唔會令遊戲卡住，會繼續用原本嘅車。</li>
+        <li>部署喺 Cloudflare Pages，上線版本係 v0.11.0，網址 <a href="https://macau-pocket-gp.pages.dev/" rel="noopener">macau-pocket-gp.pages.dev</a>。</li>
+      </ul>
+      <span class="lab cp">可以點樣交代 AI（做法摘要）</span>
+      <div class="qcard">
+        <pre><code>請幫我收尾：
+1. 跑晒所有自動測試，貼出結果；
+2. 確認網址加 ?gfx=old 會關閉新模型；
+3. 模型載入失敗時要自動退返原本嘅車，唔准卡死；
+4. 上線前列出改咗邊啲檔，等我批先部署。</code></pre>
+        <button class="bigcopy" type="button" data-copy>複製</button>
+      </div>
+      <span class="lab ok">點驗收</span>
+      <p>線上網址開到，頁面顯示版本 v0.11.0；手機有「鏡頭」掣，電腦撳 V 轉到第一身，見到倒後鏡同英式跑車。</p>
+    </section>
+
+    <section id="faq">
+      <h2>常見問題</h2>
+      <details><summary>點解唔用 Blender？</summary><p>想避免安裝大型 3D 軟件，所以用 Python 嘅 trimesh 由程式直接出 GLB，車嘅尺寸同位置由遊戲自己嘅規格檔讀取。</p></details>
+      <details><summary>第一身視角點開？</summary><p>電腦撳 V 鍵，手機撳「鏡頭」掣，喺「車後」同「第一身」之間切換；倒數同比賽中都可以轉。</p></details>
+      <details><summary>想睇返舊車模型？</summary><p>網址後面加 <code>?gfx=old</code>，新模型就會關閉。</p></details>
+      <details><summary>同澳門格蘭披治賽事有關係嗎？</summary><p>冇。呢個係非官方卡通街機原型，與澳門格蘭披治賽事無關聯。</p></details>
+    </section>
+
+    <section id="lessons">
+      <div class="endcard">
+        <h2>教訓 4 條</h2>
+        <ol>
+          <li><b>先加選項，唔好取代。</b>第一身係多一個鏡頭選項，舊玩家習慣嘅車後鏡頭原封不動。</li>
+          <li><b>外觀出問題，先查數據再調顏色。</b>車變暗變方，真因係頂點被 clamp，唔係光線或顏色。</li>
+          <li><b>每個坑都鎖一個回歸測試。</b>包圍盒尺寸測試令同一個 bug 唔會悄悄返嚟。</li>
+          <li><b>留一個退路開關。</b><code>?gfx=old</code> 同 <code>?mirror=0</code> 令新功能出事時一個參數就退返。</li>
+        </ol>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <h4>靈動智境人工智能 SMART REALM AI</h4>
+  <p>非官方卡通街機原型，與澳門格蘭披治賽事無關聯。</p>
+  <p><a href="../games/">遊戲設計教學</a> · <a href="../">全部教學</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.parentNode.querySelector('pre code').innerText;
+    var ok = function () { b.textContent = '已複製'; b.classList.add('done'); setTimeout(function () { b.textContent = '複製'; b.classList.remove('done'); }, 1800); };
+    try { navigator.clipboard.writeText(t).then(ok, ok); } catch (e) { ok(); }
+  });
+});
+</script>
+<img src="https://client-ai-tracker.inariglobal.workers.dev/yamanakada/pixel.gif?p=/tutorials/pocket-gp-fpv/" width="1" height="1" alt="" loading="eager" style="position:absolute;left:-9999px">
+</body>
+</html>

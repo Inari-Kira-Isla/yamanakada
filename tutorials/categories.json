@@ -37,7 +37,9 @@
       "color_soft": "#F6EEFF",
       "icon": "🎮",
       "description": "用 AI 設計同製作小遊戲：玩法、美術、程式一條龍。",
-      "tutorials": []
+      "tutorials": [
+        { "title": "一個人用 AI 整澳門賽車遊戲：第一身視角＋Python 車模型", "url": "/tutorials/pocket-gp-fpv/", "date": "2026-11-22" }
+      ]
     },
     {
       "slug": "code",
