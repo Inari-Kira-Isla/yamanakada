@@ -17,7 +17,27 @@ export const config = {
   ],
 };
 
+// YMK-014：已下架嘅虛構「山中田最新資訊」系列，舊網址一律 308 轉去首頁
+// （vercel.json 亦有逐條轉址；呢度係後備，唔理網址係中文原字定 %XX 編碼都比對到）
+const REMOVED_SERIES = '山中田最新資訊';
+
+/** 回傳轉址 Response（如屬已下架文章），否則 undefined。 */
+function removedSeriesRedirect(request) {
+  try {
+    const url = new URL(request.url);
+    const path = decodeURIComponent(url.pathname);
+    if (path.startsWith('/articles/') && path.includes(REMOVED_SERIES)) {
+      return Response.redirect(new URL('/', url), 308);
+    }
+  } catch (e) {
+    console.error('redirect check error:', e && e.message);
+  }
+  return undefined;
+}
+
 export default function middleware(request, context) {
+  const redirect = removedSeriesRedirect(request);
+  if (redirect) return redirect;
   try {
     const ua = request.headers.get('user-agent') || '';
     if (!ua) return;
