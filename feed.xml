@@ -5,7 +5,7 @@
     <link>https://smartrealm.vercel.app</link>
     <description>澳門本地 AI 落地應用資訊平台</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Thu, 03 Dec 2026 17:58:48 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 18:10:57 +0800</lastBuildDate>
     <atom:link href="https://smartrealm.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>官網 GEO 改造實錄：152 篇文章補結構化資料，下架 68 篇唔存在嘅內容</title>
@@ -183,10 +183,10 @@
       <pubDate>Tue, 10 Mar 2026 09:00:00 +0800</pubDate>
     </item>
     <item>
-      <title>澳門創業者必讀：AI 工具如何幫你降低 80% 運營成本</title>
+      <title>澳門創業者必讀：AI 工具如何幫你降低運營成本</title>
       <link>https://smartrealm.vercel.app/articles/2026-03-09_澳門創業者必讀ai-工具如何幫你降低-80-運營成本.html</link>
       <guid isPermaLink="true">https://smartrealm.vercel.app/articles/2026-03-09_澳門創業者必讀ai-工具如何幫你降低-80-運營成本.html</guid>
-      <description>澳門企業家必讀！AI工具如何幫你降低80%營運成本。了解ChatGPT、自動化工具在澳門中小企的實際應用案例。</description>
+      <description>澳門企業家必讀！AI工具如何幫你降低營運成本。了解ChatGPT、自動化工具在澳門中小企的應用方向。</description>
       <pubDate>Mon, 09 Mar 2026 09:00:00 +0800</pubDate>
     </item>
     <item>
@@ -235,7 +235,7 @@
       <title>澳門中小企 AI 入門指南：零基礎也能用的實戰方案</title>
       <link>https://smartrealm.vercel.app/articles/2026-03-08_澳門中小企ai入門指南零基礎也能用的實戰方案.html</link>
       <guid isPermaLink="true">https://smartrealm.vercel.app/articles/2026-03-08_澳門中小企ai入門指南零基礎也能用的實戰方案.html</guid>
-      <description>專為澳門中小企撰寫的 AI 實戰指南。從零基礎開始，5 個免費工具 + 實際案例 + 成本估算，讓月營收百萬以下的企業也能享受 AI 紅利。靈動智境免費教學資源。</description>
+      <description>專為澳門中小企撰寫的 AI 實戰指南。從零基礎開始，5 個免費工具 + 示範情境 + 成本估算，讓月營收百萬以下的企業也能享受 AI 紅利。靈動智境免費教學資源。</description>
       <pubDate>Sun, 08 Mar 2026 09:00:00 +0800</pubDate>
     </item>
     <item>
