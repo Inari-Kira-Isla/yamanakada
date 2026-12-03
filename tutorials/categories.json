@@ -10,11 +10,31 @@
       "icon": "🎬",
       "description": "用 AI 一個人做短片：拆參考、鎖角色、生成、剪接、後期，一步步跟住做。",
       "tutorials": [
-        { "title": "以為佢表白，點知叫我送貨：17 秒誤會短片 4 個好睇位", "url": "/tutorials/gulang-yuki-delivery/", "date": "2026-11-21" },
-        { "title": "一條 23 秒海膽片，點解改咗 21 版？", "url": "/tutorials/uni-reel-21-versions/", "date": "2026-11-21" },
-        { "title": "客要 1 分鐘，額度得 30 秒：AI 品牌片 6 步做法", "url": "/tutorials/ai-brand-film/", "date": "2026-11-19" },
-        { "title": "一個人用 AI 做 30 秒澳門卡通：5 步製作過程", "url": "/tutorials/macao-cartoon-5-steps/", "date": "2026-11-18" },
-        { "title": "AI 剪片工具清單＋一鍵安裝", "url": "/tutorials/ai-video-toolkit/", "date": "2026-11-16" }
+        {
+          "title": "以為佢表白，點知叫我送貨：17 秒誤會短片 4 個好睇位",
+          "url": "/tutorials/gulang-yuki-delivery/",
+          "date": "2026-11-21"
+        },
+        {
+          "title": "一條 23 秒海膽片，點解改咗 21 版？",
+          "url": "/tutorials/uni-reel-21-versions/",
+          "date": "2026-11-21"
+        },
+        {
+          "title": "客要 1 分鐘，額度得 30 秒：AI 品牌片 6 步做法",
+          "url": "/tutorials/ai-brand-film/",
+          "date": "2026-11-19"
+        },
+        {
+          "title": "一個人用 AI 做 30 秒澳門卡通：5 步製作過程",
+          "url": "/tutorials/macao-cartoon-5-steps/",
+          "date": "2026-11-18"
+        },
+        {
+          "title": "AI 剪片工具清單＋一鍵安裝",
+          "url": "/tutorials/ai-video-toolkit/",
+          "date": "2026-11-16"
+        }
       ]
     },
     {
@@ -25,9 +45,26 @@
       "icon": "🤖",
       "description": "Claude、Codex 等 AI 工具嘅實用設定：唔使寫程式，每步有可複製提示詞。",
       "tutorials": [
-        { "title": "社群排程工具教學：一個工具管 5 個平台（免費 vs 付費全比較）", "url": "/tutorials/social-scheduler/", "date": "2026-11-19" },
-        { "title": "AI 電郵私人助理設定教學：5 步＋可複製提示詞", "url": "/tutorials/ai-assistant/", "date": "2026-11-16" },
-        { "title": "雙AI 教學：Claude 用 Codex，Codex 用 Claude", "url": "/tutorials/claude-codex/", "date": "2026-11-15" }
+        {
+          "title": "官網 GEO 改造實錄：152 篇文章補結構化資料，下架 68 篇唔存在嘅內容",
+          "url": "/tutorials/geo-site-upgrade/",
+          "date": "2026-12-03"
+        },
+        {
+          "title": "社群排程工具教學：一個工具管 5 個平台（免費 vs 付費全比較）",
+          "url": "/tutorials/social-scheduler/",
+          "date": "2026-11-19"
+        },
+        {
+          "title": "AI 電郵私人助理設定教學：5 步＋可複製提示詞",
+          "url": "/tutorials/ai-assistant/",
+          "date": "2026-11-16"
+        },
+        {
+          "title": "雙AI 教學：Claude 用 Codex，Codex 用 Claude",
+          "url": "/tutorials/claude-codex/",
+          "date": "2026-11-15"
+        }
       ]
     },
     {
@@ -38,7 +75,11 @@
       "icon": "🎮",
       "description": "用 AI 設計同製作小遊戲：玩法、美術、程式一條龍。",
       "tutorials": [
-        { "title": "一個人用 AI 整澳門賽車遊戲：第一身視角＋Python 車模型", "url": "/tutorials/pocket-gp-fpv/", "date": "2026-11-22" }
+        {
+          "title": "一個人用 AI 整澳門賽車遊戲：第一身視角＋Python 車模型",
+          "url": "/tutorials/pocket-gp-fpv/",
+          "date": "2026-11-22"
+        }
       ]
     },
     {
