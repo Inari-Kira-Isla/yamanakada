@@ -5,8 +5,78 @@
     <link>https://smartrealm.vercel.app</link>
     <description>澳門本地 AI 落地應用資訊平台</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:33:10 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 17:58:48 +0800</lastBuildDate>
     <atom:link href="https://smartrealm.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>官網 GEO 改造實錄：152 篇文章補結構化資料，下架 68 篇唔存在嘅內容</title>
+      <link>https://smartrealm.vercel.app/tutorials/geo-site-upgrade/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/geo-site-upgrade/</guid>
+      <description>我哋將靈動智境官網做咗一輪 AI 搜尋（GEO）改造：152 篇文章補文章同導覽結構化資料、首頁公司資料加固定編號、下架 68 篇描述唔存在地方嘅舊文章並設 68 條永久轉址、重建 RSS、刪走冇來源嘅數字。附中文網址轉址踩雷同 5 個做法。</description>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>一個人用 AI 整澳門賽車遊戲：第一身視角＋Python 車模型</title>
+      <link>https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/</guid>
+      <description>一個人用 AI 整網頁賽車遊戲 Macau Pocket GP v0.11.0：6 步加第一身視角、倒後鏡，同用 Python 出 7,958 三角面嘅英式跑車模型，仲有 meshopt 壓縮後車身變暗變方嘅 float32 踩坑。非官方卡通街機原型，與澳門格蘭披治賽事無關聯。</description>
+      <pubDate>Sun, 22 Nov 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>一條 23 秒海膽片，點解改咗 21 版？</title>
+      <link>https://smartrealm.vercel.app/tutorials/uni-reel-21-versions/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/uni-reel-21-versions/</guid>
+      <description>稻荷環球食品一條 23 秒海膽 Reel，兩日內改到 21 版。7 個重點：先出 8 秒試片、文案係主角、STYLE_BIBLE、背景先出、日文配音、音樂節拍同 Python 合成、審片交付，加 12 條教訓。</description>
+      <pubDate>Sat, 21 Nov 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>以為佢表白，點知叫我送貨：17 秒誤會短片 4 個好睇位</title>
+      <link>https://smartrealm.vercel.app/tutorials/gulang-yuki-delivery/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/gulang-yuki-delivery/</guid>
+      <description>Yuki 投訴直男顧朗，順便拆 17 秒粵語誤會短片 4 個好睇位：句句似表白、眼先發光口先搶答、佢淨係望張單、唔使講嘢表情自己會講。每個位都有畫面同小貼士。資料查核日期 2026-11-21。</description>
+      <pubDate>Sat, 21 Nov 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>社群排程工具教學：一個工具管 5 個平台（免費 vs 付費全比較）</title>
+      <link>https://smartrealm.vercel.app/tutorials/social-scheduler/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/social-scheduler/</guid>
+      <description>一個人管 FB、IG、Threads、YouTube、TikTok？呢頁拆解社群排程工具嘅 6 大功能、可連接平台、免費版同 Starter／Advanced／Custom 逐級比較（USD 年繳／月繳價）、自動回覆限制、新手 5 步，同埋我哋一條片 5 平台錯開 5 分鐘出嘅實戰。價錢以官網最新為準（2026 年 11 月整理）。</description>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>客要 1 分鐘，額度得 30 秒：AI 品牌片 6 步做法</title>
+      <link>https://smartrealm.vercel.app/tutorials/ai-brand-film/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/ai-brand-film/</guid>
+      <description>客要 1 分鐘、生成額度得 30 秒：劇本精華版、光源圖、分鏡、像素預演、9 個 AI crew 審 3 輪、拆 2 段生成，再由 v1 改到 v5。6 步拆解 AI 品牌片。資料查核日期 2026-11-19。</description>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>一個人用 AI 做 30 秒澳門卡通：5 步製作過程</title>
+      <link>https://smartrealm.vercel.app/tutorials/macao-cartoon-5-steps/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/macao-cartoon-5-steps/</guid>
+      <description>一個人用 AI 做 30 秒澳門滑板卡通，分 5 步：拆參考片寫劇本、鎖死角色同場景、像素預演定鏡頭、Lovart 一條過生成、後期跟拍子。附封面唔滿意點樣直接講到改好。資料查核日期 2026-11-18。</description>
+      <pubDate>Wed, 18 Nov 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>AI 剪片工具清單＋一鍵安裝</title>
+      <link>https://smartrealm.vercel.app/tutorials/ai-video-toolkit/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/ai-video-toolkit/</guid>
+      <description>建築AI男 EP1 實際用過嘅 7 個剪片工具：Claude Code、Codex、HyperFrames、ffmpeg、Playwright、Whisper、OpenCV YuNet。每個附用途、安裝指令、官方網址，仲有一段一鍵複製提示詞貼畀 AI 自己裝。核實日期 2026-11-16。</description>
+      <pubDate>Mon, 16 Nov 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>AI 電郵私人助理設定教學：5 步＋可複製提示詞</title>
+      <link>https://smartrealm.vercel.app/tutorials/ai-assistant/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/ai-assistant/</guid>
+      <description>唔識寫程式都得：用 Claude 排程任務連 Gmail，分 5 步設定你嘅 AI 電郵助理（排程任務、人工把關、權限、記憶、每日報告），每步有可複製提示詞同驗收方法。起步一律先寫草稿、你批先發。資料查核日期 2026-11-16。</description>
+      <pubDate>Mon, 16 Nov 2026 09:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>雙AI 教學：Claude 用 Codex，Codex 用 Claude</title>
+      <link>https://smartrealm.vercel.app/tutorials/claude-codex/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/claude-codex/</guid>
+      <description>雙向雙AI：Claude Code 叫 Codex 審 code（官方外掛 codex-plugin-cc），Codex 反過來用 Claude Code 做 MCP 工具（codex mcp add）。兩段一鍵複製提示詞，貼畀 AI 自己裝。實測日期 2026-11-15。</description>
+      <pubDate>Sun, 15 Nov 2026 09:00:00 +0800</pubDate>
+    </item>
     <item>
       <title>遊客必備澳門 App 推薦：導航、美食、交通一次搞定</title>
       <link>https://smartrealm.vercel.app/articles/2026-03-13_遊客必備澳門-app-推薦導航美食交通一次搞定.html</link>

@@ -1,7 +1,8 @@
 """重建 feed.xml（RSS 2.0）：由 articles/ 入面嘅繁體中文文章自動生成。
 
 用法：python3 scripts/build_feed.py
-- 只收 <html lang="zh-Hant"> 嘅文章（feed 頻道語言係 zh-Hant）
+- 收 articles/ 入面 <html lang="zh-Hant"> 嘅文章，同 tutorials/categories.json 登記嘅教學頁
+  （feed 頻道語言係 zh-Hant）
 - 標題、摘要、網址全部由文章本身讀取（<title>、meta description、canonical），唔會自己作
 - 發佈日期取檔名開頭 YYYY-MM-DD
 - 新到舊排序；可重複執行
@@ -9,6 +10,7 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 from datetime import datetime, timezone, timedelta
 from email.utils import format_datetime
@@ -36,9 +38,25 @@ def read_article(path: Path) -> dict[str, str] | None:
     return {"title": t, "desc": html.unescape(desc.group(1)), "url": canon.group(1), "date": date.group(1)}
 
 
+def read_tutorials() -> list[dict[str, str]]:
+    """由 tutorials/categories.json 讀教學頁清單；摘要取該頁 meta description（讀唔到就跳過）。"""
+    cats = json.loads((ROOT / "tutorials" / "categories.json").read_text(encoding="utf-8"))
+    out = []
+    for c in cats["categories"]:
+        for t in c.get("tutorials", []):
+            page = ROOT / t["url"].strip("/") / "index.html"
+            if not page.exists():
+                continue
+            desc = re.search(r'<meta name="description" content="([^"]*)"', page.read_text(encoding="utf-8"))
+            if desc:
+                out.append({"title": t["title"], "desc": html.unescape(desc.group(1)), "url": SITE + t["url"], "date": t["date"]})
+    return out
+
+
 def build() -> int:
     """生成 feed.xml，回傳項目數目。"""
     items = [a for p in sorted((ROOT / "articles").glob("*.html")) if (a := read_article(p))]
+    items += read_tutorials()
     items.sort(key=lambda a: (a["date"], a["url"]), reverse=True)
     rows = []
     for a in items:

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <script>/* smartrealm-move */if(/github\.io$/.test(location.hostname)){location.replace('https://smartrealm.vercel.app'+location.pathname.replace(/^\/yamanakada/,'')+location.search+location.hash)}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>官網 GEO 改造實錄：152 篇文章補結構化資料，下架 68 篇唔存在嘅內容 | 靈動智境</title>
+  <meta name="description" content="我哋將靈動智境官網做咗一輪 AI 搜尋（GEO）改造：152 篇文章補文章同導覽結構化資料、首頁公司資料加固定編號、下架 68 篇描述唔存在地方嘅舊文章並設 68 條永久轉址、重建 RSS、刪走冇來源嘅數字。附中文網址轉址踩雷同 5 個做法。">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="author" content="Joe｜建築AI男">
+  <link rel="canonical" href="https://smartrealm.vercel.app/tutorials/geo-site-upgrade/">
+  <link rel="llms-txt" href="https://smartrealm.vercel.app/llms.txt">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="官網 GEO 改造實錄：152 篇文章補結構化資料，下架 68 篇唔存在嘅內容">
+  <meta property="og:description" content="我哋將靈動智境官網做咗一輪 AI 搜尋（GEO）改造：152 篇文章補文章同導覽結構化資料、首頁公司資料加固定編號、下架 68 篇描述唔存在地方嘅舊文章並設 68 條永久轉址、重建 RSS、刪走冇來源嘅數字。附中文網址轉址踩雷同 5 個做法。">
+  <meta property="og:image" content="https://smartrealm.vercel.app/images/og-image.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://smartrealm.vercel.app/tutorials/geo-site-upgrade/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:author" content="Joe｜建築AI男">
+
+  <!-- Article + Breadcrumb Schema -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/#article",
+      "headline": "官網 GEO 改造實錄：152 篇文章補結構化資料，下架 68 篇唔存在嘅內容",
+      "description": "我哋將靈動智境官網做咗一輪 AI 搜尋（GEO）改造：152 篇文章補文章同導覽結構化資料、首頁公司資料加固定編號、下架 68 篇描述唔存在地方嘅舊文章並設 68 條永久轉址、重建 RSS、刪走冇來源嘅數字。附中文網址轉址踩雷同 5 個做法。",
+      "inLanguage": "zh-Hant",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "url": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/",
+      "mainEntityOfPage": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/",
+      "image": "https://smartrealm.vercel.app/images/og-image.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Joe",
+        "description": "建築AI男"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://smartrealm.vercel.app/#organization",
+        "name": "靈動智境人工智能 SMART REALM AI",
+        "url": "https://smartrealm.vercel.app",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://smartrealm.vercel.app/images/logo-square.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://smartrealm.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 工具教學",
+          "item": "https://smartrealm.vercel.app/tutorials/ai-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "官網 GEO 改造實錄：152 篇文章補結構化資料，下架 68 篇唔存在嘅內容",
+          "item": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  <!-- HowTo Schema -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "網站 GEO 改造 5 步",
+  "inLanguage": "zh-Hant",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "盤點：先知自己有乜",
+      "url": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/#step-1",
+      "text": "數清楚有幾多頁、每頁有咩結構化資料。我哋起點係 156 個 HTML 頁，152 篇文章本身已經有 FAQ 結構化資料（共 472 條問答），亦有 llms.txt 同網站地圖；但冇文章資料（BlogPosting）、冇導覽路徑（Breadcrumb），公司資料只有 11 頁有。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "刪：先清走會扣分嘅內容",
+      "url": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/#step-2",
+      "text": "盤點時發現一個 68 篇嘅舊系列（繁、簡、英、葡四語），描述一個澳門根本冇嘅「農莊景點」，連巴士站、門票、價錢都係作出嚟。全部下架，舊網址設永久轉址去首頁，網站地圖由 168 條減到 100 條。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "補：一次過加結構化資料",
+      "url": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/#step-3",
+      "text": "寫一個可以重複行嘅小程式，由每篇文章自己讀標題、摘要、語言、日期、網址，生成 BlogPosting 同 Breadcrumb，唔會自己作內容。150 篇加咗文章資料，152 篇加咗導覽路徑；首頁公司資料加固定編號（@id），令全部文章嘅作者連返同一間公司。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "核：逐條數字問「出處喺邊」",
+      "url": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/#step-4",
+      "text": "4 篇文章入面有「根據 Gartner 報告超過 60%」「學員回購率提升 25%」「澳門唯一」呢類句子，搵唔到來源，改寫成冇數字嘅講法；兩個寫到似真客戶嘅案例，改標「示範情境」。全站其餘文章亦逐篇清理緊。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "驗：每批開 PR，上線後抽查",
+      "url": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/#step-5",
+      "text": "每一批改動都開一個 PR，睇完先合併；上線後用真網址抽查。呢一步救咗我哋一次：68 條轉址第一次上線，抽查 4 條全部 404（原因見下面踩雷），即刻修正再上。"
+    }
+  ]
+}
+</script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "GEO 同 SEO 有乜分別？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SEO 主要係令 Google 搜尋結果排前；GEO（Generative Engine Optimization）係令 ChatGPT、Perplexity、Google AI Overview 呢類 AI 答案肯引用你個網站。兩者唔衝突，好多做法一樣，例如結構化資料、清楚嘅作者同日期；GEO 更加睇重內容係咪可信、有冇來源。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "網站唔係 WordPress，係咪先做到全站批量修改？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "唔係平台問題，係內容放喺邊。我哋個官網本身係純 HTML 檔放喺 GitHub，冇資料庫、冇外掛，所以可以用 AI（Claude Code）寫小程式一次過改晒 152 篇。WordPress 都做到，但內容分散喺資料庫同外掛，批量改會麻煩好多。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "刪文章會唔會影響 SEO？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "直接刪而唔轉址，舊連結會變 404，搜尋器同人哋網站嘅連結都會斷。我哋每篇被刪嘅文章都設咗永久轉址（308）去首頁，同時喺網站地圖同 RSS 移除，令搜尋器知道呢啲頁唔會再返嚟。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "點解要刪冇來源嘅數字？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI 搜尋會直接引用網頁內容。如果文章寫「根據某機構報告 60%」但其實搵唔到出處，AI 引用咗之後，錯嘅係你個品牌。寧願寫少個數字，都唔好寫一個核實唔到嘅數字。"
+      }
+    }
+  ]
+}
+</script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #6366f1;
+      --bg: #fafafa;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --navy: #17243A;
+      --navy-2: #22344f;
+      --amber: #F2A33A;
+      --amber-bg: #fff6e6;
+      --cyan: #5FD0E0;
+      --cyan-dark: #0b7285;
+      --red: #b42318;
+      --red-bg: #fdecea;
+      --green: #1a7f4b;
+      --green-bg: #e8f6ee;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; overflow-wrap: anywhere; overflow-x: hidden; }
+    a { color: var(--cyan-dark); }
+    a:hover { text-decoration: underline; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: #eef2f6; color: var(--navy); padding: 1px 6px; border-radius: 4px; }
+
+    nav { background: #fff; border-bottom: 1px solid var(--border); }
+    nav .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    nav .logo { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+    nav .logo span { color: var(--accent); }
+    nav .back { font-size: 0.9rem; color: var(--text-light); }
+
+    .hero { background-color: var(--navy);
+      background-image: linear-gradient(rgba(95,208,224,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(95,208,224,0.10) 1px, transparent 1px);
+      background-size: 32px 32px; color: #fff; padding: 48px 16px 40px; border-bottom: 4px solid var(--amber); }
+    .hero .inner { max-width: 760px; margin: 0 auto; }
+    .kicker { display: inline-block; color: var(--cyan); border: 1px solid var(--cyan); border-radius: 4px; padding: 2px 10px; font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 18px; }
+    .hero h1 { font-size: 1.9rem; font-weight: 900; line-height: 1.35; margin-bottom: 18px; }
+    .hero h1 em { font-style: normal; color: var(--amber); }
+    .hero .lead { font-size: 1.05rem; color: #dbe6f3; margin-bottom: 18px; }
+    .hero .byline { font-size: 0.85rem; color: #9fb3cc; }
+    .hero .byline strong { color: #fff; font-weight: 500; }
+
+    /* 進度導航（同片右側設定面板一致） */
+    .wizard { position: sticky; top: 0; z-index: 90; background: var(--navy); border-bottom: 2px solid var(--amber); }
+    .wizard .in { max-width: 760px; margin: 0 auto; padding: 8px 16px 10px; }
+    .wizard .top { display: flex; justify-content: space-between; align-items: baseline; color: #fff; font-size: 0.85rem; margin-bottom: 6px; }
+    .wizard .top b { color: var(--amber); font-size: 1rem; }
+    .wizard ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .wizard a { display: block; text-align: center; text-decoration: none; background: rgba(255,255,255,0.10); color: #b9c8dc; border-radius: 6px; padding: 4px 2px; font-size: 0.72rem; line-height: 1.35; border: 1px solid transparent; min-height: 44px; }
+    .wizard a b { display: block; font-size: 0.78rem; }
+    .wizard a.on { border-color: var(--cyan); color: #fff; }
+    .wizard a.done { background: var(--amber); color: var(--navy); font-weight: 700; }
+    .wizard a.done b::after { content: ' ✓'; }
+
+    .preview { background: var(--amber-bg); border-bottom: 1px solid var(--amber); padding: 14px 16px; }
+    .preview .pin { max-width: 760px; margin: 0 auto; color: #4a3510; }
+    .preview b { color: #7a4a00; }
+    .preview ul { list-style: none; margin-top: 6px; }
+    .preview li { font-size: 0.92rem; line-height: 1.6; margin-bottom: 4px; }
+    .preview li span { display: inline-block; background: var(--navy); color: var(--amber); font-weight: 700; font-size: 0.78rem; border-radius: 4px; padding: 0 8px; margin-right: 8px; }
+    .lab.after { background: var(--green-bg); color: var(--green); }
+    .after-line { margin-top: 8px; padding: 8px 12px; background: var(--green-bg); border-radius: 8px; color: #14532d; font-size: 0.93rem; }
+    main { max-width: 760px; margin: 0 auto; padding: 0 16px 24px; }
+    section { padding-top: 40px; }
+    h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.4; color: var(--navy); margin-bottom: 14px; }
+    h3 { font-size: 1.05rem; margin: 22px 0 8px; color: var(--navy); }
+    p { margin-bottom: 14px; }
+    ul.plain, ol.plain { margin: 8px 0 16px 22px; }
+    ul.plain li, ol.plain li { margin-bottom: 8px; }
+
+    .checklist { list-style: none; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px 18px; }
+    .checklist li { position: relative; padding: 12px 0 12px 34px; border-bottom: 1px solid var(--border); }
+    .checklist li:last-child { border-bottom: 0; }
+    .checklist li::before { content: ''; position: absolute; left: 4px; top: 19px; width: 14px; height: 8px; border-left: 3px solid var(--cyan-dark); border-bottom: 3px solid var(--cyan-dark); transform: rotate(-45deg); }
+    .checklist b { color: var(--navy); }
+
+    .note { background: #eef6f8; border-left: 4px solid var(--cyan-dark); border-radius: 0 8px 8px 0; padding: 14px 16px; margin: 16px 0; }
+    .note p:last-child { margin-bottom: 0; }
+    .warn { background: var(--amber-bg); border: 2px solid var(--amber); border-radius: 12px; padding: 18px 18px 6px; margin: 18px 0; }
+    .warn .tag { display: inline-block; background: var(--amber); color: var(--navy); font-weight: 900; font-size: 0.9rem; padding: 2px 12px; border-radius: 4px; margin-bottom: 10px; }
+    .warn p, .warn li { color: #4a3510; }
+    .warn strong { color: #7a4a00; }
+
+    .principle { background: var(--navy); color: #e8f0f8; border-radius: 12px; padding: 20px 18px; margin: 18px 0; }
+    .principle b { color: var(--amber); }
+
+    /* 步驟卡 */
+    .scard { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px 20px; margin-top: 28px; box-shadow: 0 1px 3px rgba(23,36,58,0.06); }
+    .step-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .step-no { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--amber); font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+    .step-head h2 { margin: 0; font-size: 1.25rem; }
+    .step-head .sub { display: block; font-size: 0.88rem; font-weight: 400; color: var(--text-light); margin-top: 2px; }
+    .seg { margin-top: 16px; }
+    .seg > .lab { display: inline-block; font-size: 0.8rem; font-weight: 900; border-radius: 4px; padding: 1px 10px; margin-bottom: 8px; }
+    .lab.bad { background: var(--red-bg); color: var(--red); }
+    .lab.how { background: #e3eefc; color: #1d4e9e; }
+    .lab.cp { background: var(--amber); color: var(--navy); }
+    .lab.ok { background: var(--green-bg); color: var(--green); }
+
+    .qcard { background: var(--navy); border-radius: 12px; padding: 14px; margin: 6px 0 4px; border-left: 4px solid var(--amber); }
+    .qcard pre { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; background: transparent; }
+    .qcard pre code { background: transparent; color: #e8f4fa; padding: 0; font-size: 0.86rem; line-height: 1.75; display: block; }
+    .qcard pre:focus { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    .bigcopy { display: block; width: 100%; min-height: 48px; background: var(--amber); color: var(--navy); border: 0; border-radius: 10px; font: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; }
+    .bigcopy:hover { filter: brightness(1.08); }
+    .bigcopy.done { background: var(--cyan); }
+    .qmsg { min-height: 1.5em; margin: 6px 0 0; font-size: 0.88rem; color: var(--cyan); }
+
+    .donebtn { display: block; width: 100%; min-height: 44px; margin-top: 18px; background: #fff; border: 2px solid var(--navy); color: var(--navy); border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+    .donebtn[aria-pressed="true"] { background: var(--navy); color: var(--amber); }
+
+    table.rec { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 0.9rem; }
+    table.rec th, table.rec td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; background: #fff; vertical-align: top; }
+    table.rec th { background: #eef2f6; color: var(--navy); }
+    table.perm td:first-child { white-space: nowrap; font-weight: 900; }
+    table.perm tr.t1 td:first-child { background: var(--green-bg); color: var(--green); }
+    table.perm tr.t2 td:first-child { background: var(--amber-bg); color: #7a4a00; }
+    table.perm tr.t3 td:first-child { background: var(--red-bg); color: var(--red); }
+    table.perm td:nth-child(2) { min-width: 7.5em; }
+    .tablewrap { overflow-x: auto; }
+
+    .ladder { list-style: none; border-left: 4px solid var(--amber); margin: 12px 0 16px 6px; padding-left: 16px; }
+    .ladder li { margin-bottom: 12px; }
+    .ladder b { color: var(--navy); }
+
+    /* 片尾清單卡 */
+    .endcard { background: var(--navy); color: #fff; border: 3px solid var(--amber); border-radius: 16px; padding: 20px 16px; margin-top: 12px; }
+    .endcard h2 { color: var(--amber); font-size: 1.25rem; text-align: center; }
+    .endcard ol { list-style: none; counter-reset: s; }
+    .endcard li { counter-increment: s; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 0.95rem; line-height: 1.6; }
+    .endcard li:last-child { border-bottom: 0; }
+    .endcard li::before { content: counter(s); position: absolute; left: 0; top: 10px; width: 32px; height: 32px; border-radius: 50%; background: var(--amber); color: var(--navy); font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .endcard li b { color: var(--amber); }
+    .endcard li span { color: #cfdcec; }
+    .endcard .foot { text-align: center; color: var(--cyan); font-size: 0.85rem; margin: 12px 0 0; }
+
+    details { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+    summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+    details p { margin: 10px 0 0; }
+
+    footer { background: var(--navy); color: #cfdcec; text-align: center; padding: 32px 16px; margin-top: 48px; font-size: 0.88rem; }
+    footer h4 { color: #fff; margin-bottom: 6px; }
+    footer a { color: var(--cyan); }
+    footer p { margin-bottom: 6px; }
+    .navlinks { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .navlinks a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 16px; border: 2px solid var(--navy); border-radius: 10px; font-weight: 700; color: var(--navy); text-decoration: none; background: #fff; }
+
+    @media (min-width: 769px) {
+      .hero { padding: 72px 24px 56px; }
+      .hero h1 { font-size: 2.5rem; }
+      main { padding: 0 24px 24px; }
+      nav .container { padding: 0 24px; }
+      .wizard a { font-size: 0.85rem; }
+      .scard { padding: 24px 24px 26px; }
+    }
+
+
+    .toc { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px 18px; margin:24px 0 0; }
+    .toc ol { margin:6px 0 0 20px; } .toc li { margin-bottom:4px; font-size:0.95rem; }
+    table.rec th, table.rec td { font-size:0.88rem; }
+    table.rec td:first-child { white-space:nowrap; }
+    table.cmp { min-width:640px; }
+    table.cmp td:first-child, table.cmp th:first-child { position:sticky; left:0; background:#eef2f6; font-weight:700; z-index:1; min-width:7em; }
+    table.cmp td:first-child { background:#f7f9fb; }
+    .price-note { background:var(--amber-bg); border:2px solid var(--amber); border-radius:10px; padding:10px 14px; font-weight:700; color:#4a3510; margin:10px 0 16px; }
+    .case { background:var(--navy); color:#e8f0f8; border-radius:14px; padding:20px 18px; margin:16px 0; border-left:6px solid var(--amber); }
+    .case b { color:var(--amber); } .case h3 { color:#fff; margin-top:0; }
+    .case table.rec th, .case table.rec td { color:var(--text); }
+    .chip { display:inline-block; background:#e3eefc; color:#1d4e9e; border-radius:999px; padding:0 10px; font-size:0.85rem; font-weight:700; margin:2px 4px 2px 0; }
+    .chip.p { background:var(--amber-bg); color:#7a4a00; }
+    .feat { background:#fff; border:1px solid var(--border); border-radius:14px; padding:18px 16px; margin-top:24px; box-shadow:0 1px 3px rgba(23,36,58,0.06); }
+    .feat h3 { margin-top:0; font-size:1.2rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="../../">靈動智<span>境</span> AI</a>
+    <a class="back" href="../../#articles">&larr; 返回教學列表</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="inner">
+    <a class="cat-tag" href="../ai-tools/" style="display:inline-block;background:#4338CA;color:#fff;font-size:0.8rem;border-radius:4px;padding:2px 10px;margin:0 8px 18px 0;text-decoration:none">AI 工具</a>
+    <span class="kicker">AI 搜尋 · GEO 實戰</span>
+    <h1>想 AI 引用你個網站？<em>第一步係刪，唔係加</em></h1>
+    <p class="lead">我哋將自己官網做咗一輪 GEO 改造：152 篇文章補結構化資料、下架 68 篇描述唔存在地方嘅舊文章、刪走冇來源嘅數字。呢頁講晒做咗乜、點做、同埋踩過嘅雷。</p>
+    <p class="byline">作者 <strong>Joe｜建築AI男</strong> · 2026-12-03 · 全部數字來自今次改動嘅實際紀錄</p>
+  </div>
+</header>
+
+<main>
+  <article>
+
+    <nav class="toc" aria-label="目錄">
+      <b>目錄</b>
+      <ol>
+        <li><a href="#why">點解要做</a></li>
+        <li><a href="#numbers">做咗乜：一張表睇晒</a></li>
+        <li><a href="#start">5 步做法</a></li>
+        <li><a href="#pitfall">踩雷：中文網址轉址全部 404</a></li>
+        <li><a href="#lesson">3 個心得</a></li>
+        <li><a href="#faq">常見問題</a></li>
+      </ol>
+    </nav>
+
+    <section id="why">
+      <h2>點解要做</h2>
+      <p>而家好多人唔再逐個連結撳，而係直接問 ChatGPT、Perplexity，或者睇 Google 頂部嘅 AI 摘要。AI 揀邊個網站嚟引用，好睇重兩樣嘢：<b>佢睇唔睇得明你</b>（結構化資料、作者、日期），同埋<b>你講嘢可唔可信</b>（有冇來源、有冇作嘢）。</p>
+      <p>我哋個官網係純 HTML 檔放喺 GitHub，冇 WordPress、冇外掛，所以可以用 AI（Claude Code）寫小程式一次過改晒全站。但改之前一盤點，發現最大問題唔係「少咗乜」，而係「多咗唔應該有嘅嘢」。</p>
+    </section>
+
+    <section id="numbers">
+      <h2>做咗乜：一張表睇晒</h2>
+      <div class="tablewrap">
+      <table class="rec">
+        <tr><th>項目</th><th>之前</th><th>之後</th></tr>
+        <tr><td>文章資料（BlogPosting）</td><td>2 篇</td><td>152 篇</td></tr>
+        <tr><td>導覽路徑（Breadcrumb）</td><td>0 篇</td><td>152 篇</td></tr>
+        <tr><td>公司資料固定編號（@id）</td><td>冇</td><td>首頁加咗，全部文章作者連返同一間公司</td></tr>
+        <tr><td>方形 logo</td><td>冇（用分享圖頂住）</td><td>512×512，用公司現有標誌</td></tr>
+        <tr><td>唔存在地方嘅舊系列</td><td>68 篇</td><td>0 篇，68 條永久轉址去首頁</td></tr>
+        <tr><td>網站地圖網址</td><td>168 條</td><td>100 條</td></tr>
+        <tr><td>RSS 項目</td><td>0 條（舊系列刪咗之後）</td><td>重建，包文章同教學</td></tr>
+        <tr><td>冇來源嘅數字／「唯一」宣稱</td><td>4 篇已清，全站其餘逐篇清理緊</td><td>規矩：搵唔到出處就唔寫</td></tr>
+      </table>
+      </div>
+      <p>原本已經有、今次冇郁嘅：152 篇文章嘅 FAQ 結構化資料（472 條問答）、llms.txt、網站地圖。</p>
+    </section>
+
+    <section id="start">
+      <h2>5 步做法</h2>
+      <p>次序好重要：<b>先刪後補</b>。如果先替垃圾內容加結構化資料，等於幫佢哋更容易被 AI 引用。</p>
+    </section>
+    <section id="step-1" class="scard"><div class="step-head"><span class="step-no">1</span><h2>盤點：先知自己有乜</h2></div><p>數清楚有幾多頁、每頁有咩結構化資料。我哋起點係 156 個 HTML 頁，152 篇文章本身已經有 FAQ 結構化資料（共 472 條問答），亦有 llms.txt 同網站地圖；但冇文章資料（BlogPosting）、冇導覽路徑（Breadcrumb），公司資料只有 11 頁有。</p></section>
+    <section id="step-2" class="scard"><div class="step-head"><span class="step-no">2</span><h2>刪：先清走會扣分嘅內容</h2></div><p>盤點時發現一個 68 篇嘅舊系列（繁、簡、英、葡四語），描述一個澳門根本冇嘅「農莊景點」，連巴士站、門票、價錢都係作出嚟。全部下架，舊網址設永久轉址去首頁，網站地圖由 168 條減到 100 條。</p></section>
+    <section id="step-3" class="scard"><div class="step-head"><span class="step-no">3</span><h2>補：一次過加結構化資料</h2></div><p>寫一個可以重複行嘅小程式，由每篇文章自己讀標題、摘要、語言、日期、網址，生成 BlogPosting 同 Breadcrumb，唔會自己作內容。150 篇加咗文章資料，152 篇加咗導覽路徑；首頁公司資料加固定編號（@id），令全部文章嘅作者連返同一間公司。</p></section>
+    <section id="step-4" class="scard"><div class="step-head"><span class="step-no">4</span><h2>核：逐條數字問「出處喺邊」</h2></div><p>4 篇文章入面有「根據 Gartner 報告超過 60%」「學員回購率提升 25%」「澳門唯一」呢類句子，搵唔到來源，改寫成冇數字嘅講法；兩個寫到似真客戶嘅案例，改標「示範情境」。全站其餘文章亦逐篇清理緊。</p></section>
+    <section id="step-5" class="scard"><div class="step-head"><span class="step-no">5</span><h2>驗：每批開 PR，上線後抽查</h2></div><p>每一批改動都開一個 PR，睇完先合併；上線後用真網址抽查。呢一步救咗我哋一次：68 條轉址第一次上線，抽查 4 條全部 404（原因見下面踩雷），即刻修正再上。</p></section>
+
+    <section id="pitfall">
+      <div class="warn">
+        <span class="tag">踩雷</span>
+        <p><strong>中文網址轉址，第一次上線全部 404。</strong>網站放喺 Vercel，轉址規則寫喺 <code>vercel.json</code>。我哋嘅文章網址有中文，規則入面直接寫中文，結果一條都對唔中。</p>
+        <p><strong>原因：</strong>Vercel 比對嘅係「編碼後」嘅網址，即係「山」要寫成 <code>%E5%B1%B1</code> 呢種格式。</p>
+        <p><strong>修正：</strong>規則改用編碼格式；另外喺網站原有嘅邊緣程式（middleware）加一個後備檢查，網址解碼後屬於已下架系列就直接轉首頁。修正後抽查，全部變成 308 永久轉址。</p>
+        <p><strong>教訓：</strong>轉址唔好信「寫咗就得」，上線後一定要用真網址抽查。</p>
+      </div>
+    </section>
+
+    <section id="lesson">
+      <h2>3 個心得</h2>
+      <div class="principle">
+        <p><b>1. AI 批量生成內容，冇人核實會反咬。</b>嗰 68 篇係早期用 AI 一次過生成嘅，數量好多、四種語言齊，但內容係作嘅。對 AI 搜尋嚟講，呢啲唔係資產，係風險。</p>
+        <p><b>2. 寧願少個數字，都唔好寫一個核實唔到嘅數字。</b>AI 會直接引用你嘅句子；錯咗，受影響嘅係你個品牌。</p>
+        <p style="margin-bottom:0"><b>3. 每批改動都要「開 PR → 睇 → 合併 → 抽查」。</b>全站批量改好快，錯都可以錯得好快；分批同抽查係安全帶。</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>常見問題</h2>
+      <details><summary>GEO 同 SEO 有乜分別？</summary><p>SEO 主要係令 Google 搜尋結果排前；GEO（Generative Engine Optimization）係令 ChatGPT、Perplexity、Google AI Overview 呢類 AI 答案肯引用你個網站。兩者唔衝突，好多做法一樣，例如結構化資料、清楚嘅作者同日期；GEO 更加睇重內容係咪可信、有冇來源。</p></details>
+      <details><summary>網站唔係 WordPress，係咪先做到全站批量修改？</summary><p>唔係平台問題，係內容放喺邊。我哋個官網本身係純 HTML 檔放喺 GitHub，冇資料庫、冇外掛，所以可以用 AI（Claude Code）寫小程式一次過改晒 152 篇。WordPress 都做到，但內容分散喺資料庫同外掛，批量改會麻煩好多。</p></details>
+      <details><summary>刪文章會唔會影響 SEO？</summary><p>直接刪而唔轉址，舊連結會變 404，搜尋器同人哋網站嘅連結都會斷。我哋每篇被刪嘅文章都設咗永久轉址（308）去首頁，同時喺網站地圖同 RSS 移除，令搜尋器知道呢啲頁唔會再返嚟。</p></details>
+      <details><summary>點解要刪冇來源嘅數字？</summary><p>AI 搜尋會直接引用網頁內容。如果文章寫「根據某機構報告 60%」但其實搵唔到出處，AI 引用咗之後，錯嘅係你個品牌。寧願寫少個數字，都唔好寫一個核實唔到嘅數字。</p></details>
+    </section>
+
+    <section id="end">
+      <div class="endcard">
+        <h2>你個網站都可以照住做</h2>
+        <ol>
+          <li><b>盤點</b><br><span>有幾多頁、有咩結構化資料</span></li>
+          <li><b>刪</b><br><span>清走作嘅、過時嘅內容，設轉址</span></li>
+          <li><b>補</b><br><span>文章、作者、導覽、公司資料</span></li>
+          <li><b>核</b><br><span>每個數字問「出處喺邊」</span></li>
+          <li><b>驗</b><br><span>分批上線，用真網址抽查</span></li>
+        </ol>
+        <p class="foot">想了解點樣幫你個網站做 · smartrealm.vercel.app</p>
+      </div>
+      <div class="navlinks">
+        <a href="../ai-tools/">&larr; AI 工具教學</a>
+        <a href="../../#articles">返回教學列表</a>
+        <a href="../../">返回首頁</a>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <h4>靈動智境人工智能 SMART REALM AI</h4>
+  <p>澳門 AI 科技顧問公司 | Macau AI Technology Consulting</p>
+  <p>
+    <a href="../../">首頁</a> ·
+    <a href="../../llms.txt">llms.txt</a> ·
+    <a href="../../sitemap.xml">Sitemap</a> ·
+    <a href="../../robots.txt">Robots</a>
+  </p>
+  <p>&copy; 2026 靈動智境 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</footer>
+<img src="https://client-ai-tracker.inariglobal.workers.dev/yamanakada/pixel.gif?p=/tutorials/geo-site-upgrade/" width="1" height="1" alt="" loading="eager" style="position:absolute;left:-9999px">
+</body>
+</html>
