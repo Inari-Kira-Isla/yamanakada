@@ -1,1032 +1,589 @@
 /* ==========================================================================
-   landing.css — 靈動智境 SMART REALM 商業頁設計系統
+   landing.css — 靈動智境 SMART REALM 商業頁設計系統（方向 C：漫畫分格）
    --------------------------------------------------------------------------
    用途：服務、收費、作品、模版等新頁共用嘅設計 token 同組件。
-   方向：瑞士式網格——秩序、單一重點色（cobalt）、靠排版建立氣質；
-         唔用漸層、玻璃擬態、陰影浮起同 emoji 圖示。
+   方向：直接沿用靈動智境自家漫畫宣傳片嘅語言——
+         漫畫紙底、3px 粗黑框分格、對白泡、網點、擬聲大字，品牌 cobalt 做唯一重點色。
+         黑框分格係版面本身（決定閱讀次序），唔係裝飾卡；
+         唔用漸層、玻璃擬態、圓角卡浮起、emoji 圖示、置中 hero。
 
-   使用方法：
-   1. 喺 <head> 載入（同源檔，符合現有 CSP style-src 'self'）：
+   使用方法（新頁先用，舊頁唔會受影響）：
+   1. <head> 載入字體同本檔（同源檔，符合現有 CSP style-src 'self'；字體來源
+      fonts.googleapis.com／fonts.gstatic.com 已喺 CSP 白名單）：
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Chiron+Hei+HK:wght@900&display=swap&text=（該頁用到嘅顯示字）">
         <link rel="stylesheet" href="/assets/landing.css">
-   2. 新頁 <body class="lp">：啟用基本排版（字體、字級、連結色）。
-      舊頁（文章、教學）只想用導覽列／頁尾時，唔使加 .lp——
-      所有 .lp-* 組件自帶字體同 box-sizing，唔會改動舊頁正文。
-   3. 本檔規則本身冇引用任何外部資源（冇 @import、url()、字體檔或圖片；
-      上面字體連結只係用法說明）；可長期快取。
+      ・顯示字（標題、對白泡、擬聲字）用 Chiron Hei HK 900＋Anton；
+        靜態頁由生成器收集頁面文字，用 `text=` 子集只下載用到嘅字形（實測每頁約 60–90KB）。
+      ・正文用系統字（蘋方／思源／微軟正黑），零下載。
+   2. <body class="lp">：所有元素樣式只喺 .lp 入面生效；token 用 --lp- 前綴，唔會撞舊頁變數。
+   3. 動畫 JS：<script src="/assets/landing.js" defer></script>（可選，漸進增強）。
+      冇 JS：影片只顯示海報圖，內容全部可見；減少動態（prefers-reduced-motion）：零動畫、唔自動播片。
+   4. 本檔只用 data: SVG（網點、對白泡尾）——CSP img-src 已准 data:；冇 @import、冇外部字體檔。
    ========================================================================== */
 
 
 /* --------------------------------------------------------------------------
-   1. 色彩 token
-   全部對比度以 WCAG 2.x 公式實算；正文配色一律 ≥ 4.5:1。
+   1. Token：色、字、框、間距
+   對比度以 WCAG 2.x 公式實算（正文 ≥4.5:1、大字 ≥3:1），數字見每行註解。
    -------------------------------------------------------------------------- */
 :root {
-  /* 1a. 淺色區（頁面主體） */
-  --paper:        #F6F3EC; /* 頁面底色：暖白紙，唔用純白 */
-  --paper-deep:   #EFEBE2; /* 表頭、空狀態等次一級底色 */
-  --surface:      #FFFFFF; /* 卡片、表格底 */
-  --ink:          #18232D; /* 正文、標題（paper 上 14.39:1） */
-  --muted:        #4F5B66; /* 次要文字、日期、標籤（paper 上 6.27:1） */
-  --rule:         #DDD6C8; /* 1px 分隔線；屬裝飾，故意低對比 */
+  /* 1a. 漫畫紙同墨 */
+  --lp-paper:      #F6F5F1; /* 頁面底：漫畫紙（帶少少灰，唔係「高級米色」） */
+  --lp-white:      #FFFFFF; /* 分格內底色 */
+  --lp-ink:        #111111; /* 墨：正文、框線、黑格底（paper 上 17.9:1；白上 18.9:1） */
+  --lp-muted:      #45443F; /* 次要文字（paper 上 9.2:1；白上 9.9:1） */
+  --lp-ink-soft:   #E6E6E6; /* 黑格入面嘅次要字（ink 上 15.4:1） */
+  --lp-speed:      #2C2C2C; /* 黑格速度線；裝飾，故意低對比 */
 
-  /* 1b. 品牌重點色：全站只有呢一個重點色 */
-  --cobalt:       #245CFF; /* 主按鈕底、時間線、重點標記；白字 5.19:1；只作大字或圖形，唔做正文字色 */
-  --cobalt-ink:   #1D4ED8; /* 正文連結、按鈕 hover、焦點環（paper 上 6.05:1，白字 6.70:1） */
+  /* 1b. 品牌重點色：全站只有呢一個 */
+  --lp-cobalt:     #245CFF; /* 主按鈕底、重點底線、cobalt 格底（白字 5.19:1） */
+  --lp-cobalt-ink: #1D4ED8; /* 正文連結、電郵大字（paper 上 6.05:1；白上 6.70:1） */
 
-  /* 1c. 深色區（CTA 條、頁尾） */
-  --night:        #18232D; /* 深色區底 */
-  --night-text:   #E8E3D6; /* 深色區正文（12.44:1） */
-  --night-muted:  #A9A396; /* 深色區次要文字（6.35:1） */
-  --night-accent: #8FB0FF; /* 深色區連結、重點、焦點環（7.46:1） */
-  --night-rule:   #34414D; /* 深色區分隔線；裝飾 */
+  /* 1c. 狀態色 */
+  --lp-todo:       #8A4B00; /* 收費「待定」（白上 6.80:1；paper 上 6.3:1） */
 
-  /* 1d. 狀態色 */
-  --todo:         #8A4B00; /* 收費頁「待定」字（paper 6.14:1、surface 6.80:1） */
+  /* 1d. 字體 */
+  --lp-font-display: 'Chiron Hei HK', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; /* 顯示字：900 粗黑 */
+  --lp-font-latin:   'Anton', 'Chiron Hei HK', Impact, 'Arial Narrow', sans-serif; /* 英文窄身大字：字標、電郵 */
+  --lp-font-body:    'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; /* 正文：系統字 */
+  --lp-font-mono:    ui-monospace, 'SF Mono', Menlo, Consolas, monospace; /* 標籤、時間碼、交付物 */
 
+  /* 1e. 字級（手機 → 桌面） */
+  --lp-fs-body:  clamp(1rem, .96rem + .2vw, 1.0625rem);       /* 16 → 17px */
+  --lp-fs-small: .9375rem;                                    /* 15px */
+  --lp-fs-label: .8125rem;                                    /* 13px 等寬標籤 */
+  --lp-fs-h1:    clamp(3.75rem, 9.4vw, 9.375rem);             /* 60 → 150px：主標「靈動智境」 */
+  --lp-fs-h1-en: clamp(1.625rem, 3.4vw, 3.25rem);             /* 26 → 52px：SMART REALM AI */
+  --lp-fs-h2:    clamp(2.375rem, 5vw, 4.5rem);                /* 38 → 72px：章節標題 */
+  --lp-fs-h3:    clamp(1.375rem, 2.2vw, 2rem);                /* 22 → 32px：格內標題 */
+  --lp-fs-sfx:   clamp(7.5rem, 13vw, 12.5rem);                /* 120 → 200px：擬聲大字（裝飾） */
 
-  /* ------------------------------------------------------------------------
-     2. 字體 token
-     中文同現站一致用 Noto Sans TC（Google Fonts，已喺 CSP 白名單）；
-     標籤、編號、日期用系統等寬字，零下載。
-     ------------------------------------------------------------------------ */
-  --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* 1f. 框、格、間距 */
+  --lp-b:      3px;                     /* 分格粗黑框 */
+  --lp-b-thin: 2px;                     /* 圖說框、標籤框 */
+  --lp-gut:    12px;                    /* 分格之間嘅「白溝」 */
+  --lp-pad:    clamp(16px, 2.4vw, 32px);/* 格內留白 */
+  --lp-edge:   clamp(12px, 2.4vw, 32px);/* 頁邊 */
+  --lp-max:    1400px;                  /* 最大版心 */
+  --lp-sec:    clamp(64px, 11vh, 128px);/* 章節上下距 */
+  --lp-shadow: 4px 4px 0 var(--lp-ink); /* 按鈕「印歪」硬陰影（唔係柔和陰影） */
+  --lp-ease:   cubic-bezier(.22, 1, .36, 1);
 
-  /* 字級：手機 → 桌面用 clamp 平滑過渡 */
-  --fs-body:  clamp(1.0625rem, 1rem + 0.25vw, 1.125rem); /* 17 → 18px */
-  --fs-small: 0.9375rem;                                  /* 15px：卡片說明、表格 */
-  --fs-label: 0.8125rem;                                  /* 13px：等寬標籤 */
-  --fs-lead:  clamp(1.125rem, 1rem + 0.6vw, 1.375rem);    /* 18 → 22px：副標 */
-  --fs-h1:    clamp(2rem, 6vw, 3.25rem);                  /* 32 → 52px */
-  --fs-h2:    clamp(1.5rem, 3.6vw, 2.125rem);             /* 24 → 34px */
-  --fs-h3:    1.125rem;                                   /* 18px */
-
-  --lh-body:    1.8;   /* 中文正文需要較鬆行高 */
-  --lh-heading: 1.25;
-  --ls-label:   0.06em;
-
-
-  /* ------------------------------------------------------------------------
-     3. 間距、網格、形狀 token（基數 8px）
-     ------------------------------------------------------------------------ */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
-
-  --section-y:   56px;   /* 區塊上下距：手機 56px，桌面於下面 media query 改 96px */
-  --page-x:      16px;   /* 頁邊：手機 16px，桌面 24px */
-  --max-width:   1120px; /* 最大內容寬 */
-  --prose-width: 40rem;  /* 長文欄寬 */
-  --gutter:      24px;   /* 網格欄距 */
-
-  --radius:      4px;    /* 全站唯一圓角 */
-  --border:      1px solid var(--rule);
-  --tap:         44px;   /* 最小觸控目標 */
-  --nav-h:       56px;
-}
-
-@media (min-width: 900px) {
-  :root {
-    --section-y: 96px;
-    --page-x: 24px;
-  }
+  /* 1g. 網點（漫畫網紙）：8px 一格、22% 墨點；只做底紋，字一律放喺白底上 */
+  --lp-tone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='2' cy='2' r='1.15' fill='%23111' fill-opacity='.22'/%3E%3Ccircle cx='6' cy='6' r='1.15' fill='%23111' fill-opacity='.22'/%3E%3C/svg%3E");
 }
 
 
 /* --------------------------------------------------------------------------
-   4. 基礎設定
-   box-sizing 同防橫捲規則套用到 .lp 頁面同所有 .lp-* 組件；
-   排版基礎只套用 body.lp，唔影響舊頁。
+   2. 基本排版（只限 body.lp）
    -------------------------------------------------------------------------- */
-:where(.lp, .lp *, [class^="lp-"], [class^="lp-"] *, [class*=" lp-"], [class*=" lp-"] *),
-:where(.lp, .lp *, [class^="lp-"], [class^="lp-"] *, [class*=" lp-"], [class*=" lp-"] *)::before,
-:where(.lp, .lp *, [class^="lp-"], [class^="lp-"] *, [class*=" lp-"], [class*=" lp-"] *)::after {
-  box-sizing: border-box;
-  min-width: 0; /* 防止 grid／flex 子項撐闊頁面 */
-}
-
 body.lp {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  overflow-wrap: anywhere; /* 長英文、長網址都可以斷行 */
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  font: 400 var(--lp-fs-body)/1.75 var(--lp-font-body);
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+  accent-color: var(--lp-cobalt);
+  overflow-wrap: break-word;
 }
+.lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
+.lp ::selection { background: var(--lp-cobalt); color: var(--lp-white); }
+.lp img, .lp video, .lp svg { display: block; max-width: 100%; }
+.lp a { color: var(--lp-cobalt-ink); text-underline-offset: .22em; }
+.lp :focus-visible { outline: 3px solid var(--lp-cobalt); outline-offset: 3px; }
+.lp h1, .lp h2, .lp h3 { margin: 0; font-family: var(--lp-font-display); font-weight: 900; letter-spacing: .02em; }
+.lp h2 { font-size: var(--lp-fs-h2); line-height: 1.05; }
+.lp h3 { font-size: var(--lp-fs-h3); line-height: 1.2; }
+.lp p { margin: 0 0 1em; }
 
-:where(.lp) img,
-:where(.lp) svg,
-:where(.lp) video {
-  max-width: 100%;
-  height: auto;
-}
+/* 跳到主要內容（鍵盤用戶） */
+.lp-skip { position: absolute; left: -999px; top: 0; z-index: 99; background: var(--lp-ink); color: var(--lp-white) !important; padding: 8px 12px; }
+.lp-skip:focus { left: 8px; }
 
-/* 標題：一律靠左、粗體；中文唔用斜體。
-   基礎規則用 :where() 令權重為零，組件樣式可以直接覆蓋。 */
-:where(.lp) h1,
-:where(.lp) h2,
-:where(.lp) h3 {
-  margin: 0;
-  font-weight: 700;
-  font-style: normal;
-  line-height: var(--lh-heading);
-  letter-spacing: 0.01em;
-  text-wrap: balance;
-}
-:where(.lp) h1 { font-size: var(--fs-h1); }
-:where(.lp) h2 { font-size: var(--fs-h2); }
-:where(.lp) h3 { font-size: var(--fs-h3); }
-:where(.lp) p  { margin: 0; }
+/* 只畀讀屏器讀 */
+.lp-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* 正文連結：用 cobalt-ink 保正文對比；底線常駐，唔淨靠顏色分辨 */
-:where(.lp) a {
-  color: var(--cobalt-ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-:where(.lp) a:hover { text-decoration-thickness: 2px; }
+/* 版心 */
+.lp-container { max-width: var(--lp-max); margin: 0 auto; padding: 0 var(--lp-edge); }
 
-/* 鍵盤焦點：2px 焦點環，淺色區用 cobalt-ink */
-.lp :focus-visible,
-[class^="lp-"] :focus-visible,
-[class*=" lp-"] :focus-visible {
-  outline: 2px solid var(--cobalt-ink);
-  outline-offset: 2px;
-}
+/* 章節：上下距 */
+.lp-section { padding: var(--lp-sec) 0; }
+.lp-section--flush { padding-top: 0; }
 
-/* 跳到主內容（鍵盤用家） */
-.lp-skip {
-  position: absolute;
-  left: var(--space-4);
-  top: -100px;
-  z-index: 10;
-  padding: var(--space-2) var(--space-4);
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--font-sans);
-}
-.lp-skip:focus { top: var(--space-2); }
+/* 章節標題：大標＋一句說明，底部對齊（唔置中） */
+.lp-chap { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; margin-bottom: 24px; }
+.lp-chap p { margin: 0 0 6px; max-width: 28em; color: var(--lp-muted); }
+
+/* 等寬標籤：編號、日期、分類 */
+.lp-label { font: 600 var(--lp-fs-label)/1.5 var(--lp-font-mono); letter-spacing: .04em; }
 
 
 /* --------------------------------------------------------------------------
-   5. 版面容器同 12 欄網格
-   桌面 12 欄、平板 8 欄、手機 4 欄；手機一律單欄排。
+   3. 漫畫基本件：分格、網點、擬聲字、圖說框、對白泡、速度線、標籤
    -------------------------------------------------------------------------- */
-.lp-container {
-  width: 100%;
-  max-width: calc(var(--max-width) + 2 * var(--page-x));
-  margin-inline: auto;
-  padding-inline: var(--page-x);
+
+/* 3a. 一格（panel）：粗黑框、白底、內容唔會溢出 */
+.lp-panel {
+  position: relative;
+  min-width: 0;                         /* 防 grid 被內容撐闊（L025） */
+  border: var(--lp-b) solid var(--lp-ink);
+  background: var(--lp-white);
+  overflow: hidden;
+}
+.lp-panel--ink    { background: var(--lp-ink); color: var(--lp-white); }
+.lp-panel--cobalt { background: var(--lp-cobalt); color: var(--lp-white); }
+.lp-panel--tone   { background-color: var(--lp-white); background-image: var(--lp-tone); }
+.lp-panel--ink a, .lp-panel--cobalt a { color: var(--lp-white); }
+
+/* 3b. 一版（page）：12 欄格線、格與格之間 12px 白溝 */
+.lp-page { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--lp-gut); }
+
+/* 3c. 格入面嘅片／圖：鋪滿、裁切 */
+.lp-media { width: 100%; height: 100%; object-fit: cover; }
+
+/* 3d. 片／圖左下嘅黑底時間碼標籤 */
+.lp-media__tag {
+  position: absolute; left: 10px; bottom: 10px; z-index: 2;
+  max-width: calc(100% - 20px);
+  background: var(--lp-ink); color: var(--lp-white);
+  font: 600 .75rem/1.5 var(--lp-font-mono); padding: 4px 8px;
 }
 
-.lp-prose { max-width: var(--prose-width); }
-.lp-prose > * + * { margin-top: var(--space-4); }
+/* 3e. 擬聲大字（裝飾，aria-hidden）：空心描邊字，貼格右上角 */
+.lp-sfx {
+  position: absolute; right: -.06em; top: -.12em;
+  font: 900 var(--lp-fs-sfx)/1 var(--lp-font-display);
+  color: transparent; -webkit-text-stroke: 3px var(--lp-ink);
+  opacity: .9; pointer-events: none; user-select: none;
+}
+.lp-panel--ink .lp-sfx, .lp-panel--cobalt .lp-sfx { -webkit-text-stroke-color: var(--lp-white); }
 
-.lp-section {
-  padding-block: var(--section-y);
-  border-top: var(--border); /* 區塊之間用 1px 線分隔，唔用陰影或色塊 */
-}
-.lp-section--flush { border-top: 0; }
-
-.lp-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--gutter);
-}
-@media (min-width: 600px) {
-  .lp-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-}
-@media (min-width: 900px) {
-  .lp-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+/* 3f. 圖說框（漫畫旁白方框） */
+.lp-cap {
+  display: inline-block; align-self: flex-start;
+  background: var(--lp-white); color: var(--lp-ink);
+  border: var(--lp-b-thin) solid var(--lp-ink);
+  padding: 6px 12px; font: 900 1.125rem/1.4 var(--lp-font-display);
 }
 
-/* 區塊標題：桌面左邊標題（7 欄）、右邊說明（5 欄），形成固定左右節奏 */
-.lp-section__head {
-  display: grid;
-  gap: var(--space-4);
-  margin-bottom: var(--space-7);
+/* 3g. 對白泡：橢圓白泡＋黑框＋尖尾（尾用兩層 clip-path 三角，唔使 SVG）
+   預設尾向上（講嘢嘅人喺上面）；--tail-down 尾向下左；--pill 長條泡 */
+.lp-bubble {
+  position: relative; z-index: 3;
+  background: var(--lp-white); color: var(--lp-ink);
+  border: var(--lp-b) solid var(--lp-ink); border-radius: 50%;
+  padding: 22px 34px; max-width: 15em; margin: 0;
+  font: 900 clamp(1.25rem, 2.2vw, 1.875rem)/1.25 var(--lp-font-display);
+  text-align: center;
 }
-.lp-section__head p {
-  color: var(--muted);
-  max-width: 34em;
+.lp-bubble::before, .lp-bubble::after {
+  content: ""; position: absolute; left: 24%; top: -30px; width: 44px; height: 32px;
+  clip-path: polygon(0 100%, 40% 0, 100% 100%);
 }
-@media (min-width: 900px) {
-  .lp-section__head {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--gutter);
-    align-items: end;
-  }
-  .lp-section__head > :first-child { grid-column: 1 / span 7; }
-  .lp-section__head > :last-child:not(:first-child) { grid-column: 8 / span 5; }
-}
+.lp-bubble::before { background: var(--lp-ink); }
+.lp-bubble::after  { background: var(--lp-white); transform: translate(5px, 7px) scale(.78); transform-origin: 40% 100%; }
+.lp-bubble--pill { border-radius: 999px; padding: 14px 28px; text-align: left; max-width: none; }
+.lp-bubble--tail-down::before, .lp-bubble--tail-down::after { top: auto; bottom: -30px; left: 14%; clip-path: polygon(0 0, 100% 0, 18% 100%); }
+.lp-bubble--tail-down::after { transform: translate(5px, -7px) scale(.78); transform-origin: 40% 0; }
 
+/* 3h. 速度線（inline SVG <svg class="lp-speed">，只喺黑格用） */
+.lp-speed { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lp-speed line { stroke: var(--lp-speed); stroke-width: 2; }
 
-/* --------------------------------------------------------------------------
-   6. 等寬標籤、狀態標籤
-   用於步驟編號、日期、分類——資訊本身，唔係裝飾。
-   -------------------------------------------------------------------------- */
-.lp-label {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  line-height: 1.4;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--muted);
+/* 3i. 黑底交付物標籤（等寬） */
+.lp-files {
+  position: relative; display: inline-block; align-self: flex-start;
+  background: var(--lp-ink); color: var(--lp-white);
+  font: 600 var(--lp-fs-label)/1.6 var(--lp-font-mono); padding: 4px 10px;
 }
+.lp-panel--cobalt .lp-files { background: var(--lp-white); color: var(--lp-ink); }
 
-/* 狀態標籤（例如「已完成」「製作中」）：細框，唔填色 */
+/* 3j. 狀態標籤（已完成／製作中）：方框，唔做圓角膠囊 */
 .lp-tag {
-  display: inline-block;
-  padding: 2px var(--space-2);
-  border: 1px solid var(--muted);
-  border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  line-height: 1.5;
-  letter-spacing: var(--ls-label);
-  color: var(--ink);
+  display: inline-block; border: var(--lp-b-thin) solid var(--lp-ink);
+  background: var(--lp-white); color: var(--lp-ink);
+  font: 600 .75rem/1.4 var(--lp-font-mono); padding: 2px 8px;
 }
-.lp-tag--active { border-color: var(--cobalt-ink); color: var(--cobalt-ink); }
+.lp-tag--active { background: var(--lp-cobalt); border-color: var(--lp-cobalt); color: var(--lp-white); }
 
 
 /* --------------------------------------------------------------------------
-   7. 按鈕同文字連結
-   主按鈕：cobalt 底白字、高 48px；次按鈕：ink 字＋1px ink 框。
+   4. 按鈕同文字連結
+   主：cobalt 底白字；次：白底黑字；都係粗黑框＋硬陰影，hover 陰影收細（似「按落去」）
    -------------------------------------------------------------------------- */
 .lp-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 var(--space-5);
-  border: 1px solid var(--cobalt);
-  border-radius: var(--radius);
-  background: var(--cobalt);
-  color: #FFFFFF;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 20px;
+  font: 900 1rem/1 var(--lp-font-display); letter-spacing: .04em; text-decoration: none;
+  border: var(--lp-b) solid var(--lp-ink);
+  background: var(--lp-white); color: var(--lp-ink) !important;
+  box-shadow: var(--lp-shadow);
+  transition: box-shadow .12s var(--lp-ease), transform .12s var(--lp-ease);
 }
-.lp-btn:hover { background: var(--cobalt-ink); border-color: var(--cobalt-ink); }
+.lp-btn:hover { box-shadow: 1px 1px 0 var(--lp-ink); transform: translate(3px, 3px); }
+.lp-btn--pri { background: var(--lp-cobalt); color: var(--lp-white) !important; }
+.lp-btn--sm  { min-height: 44px; padding: 0 14px; font-size: .9375rem; box-shadow: 3px 3px 0 var(--lp-ink); }
+.lp-actions  { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
 
-.lp-btn--secondary {
-  background: transparent;
-  border-color: var(--ink);
-  color: var(--ink);
-}
-.lp-btn--secondary:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-
-/* 細按鈕：導覽列用，高度仍滿足 44px 觸控 */
-.lp-btn--sm { min-height: var(--tap); padding: 0 var(--space-4); font-size: 0.9375rem; }
-
-.lp-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
-}
-
-/* 「了解詳情 →」類文字連結：箭咀係文字一部分，唔另加圖示 */
+/* 文字連結「了解詳情 →」：粗底線 */
 .lp-more {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  font-weight: 700;
-  color: var(--cobalt-ink);
-  text-decoration: none;
-  border-bottom: 0;
+  font: 900 1rem/1.4 var(--lp-font-display); color: var(--lp-ink) !important;
+  text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--lp-cobalt);
 }
-.lp-more:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.lp-more:hover { text-decoration-color: var(--lp-ink); }
+.lp-panel--cobalt .lp-more, .lp-panel--ink .lp-more { color: var(--lp-white) !important; text-decoration-color: var(--lp-white); }
 
 
 /* --------------------------------------------------------------------------
-   8. 導覽列
-   高 56px、紙色底＋底線；桌面顯示 6 個連結＋主按鈕；
-   手機用 <details><summary>選單</summary> 純 HTML 展開，唔使 JS。
-   建議結構：
-   <header class="lp-nav">
-     <div class="lp-container lp-nav__bar">
-       <a class="lp-nav__brand" href="/">靈動智<span>境</span> SMART REALM</a>
-       <ul class="lp-nav__links">…</ul>            (桌面)
-       <a class="lp-btn lp-btn--sm" href="…">查詢服務</a>
-       <details class="lp-nav__menu"><summary>選單</summary><ul>…</ul></details> (手機)
-     </div>
-   </header>
-   當前頁連結加 aria-current="page"。
+   5. 頁頭：字標（黑底白字 SMART REALM＋靈動智境）、連結、查詢掣、影片暫停掣、手機選單
+   手機選單用原生 <details>，唔使 JS
    -------------------------------------------------------------------------- */
-.lp-nav {
-  position: relative;
-  z-index: 5;
-  background: var(--paper);
-  border-bottom: var(--border);
-  font-family: var(--font-sans);
-  color: var(--ink);
-}
-.lp-nav__bar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  min-height: var(--nav-h);
-}
-.lp-nav__brand {
-  margin-right: auto;
-  font-weight: 700;
-  font-size: 1.0625rem;
-  line-height: 1.2;
-  color: var(--ink);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.lp-nav__brand span { color: var(--cobalt); } /* 字標「境」字用品牌色（大字粗體，非正文） */
-.lp-nav__brand small {
-  display: none; /* 手機位唔夠，只喺桌面顯示英文名 */
-  margin-left: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: var(--ls-label);
-  color: var(--muted);
-}
+.lp-nav { position: sticky; top: 0; z-index: 40; background: var(--lp-paper); border-bottom: var(--lp-b) solid var(--lp-ink); }
+.lp-nav__bar { display: flex; align-items: center; gap: 20px; min-height: 60px; }
 
-/* 桌面連結列：手機隱藏 */
-.lp-nav__links {
-  display: none;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  gap: var(--space-1);
+/* 字標：兩格拼埋（L020 兩個名並用） */
+.lp-mark { display: inline-flex; align-items: stretch; flex: none; border: var(--lp-b) solid var(--lp-ink); text-decoration: none; color: var(--lp-ink) !important; }
+.lp-mark b    { background: var(--lp-ink); color: var(--lp-white); font: 400 1.125rem/1 var(--lp-font-latin); letter-spacing: .04em; padding: 6px 10px; display: flex; align-items: center; }
+.lp-mark span { font: 900 .9375rem/1 var(--lp-font-display); letter-spacing: .1em; padding: 6px 10px; display: flex; align-items: center; }
+
+.lp-nav__links { display: flex; gap: 22px; margin: 0 0 0 auto; padding: 0; list-style: none; font: 900 1rem/1 var(--lp-font-display); }
+.lp-nav__links a { color: var(--lp-ink) !important; text-decoration: none; padding: 12px 0; }
+.lp-nav__links a:hover, .lp-nav__links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--lp-cobalt); }
+
+/* 影片暫停／播放掣：冇 JS 時 HTML 帶 hidden，唔會出現 */
+.lp-vidtoggle {
+  flex: none; min-height: 44px; padding: 0 10px; cursor: pointer;
+  background: var(--lp-paper); color: var(--lp-ink);
+  border: var(--lp-b-thin) solid var(--lp-ink);
+  font: 600 .75rem/1 var(--lp-font-mono);
 }
-.lp-nav__links a,
-.lp-nav__menu a {
-  display: flex;
-  align-items: center;
-  min-height: var(--tap);
-  padding: 0 var(--space-3);
-  color: var(--ink);
-  font-size: 0.9375rem;
-  text-decoration: none;
-}
-.lp-nav__links a:hover,
-.lp-nav__menu a:hover { color: var(--cobalt-ink); }
-/* 當前頁：底線標示，唔淨靠顏色 */
-.lp-nav__links a[aria-current="page"],
-.lp-nav__menu a[aria-current="page"] {
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.4em;
-  text-decoration-color: var(--cobalt);
-}
+.lp-vidtoggle[hidden] { display: none; }
 
 /* 手機選單 */
-.lp-nav__menu { position: static; }
+.lp-nav__menu { position: relative; display: none; }
 .lp-nav__menu > summary {
-  display: flex;
-  align-items: center;
-  min-height: var(--tap);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--ink);
-  border-radius: var(--radius);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  list-style: none;
+  list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center;
+  padding: 0 12px; border: var(--lp-b) solid var(--lp-ink); background: var(--lp-white);
+  font: 900 .9375rem/1 var(--lp-font-display);
 }
 .lp-nav__menu > summary::-webkit-details-marker { display: none; }
-.lp-nav__menu > summary::after {
-  content: "＋";
-  margin-left: var(--space-2);
-  font-family: var(--font-mono);
+.lp-nav__menu[open] > summary { background: var(--lp-ink); color: var(--lp-white); }
+.lp-nav__menu ul {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 50;
+  width: min(15rem, calc(100vw - 24px)); margin: 0; padding: 6px 0; list-style: none;
+  background: var(--lp-white); border: var(--lp-b) solid var(--lp-ink); box-shadow: var(--lp-shadow);
 }
-.lp-nav__menu[open] > summary::after { content: "－"; }
-.lp-nav__menu > ul {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  margin: 0;
-  padding: var(--space-2) var(--page-x) var(--space-4);
-  list-style: none;
-  background: var(--paper);
-  border-bottom: var(--border);
-}
-.lp-nav__menu > ul a { border-top: var(--border); padding-inline: 0; }
+.lp-nav__menu li a { display: block; padding: 12px 16px; color: var(--lp-ink) !important; text-decoration: none; font: 900 1.0625rem/1.2 var(--lp-font-display); }
+.lp-nav__menu li a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--lp-cobalt); }
 
-@media (min-width: 480px) {
-  .lp-nav__brand small { display: inline; }
+@media (max-width: 900px) {
+  .lp-nav__links, .lp-nav__bar > .lp-btn { display: none; }
+  .lp-nav__menu { display: block; }
+  .lp-nav__bar { gap: 10px; }
+  .lp-vidtoggle { margin-left: auto; }
 }
-@media (min-width: 900px) {
-  .lp-nav__links { display: flex; }
-  .lp-nav__menu { display: none; }
+@media (max-width: 480px) {
+  .lp-mark span { display: none; }               /* 細屏只留 SMART REALM；「靈動智境」喺主標大字出現 */
+  .lp-mark b { font-size: .9375rem; padding: 5px 7px; }
+  .lp-vidtoggle { padding: 0 6px; font-size: .6875rem; }
 }
 
 
 /* --------------------------------------------------------------------------
-   9. Hero
-   左對齊：H1＋副標＋宣傳語＋兩個按鈕；右側 inline SVG 品牌「線」
-   穿過四個服務節點。無背景漸層、無玻璃擬態、無 3D 插畫。
+   6. 首屏：一版漫畫（四格）
+   閱讀次序：①左邊長格（作品片）②右上黑格大標＋對白泡 ③品牌角色片 ④旁白格＋按鈕
+   標題左對齊放喺黑格入面，唔置中、唔壓喺片上面（L023）
    -------------------------------------------------------------------------- */
-.lp-hero {
-  padding-block: var(--space-7) var(--section-y);
+.lp-hero { padding: var(--lp-gut) 0; }
+.lp-hero__page {
+  grid-template-rows: repeat(3, minmax(150px, 1fr));
+  height: clamp(560px, calc(100svh - 100px), 820px);   /* 100svh 減頁頭 63px＋上下白溝 */
 }
-.lp-hero__inner {
-  display: grid;
-  gap: var(--space-7);
-  align-items: center;
-}
-.lp-hero__text > * + * { margin-top: var(--space-4); }
-.lp-hero__lead {
-  font-size: var(--fs-lead);
-  line-height: 1.6;
-  color: var(--ink);
-  max-width: 30em;
-}
-.lp-hero__tagline {
-  font-weight: 700;
-  color: var(--muted);
-}
-.lp-hero__text .lp-actions { margin-top: var(--space-6); }
+.lp-hero__reel  { grid-column: 1 / 5;  grid-row: 1 / 4; }   /* ① 長格 */
+.lp-hero__title { grid-column: 5 / 13; grid-row: 1 / 3; border: 0; background: transparent; overflow: visible; } /* ② 斜切黑格 */
+.lp-hero__clip  { grid-column: 5 / 9;  grid-row: 3 / 4; }   /* ③ 品牌角色片 */
+.lp-hero__intro { grid-column: 9 / 13; grid-row: 3 / 4; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 16px 18px; }
 
-/* 品牌線圖：SVG 內用以下 class */
-.lp-hero__figure { margin: 0; }
-.lp-hero__figure svg { display: block; width: 100%; height: auto; }
-.lp-line__path {
-  fill: none;
-  stroke: var(--cobalt);
-  stroke-width: 3;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+/* ② 黑格：底邊斜切（漫畫張力），速度線由中心放射 */
+.lp-hero__ink, .lp-hero__title .lp-speed { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+.lp-hero__ink { background: var(--lp-ink); }
+.lp-hero__in { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 3vw, 48px); color: var(--lp-white); }
+.lp-hero h1 { line-height: 1; }
+.lp-hero h1 .lp-h1-zh { display: block; font-size: var(--lp-fs-h1); line-height: 1; }
+.lp-hero h1 .lp-h1-en {
+  display: inline-block; margin-top: 14px; padding-bottom: 6px;
+  font: 400 var(--lp-fs-h1-en)/1 var(--lp-font-latin); letter-spacing: .04em;
+  border-bottom: 8px solid var(--lp-cobalt);
 }
-.lp-line__grid { stroke: var(--rule); stroke-width: 1; }
-.lp-line__node { fill: var(--paper); stroke: var(--cobalt); stroke-width: 3; }
-.lp-line__node--end { fill: var(--cobalt); }
-.lp-line__num {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  fill: var(--muted);
-}
-.lp-line__text {
-  font-family: var(--font-sans);
-  font-size: 18px;
-  font-weight: 700;
-  fill: var(--ink);
-}
+.lp-hero__title .lp-bubble { position: absolute; right: clamp(16px, 4vw, 56px); bottom: -6px; }
 
-/* 線條一次性「畫出」：只做一次，唔循環；減少動態偏好下完全唔郁 */
-@media (prefers-reduced-motion: no-preference) {
-  .lp-line__path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    animation: lp-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
-  }
-}
-@keyframes lp-draw {
-  from { stroke-dashoffset: 1; }
-  to   { stroke-dashoffset: 0; }
-}
+/* ③ 品牌角色片：構圖重心略偏上 */
+.lp-hero__clip .lp-media { object-position: 50% 40%; }
 
-@media (min-width: 900px) {
-  .lp-hero { padding-block: var(--space-8) var(--section-y); }
-  .lp-hero__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
-  .lp-hero__text   { grid-column: 1 / span 7; }
-  .lp-hero__figure { grid-column: 8 / span 5; }
+/* ④ 旁白格：網點底，字放白底上 */
+.lp-hero__lead { margin: 0; font-size: 1rem; line-height: 1.7; background: var(--lp-white); padding: 4px 6px; }
+
+@media (max-width: 900px) {
+  .lp-hero__page { height: auto; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto; }
+  .lp-hero__title { grid-column: 1 / 7; grid-row: auto; order: -1; min-height: 300px; padding-bottom: 70px; margin-bottom: 22px; }
+  .lp-hero__in { padding: 24px 20px 40px; }
+  .lp-hero__title .lp-bubble { right: 12px; bottom: -14px; padding: 14px 22px; }
+  .lp-hero__reel { grid-column: 1 / 4; grid-row: auto; aspect-ratio: 9 / 14; }
+  .lp-hero__clip { grid-column: 4 / 7; grid-row: auto; aspect-ratio: 9 / 14; }
+  .lp-hero__intro { grid-column: 1 / 7; grid-row: auto; }
+  .lp-media__tag { font-size: .6875rem; }
 }
 
 
 /* --------------------------------------------------------------------------
-   10. 流程時間線
-   桌面橫向、手機直向；節點 12px cobalt 圓點＋1px 線。
-   結構：<ol class="lp-steps"><li class="lp-step"><span class="lp-label">01</span><h3>…</h3><p>…</p></li>…</ol>
+   7. 麵包屑（服務細頁頂）：等寬、› 分隔
    -------------------------------------------------------------------------- */
-.lp-steps {
-  position: relative;
-  display: grid;
-  gap: var(--space-6);
-  margin: 0;
-  padding: 0 0 0 var(--space-6);
-  list-style: none;
-}
-/* 手機：左邊一條直線 */
-.lp-steps::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 8px;
-  bottom: 8px;
-  width: 1px;
-  background: var(--ink);
-}
-.lp-step { position: relative; }
-.lp-step::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--space-6));
-  top: 6px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--cobalt);
-}
-.lp-step h3 { margin-top: var(--space-1); }
-.lp-step p  { margin-top: var(--space-2); color: var(--muted); font-size: var(--fs-small); line-height: 1.7; }
-.lp-step .lp-more { margin-top: var(--space-1); font-size: var(--fs-small); }
+.lp-breadcrumb { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; font: 600 var(--lp-fs-label)/1.6 var(--lp-font-mono); }
+.lp-breadcrumb li + li::before { content: "›"; padding: 0 .6em; color: var(--lp-muted); }
+.lp-breadcrumb a { color: var(--lp-ink) !important; }
+.lp-breadcrumb [aria-current="page"] { background: var(--lp-ink); color: var(--lp-white); padding: 0 6px; }
 
-@media (min-width: 900px) {
-  .lp-steps {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: var(--gutter);
-    padding: var(--space-6) 0 0;
-  }
-  /* 桌面：頂部一條橫線 */
-  .lp-steps::before {
-    left: 0;
-    right: 0;
-    top: 5px;
-    bottom: auto;
-    width: auto;
-    height: 1px;
-  }
-  .lp-step::before { left: 0; top: calc(-1 * var(--space-6)); }
+
+/* --------------------------------------------------------------------------
+   8. 流程（橫向一條漫畫條）：每步一格，格與格之間用黑箭頭連住
+   桌面橫排、手機直排；編號係流程次序本身，唔係裝飾
+   -------------------------------------------------------------------------- */
+.lp-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: lp-step; }
+.lp-step { position: relative; min-width: 0; padding: 16px 18px 18px; border: var(--lp-b) solid var(--lp-ink); background: var(--lp-white); }
+.lp-step .lp-label { display: inline-block; background: var(--lp-ink); color: var(--lp-white); padding: 0 8px; margin-bottom: 10px; }
+.lp-step h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); margin-bottom: 6px; }
+.lp-step p { margin: 0 0 8px; font-size: var(--lp-fs-small); }
+/* 格之間嘅箭頭（裝飾） */
+.lp-step + .lp-step::before {
+  content: ""; position: absolute; left: -26px; top: 50%; width: 22px; height: 20px; margin-top: -10px;
+  background: var(--lp-ink); clip-path: polygon(0 30%, 55% 30%, 55% 0, 100% 50%, 55% 100%, 55% 70%, 0 70%);
+}
+.lp-step:last-child { background: var(--lp-cobalt); color: var(--lp-white); }
+.lp-step:last-child .lp-label { background: var(--lp-white); color: var(--lp-ink); }
+.lp-step:last-child .lp-more { color: var(--lp-white) !important; text-decoration-color: var(--lp-white); }
+@media (max-width: 900px) {
+  .lp-steps { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lp-step + .lp-step::before { left: 22px; top: -23px; margin: 0; width: 20px; height: 22px; clip-path: polygon(30% 0, 70% 0, 70% 55%, 100% 55%, 50% 100%, 0 55%, 30% 55%); }
 }
 
 
 /* --------------------------------------------------------------------------
-   11. 服務卡
-   白底、1px 框、圓角 4px；頂部等寬編號（流程次序本身）；
-   hover 只改框色，唔浮起、唔加陰影。
-   列表用 .lp-service-list：桌面 2 欄＋首張橫跨，避免「三張等寬卡」到底。
+   9. 服務：五格大細唔同（唔係三張等寬卡），每格一隻擬聲大字
+   用法：<div class="lp-svc lp-page"> 入面放 5 個 <article class="lp-panel lp-svc__item">
+   第 1 格（主打）用 --lead（網點底、大格）；想做 cobalt 格加 lp-panel--cobalt
    -------------------------------------------------------------------------- */
-.lp-service-list {
-  display: grid;
-  gap: var(--gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.lp-svc { grid-auto-rows: minmax(120px, auto); }
+.lp-svc__item {
+  display: flex; flex-direction: column; justify-content: flex-end; min-height: 260px;
+  padding: clamp(112px, 11vw, 170px) var(--lp-pad) var(--lp-pad);
 }
-@media (min-width: 700px) {
-  .lp-service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lp-service-list > :first-child { grid-column: 1 / -1; }
-}
-
-.lp-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  height: 100%;
-  padding: var(--space-5);
-  background: var(--surface);
-  border: var(--border);
-  border-radius: var(--radius);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  transition: border-color 0.15s ease;
-}
-.lp-card:hover { border-color: var(--ink); }
-.lp-card h3 { font-size: 1.25rem; }
-.lp-card > p { color: var(--muted); font-size: var(--fs-small); line-height: 1.7; }
-
-/* 卡內交付物清單：細方點，唔用 emoji 或剔號圖示 */
-.lp-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-small);
-  line-height: 1.6;
-}
-.lp-list li {
-  position: relative;
-  padding: var(--space-2) 0 var(--space-2) var(--space-5);
-  border-top: var(--border);
-}
-.lp-list li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: calc(var(--space-2) + 0.6em);
-  width: 6px;
-  height: 6px;
-  background: var(--cobalt);
-}
-.lp-card .lp-more { margin-top: auto; }
-
-/* 橫跨全寬嘅第一張服務卡：桌面分左右兩欄（左：名稱同說明；右：交付物），
-   避免清單拉到成 1120px 闊 */
-@media (min-width: 900px) {
-  .lp-service-list > :first-child .lp-card {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    grid-auto-rows: min-content;
-    column-gap: var(--space-7);
-    row-gap: var(--space-3);
-  }
-  .lp-service-list > :first-child .lp-card > * { grid-column: 1; }
-  .lp-service-list > :first-child .lp-card > .lp-list { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+.lp-svc__item h3 { position: relative; margin-bottom: 8px; }
+.lp-svc__item p  { position: relative; margin: 0 0 12px; max-width: 26em; }
+.lp-svc__item .lp-more { position: relative; align-self: flex-start; margin-top: 12px; }
+/* 版面位置：1 大格（左 7 欄跨兩行）、2–3 右邊疊、4–5 下面一細一大 */
+.lp-svc__item:nth-child(1) { grid-column: 1 / 8;  grid-row: span 2; }
+.lp-svc__item:nth-child(2) { grid-column: 8 / 13; }
+.lp-svc__item:nth-child(3) { grid-column: 8 / 13; }
+.lp-svc__item:nth-child(4) { grid-column: 1 / 5; }
+.lp-svc__item:nth-child(5) { grid-column: 5 / 13; }
+/* 主打格：網點底，字放白底「貼紙」上，保證對比 */
+.lp-svc__item--lead h3, .lp-svc__item--lead p { background: var(--lp-white); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; }
+.lp-svc__item--lead h3 { display: inline-block; align-self: flex-start; }
+.lp-svc__item--lead p  { display: inline; line-height: 1.9; }
+.lp-svc__item--lead p + * { margin-top: 14px; }
+/* 製作次序小格（短片服務用） */
+.lp-svc__steps { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; font: 600 var(--lp-fs-label)/1.5 var(--lp-font-mono); }
+.lp-svc__steps li { border: var(--lp-b-thin) solid currentColor; padding: 2px 8px; }
+@media (max-width: 900px) {
+  .lp-svc { grid-template-columns: minmax(0, 1fr); }
+  .lp-svc__item:nth-child(n) { grid-column: 1 / -1; grid-row: auto; min-height: 220px; padding-top: 112px; }
 }
 
 
 /* --------------------------------------------------------------------------
-   12. 套餐表
-   桌面：<table> 3 欄（方案／包括／價錢），每行一個套餐，有 <caption> 同 scope。
-   手機：每行轉做一張堆疊卡（純 CSS，唔複製 DOM）；每格用 data-label 顯示欄名。
-   「待定」價錢：--todo 色＋虛線底；唔做「最受歡迎」徽章。
+   10. 收費表：粗框表格；手機轉堆疊格（CSS，唔複製 DOM）；「待定」用 todo 色＋虛線底
    -------------------------------------------------------------------------- */
-.lp-pricing {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--surface);
-  border: var(--border);
-  font-family: var(--font-sans);
-  font-size: var(--fs-small);
-  line-height: 1.7;
-  color: var(--ink);
-}
-.lp-pricing caption {
-  padding-bottom: var(--space-3);
-  text-align: left;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-  color: var(--muted);
-  caption-side: top;
-}
-.lp-pricing th,
-.lp-pricing td {
-  padding: var(--space-4);
-  border-bottom: var(--border);
-  text-align: left;
-  vertical-align: top;
-}
-.lp-pricing thead th {
-  background: var(--paper-deep);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: var(--ls-label);
-  color: var(--muted);
-}
-.lp-pricing tbody th { width: 9em; font-size: 1rem; }
-.lp-pricing .price { width: 9em; white-space: nowrap; }
-.lp-pricing .price-value { font-weight: 700; font-size: 1rem; }
-.lp-pricing .price.is-todo .price-value {
-  color: var(--todo);
-  border-bottom: 1px dashed var(--todo);
-}
-
-@media (max-width: 699px) {
-  .lp-pricing,
-  .lp-pricing tbody,
-  .lp-pricing tr,
-  .lp-pricing th,
-  .lp-pricing td { display: block; width: auto; }
-  .lp-pricing { background: transparent; border: 0; }
+.lp-pricing { width: 100%; border-collapse: collapse; background: var(--lp-white); border: var(--lp-b) solid var(--lp-ink); font-size: var(--lp-fs-small); }
+.lp-pricing caption { caption-side: top; text-align: left; padding: 0 0 10px; font: 900 1.25rem/1.3 var(--lp-font-display); }
+.lp-pricing th, .lp-pricing td { padding: 14px 16px; text-align: left; vertical-align: top; border: var(--lp-b-thin) solid var(--lp-ink); }
+.lp-pricing thead th { background: var(--lp-ink); color: var(--lp-white); font: 600 var(--lp-fs-label)/1.4 var(--lp-font-mono); letter-spacing: .04em; }
+.lp-pricing tbody th { font: 900 1.125rem/1.3 var(--lp-font-display); width: 8em; }
+.lp-pricing .price { white-space: nowrap; font-weight: 700; }
+.lp-pricing .is-todo .price-value { color: var(--lp-todo); border-bottom: 2px dashed var(--lp-todo); }
+@media (max-width: 640px) {
+  .lp-pricing, .lp-pricing tbody, .lp-pricing tr, .lp-pricing th, .lp-pricing td { display: block; width: auto; }
+  .lp-pricing { border: 0; background: transparent; }
   .lp-pricing caption { display: block; }
-  .lp-pricing tbody th,
-  .lp-pricing .price { width: auto; }
-  .lp-pricing thead {
-    /* 視覺隱藏表頭，但保留畀讀屏器 */
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  .lp-pricing tbody tr {
-    margin-bottom: var(--space-4);
-    background: var(--surface);
-    border: var(--border);
-    border-radius: var(--radius);
-  }
-  .lp-pricing tbody th { padding-bottom: var(--space-2); font-size: 1.125rem; }
-  .lp-pricing td { padding-top: var(--space-2); }
-  .lp-pricing tbody tr > :last-child { border-bottom: 0; }
-  .lp-pricing td[data-label]::before {
-    content: attr(data-label);
-    display: block;
-    font-family: var(--font-mono);
-    font-size: var(--fs-label);
-    letter-spacing: var(--ls-label);
-    color: var(--muted);
-  }
+  .lp-pricing thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lp-pricing tr { border: var(--lp-b) solid var(--lp-ink); background: var(--lp-white); margin-bottom: var(--lp-gut); }
+  .lp-pricing th, .lp-pricing td { border: 0; border-top: var(--lp-b-thin) solid var(--lp-ink); }
+  .lp-pricing tbody th { width: auto; border-top: 0; background: var(--lp-ink); color: var(--lp-white); }
+  .lp-pricing td::before { content: attr(data-label); display: block; font: 600 var(--lp-fs-label)/1.4 var(--lp-font-mono); color: var(--lp-muted); }
 }
 
 
 /* --------------------------------------------------------------------------
-   13. 作品卡
-   16:10 封面＋分類標籤＋標題＋一句＋階段。
-   冇封面：用大字標題版式（.lp-work--text），唔放假圖、唔用漸層色塊。
-   列表 .lp-works：桌面 7／5、5／7 交錯嘅不等寬網格。
+   11. 作品：一版跨頁（大細格交錯），黑底圖說貼左下角
+   用法：<div class="lp-works lp-page"> 入面放 <figure class="lp-work lp-work--w8">…
+   寬度修飾：--w4／--w8／--w12（佔幾多欄）；--tall 跨兩行（直片）
+   捲入畫面時，片／圖由 1.18 倍「拉遠」到 1 倍（只限支援 view() 嘅瀏覽器＋冇減少動態）
    -------------------------------------------------------------------------- */
-.lp-works {
-  display: grid;
-  gap: var(--space-7) var(--gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.lp-works { align-items: start; }
+.lp-work { position: relative; margin: 0; min-width: 0; grid-column: span 4; }
+.lp-work .lp-panel { aspect-ratio: 4 / 3; }
+.lp-work--w8  { grid-column: span 8; }
+.lp-work--w8  .lp-panel { aspect-ratio: 16 / 9; }
+.lp-work--w12 { grid-column: 1 / -1; }
+.lp-work--w12 .lp-panel { aspect-ratio: 21 / 8; }
+.lp-work--tall { grid-row: span 2; align-self: stretch; }
+.lp-work--tall .lp-panel { aspect-ratio: auto; height: 100%; }   /* 唔好同時用 height 同 aspect-ratio（L025） */
+.lp-work .lp-media { object-position: 50% 50%; }
+.lp-work img.lp-media { object-position: 0 0; }                 /* 網站截圖：由左上角開始睇（頁頭位置） */
+.lp-work figcaption {
+  position: absolute; left: -2px; bottom: -2px; z-index: 2; max-width: 85%;
+  background: var(--lp-ink); color: var(--lp-white); padding: 10px 14px;
 }
-@media (min-width: 900px) {
-  .lp-works { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
-  .lp-works > :nth-child(4n + 1) { grid-column: span 7; }
-  .lp-works > :nth-child(4n + 2) { grid-column: span 5; }
-  .lp-works > :nth-child(4n + 3) { grid-column: span 5; }
-  .lp-works > :nth-child(4n + 4) { grid-column: span 7; }
+.lp-work--tall figcaption { left: auto; right: -2px; }
+/* 片入面有燒入字幕／字：圖說改放格下面，唔遮字 */
+.lp-work--cap-out figcaption { position: relative; left: auto; bottom: auto; max-width: none; margin-top: calc(var(--lp-b) * -1); }
+.lp-work figcaption h3 { font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.3; }
+.lp-work figcaption h3 a { color: var(--lp-white); text-decoration: none; }
+.lp-work figcaption h3 a:hover { text-decoration: underline; text-decoration-color: var(--lp-cobalt); text-decoration-thickness: 3px; }
+.lp-work figcaption p { margin: 2px 0 0; font: 600 .78125rem/1.5 var(--lp-font-mono); color: var(--lp-ink-soft); }
+.lp-work .lp-tag { margin-left: 6px; vertical-align: 2px; }
+/* 冇封面嘅作品：大字標題格（唔放假圖） */
+.lp-work--text .lp-panel { display: flex; flex-direction: column; justify-content: space-between; padding: var(--lp-pad); background-image: var(--lp-tone); }
+.lp-work--text .lp-work__title { align-self: flex-start; background: var(--lp-white); padding: 2px 6px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.15; }
+.lp-work--text p { margin: 0; background: var(--lp-white); padding: 2px 6px; align-self: flex-start; }
+@media (max-width: 900px) {
+  .lp-works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-work, .lp-work--w8, .lp-work--w12 { grid-column: 1 / -1; }
+  .lp-work--tall { grid-column: span 1; grid-row: auto; }
+  .lp-work--tall .lp-panel { aspect-ratio: 9 / 14; height: auto; }
+  .lp-work--half { grid-column: span 1; }
+  .lp-work figcaption { max-width: 100%; }
 }
+@supports (animation-timeline: view()) {
+  .lp-work .lp-media[data-scroll-anim] { animation: lp-pull linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+}
+@keyframes lp-pull { from { transform: scale(1.18); } to { transform: scale(1); } }
 
-.lp-work {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  font-family: var(--font-sans);
-  color: var(--ink);
-}
-.lp-work__cover {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: var(--paper-deep);
-  border: var(--border);
-  margin-bottom: var(--space-2);
-}
-.lp-work__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  align-items: center;
-}
-.lp-work h3 { font-size: 1.25rem; }
-.lp-work h3 a { color: inherit; text-decoration: none; }
-.lp-work h3 a:hover { text-decoration: underline; }
-.lp-work > p { color: var(--muted); font-size: var(--fs-small); line-height: 1.7; }
-
-/* 冇封面版式：上下粗線框住大字標題 */
-.lp-work--text .lp-work__title-block {
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 16 / 10;
-  padding: var(--space-5) 0;
-  margin-bottom: var(--space-2);
-  border-top: 3px solid var(--ink);
-  border-bottom: var(--border);
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.25;
-}
-/* 手機單欄時唔使保持 16:10 高度，避免大片空白 */
-@media (max-width: 899px) {
-  .lp-work--text .lp-work__title-block { aspect-ratio: auto; padding-top: var(--space-7); }
-}
+/* 空狀態：未有可公開作品時用（一格旁白＋連結） */
+.lp-empty { padding: var(--lp-pad); border: var(--lp-b) solid var(--lp-ink); background-color: var(--lp-white); background-image: var(--lp-tone); }
+.lp-empty > * { background: var(--lp-white); }
+.lp-empty h2, .lp-empty h3 { display: inline-block; padding: 0 6px; margin-bottom: 12px; font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
+.lp-empty p, .lp-empty ul { max-width: 36em; padding: 4px 8px; }
+.lp-empty ul { margin: 0 0 16px; padding-left: 1.6em; }
+.lp-empty .lp-actions { background: transparent; }
 
 
 /* --------------------------------------------------------------------------
-   14. 模版卡
-   預覽比例：網站 16:10、漫畫 2:3；預覽下細字來源說明（例如「示範內容為虛構」）。
-   冇預覽：純文字卡（.lp-template--text），唔用假圖或第三方圖。
+   12. 模版庫：每張係一格（預覽＋名＋適合＋文字掣）
+   網站 16:10、漫畫 2:3；冇預覽用純文字格（網點底）
    -------------------------------------------------------------------------- */
-.lp-templates {
-  display: grid;
-  gap: var(--space-6) var(--gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  grid-template-columns: minmax(0, 1fr);
-}
-@media (min-width: 600px) {
-  .lp-templates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 900px) {
-  .lp-templates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lp-templates--comic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-.lp-template {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  font-family: var(--font-sans);
-  color: var(--ink);
-}
-.lp-template__preview {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: var(--paper-deep);
-  border: var(--border);
-}
+.lp-templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--lp-gut); margin: 0; padding: 0; list-style: none; }
+.lp-templates--comic { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); } /* 手機都排兩欄，唔好一張直圖佔成屏 */
+.lp-template { display: flex; flex-direction: column; min-width: 0; border: var(--lp-b) solid var(--lp-ink); background: var(--lp-white); }
+.lp-template__preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: var(--lp-b) solid var(--lp-ink); background: var(--lp-paper); }
 .lp-template--comic .lp-template__preview { aspect-ratio: 2 / 3; }
-.lp-template__source {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.lp-template h3 { margin-top: var(--space-2); font-size: 1.125rem; }
-.lp-template > p { color: var(--muted); font-size: var(--fs-small); line-height: 1.7; }
-.lp-template__fit { font-size: var(--fs-small); color: var(--ink); }
-.lp-template__fit b { font-weight: 700; }
-
-/* 純文字模版卡：左邊 cobalt 粗線，同作品卡文字版式有所區分 */
-.lp-template--text {
-  padding: var(--space-5);
-  background: var(--surface);
-  border: var(--border);
-  border-left: 3px solid var(--cobalt);
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
+.lp-template__preview img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.lp-template__source { position: absolute; left: 0; bottom: 0; margin: 0; background: var(--lp-ink); color: var(--lp-white); font: 600 .75rem/1.5 var(--lp-font-mono); padding: 2px 8px; }
+.lp-template__body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
+.lp-template__body h3 { font-size: 1.25rem; }
+.lp-template__body p { margin: 0; font-size: var(--lp-fs-small); }
+.lp-template__fit { color: var(--lp-muted); }
+.lp-template__fit b { color: var(--lp-ink); }
+.lp-template__body .lp-more { margin-top: auto; padding-top: 6px; align-self: flex-start; }
+.lp-template--text { background-image: var(--lp-tone); }
+.lp-template--text .lp-template__body > * { background: var(--lp-white); align-self: flex-start; padding: 0 4px; }
 
 
 /* --------------------------------------------------------------------------
-   15. 空狀態
-   例如作品未有公開時：講清楚現況＋實際可去嘅連結，唔放佔位圖。
+   13. 常見問題：原生 <details>，每條一格；Q／A 用等寬字頭
    -------------------------------------------------------------------------- */
-.lp-empty {
-  padding: var(--space-6);
-  background: var(--paper-deep);
-  border-left: 3px solid var(--ink);
-  font-family: var(--font-sans);
-  color: var(--ink);
-}
-.lp-empty > * + * { margin-top: var(--space-3); }
-.lp-empty h2 { font-size: var(--fs-h3); }
-.lp-empty ul { margin-top: var(--space-3); padding-left: 1.2em; }
-
-
-/* --------------------------------------------------------------------------
-   16. 常見問題
-   原生 <details>，唔使 JS；同 FAQPage 結構化資料逐條對應。
-   -------------------------------------------------------------------------- */
-.lp-faq { border-top: 1px solid var(--ink); font-family: var(--font-sans); }
-.lp-faq details { border-bottom: var(--border); }
+.lp-faq { display: grid; gap: var(--lp-gut); }
+.lp-faq details { border: var(--lp-b) solid var(--lp-ink); background: var(--lp-white); }
 .lp-faq summary {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  min-height: var(--tap);
-  padding: var(--space-4) 0;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
+  list-style: none; cursor: pointer; display: flex; gap: 12px; align-items: baseline;
+  padding: 14px 18px; min-height: 44px; font: 900 1.125rem/1.4 var(--lp-font-display);
 }
 .lp-faq summary::-webkit-details-marker { display: none; }
-.lp-faq summary::after {
-  content: "＋";
-  flex: none;
-  font-family: var(--font-mono);
-  color: var(--cobalt-ink);
+.lp-faq summary::before { content: "Q"; flex: none; font: 400 1.25rem/1 var(--lp-font-latin); background: var(--lp-ink); color: var(--lp-white); padding: 3px 7px; }
+.lp-faq details[open] summary { border-bottom: var(--lp-b-thin) solid var(--lp-ink); }
+.lp-faq details[open] summary::before { background: var(--lp-cobalt); }
+.lp-faq details > p { margin: 0; padding: 14px 18px 16px 18px; }
+
+
+/* --------------------------------------------------------------------------
+   14. 結尾 CTA：「完」字黑格＋對白泡問句＋大電郵
+   -------------------------------------------------------------------------- */
+.lp-cta { padding-bottom: 32px; }
+.lp-cta__end { grid-column: 1 / 5; display: flex; align-items: center; justify-content: center; min-height: 300px; }
+.lp-cta__end b { font: 900 clamp(7.5rem, 14vw, 13.75rem)/1 var(--lp-font-display); }
+.lp-cta__end::after { /* 右下角 cobalt 紙飛機三角（裝飾） */
+  content: ""; position: absolute; right: 18px; bottom: 18px; width: 56px; height: 48px;
+  background: var(--lp-cobalt); clip-path: polygon(0 0, 100% 50%, 0 100%, 21% 50%);
 }
-.lp-faq details[open] summary::after { content: "－"; }
-.lp-faq details > :not(summary) {
-  max-width: var(--prose-width);
-  padding-bottom: var(--space-5);
-  color: var(--ink);
+.lp-cta__body { grid-column: 5 / 13; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(20px, 3vw, 44px); }
+.lp-cta__body .lp-bubble { align-self: flex-start; font-size: clamp(1.5rem, 3vw, 2.75rem); margin-bottom: 18px; }
+.lp-cta__mail { font: 400 clamp(1.5rem, 3.4vw, 3.25rem)/1.1 var(--lp-font-latin); letter-spacing: .02em; overflow-wrap: anywhere; color: var(--lp-cobalt-ink) !important; }
+.lp-cta__body .lp-actions p { margin: 0; }
+@media (max-width: 900px) {
+  .lp-cta__end, .lp-cta__body { grid-column: 1 / -1; }
+  .lp-cta__end { min-height: 200px; }
 }
 
 
 /* --------------------------------------------------------------------------
-   17. CTA 條
-   深色全寬；一句問句＋主按鈕（cobalt）＋次連結（night-accent）。
+   15. 頁尾：粗黑線分隔，4 欄（手機堆疊）；保留 CC BY 4.0 聲明
    -------------------------------------------------------------------------- */
-.lp-cta {
-  padding-block: var(--space-8);
-  background: var(--night);
-  color: var(--night-text);
-  font-family: var(--font-sans);
-}
-.lp-cta__inner {
-  display: grid;
-  gap: var(--space-5);
-  align-items: center;
-}
-.lp-cta h2 { color: var(--night-text); }
-.lp-cta p  { color: var(--night-muted); }
-.lp-cta h2 + p { margin-top: var(--space-3); }
-.lp-cta a:not(.lp-btn) { color: var(--night-accent); }
-@media (min-width: 900px) {
-  .lp-cta__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
-  .lp-cta__inner > :first-child { grid-column: 1 / span 7; }
-  .lp-cta__inner > :last-child  { grid-column: 8 / span 5; justify-self: end; }
-}
-
-
-/* --------------------------------------------------------------------------
-   18. 頁尾
-   深色底；4 欄（手機堆疊）：公司／服務／資源／關於；底部版權行
-   保留「CC BY 4.0」授權聲明。
-   -------------------------------------------------------------------------- */
-.lp-footer {
-  padding-block: var(--space-8) var(--space-6);
-  background: var(--night);
-  color: var(--night-text);
-  font-family: var(--font-sans);
-  font-size: var(--fs-small);
-  line-height: 1.8;
-}
-/* CTA 條緊接頁尾時，用一條深色分隔線分開兩個深色區 */
-.lp-cta + .lp-footer { border-top: 1px solid var(--night-rule); }
-
-.lp-footer__cols {
-  display: grid;
-  gap: var(--space-6) var(--gutter);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.lp-footer__cols > :first-child { grid-column: 1 / -1; }
-@media (min-width: 900px) {
-  .lp-footer__cols { grid-template-columns: 4fr repeat(3, 2fr); }
-  .lp-footer__cols > :first-child { grid-column: auto; }
-}
-.lp-footer h2 {
-  margin: 0 0 var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--night-muted);
-}
+.lp-footer { padding: 0 0 32px; font-size: var(--lp-fs-small); }
+.lp-footer__cols { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 20px; border-top: var(--lp-b) solid var(--lp-ink); }
+.lp-footer h2 { font: 600 var(--lp-fs-label)/1.5 var(--lp-font-mono); letter-spacing: .06em; margin-bottom: 8px; }
 .lp-footer ul { margin: 0; padding: 0; list-style: none; }
-.lp-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  color: var(--night-text);
-  text-decoration: none;
-}
-.lp-footer a:hover { color: var(--night-accent); text-decoration: underline; }
-.lp-footer p { margin: 0; color: var(--night-muted); }
-.lp-footer p.lp-footer__name { color: var(--night-text); font-weight: 700; }
-.lp-footer__related {
-  margin-top: var(--space-7);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--night-rule);
-  color: var(--night-muted);
-}
-.lp-footer__related a { margin-right: var(--space-4); color: var(--night-accent); }
-.lp-footer__legal {
-  margin-top: var(--space-4);
-  font-size: var(--fs-label);
-  color: var(--night-muted);
-}
-/* 深色區焦點環改用 night-accent，確保同深底有足夠對比 */
-.lp-footer :focus-visible,
-.lp-cta :focus-visible { outline-color: var(--night-accent); }
+.lp-footer li a { display: inline-block; padding: 4px 0; color: var(--lp-ink) !important; }
+.lp-footer p { margin: 0 0 4px; }
+.lp-footer__name { font: 900 1.0625rem/1.4 var(--lp-font-display); }
+.lp-footer__related, .lp-footer__legal { margin-top: 20px !important; padding-top: 12px; border-top: var(--lp-b-thin) solid var(--lp-ink); color: var(--lp-muted); }
+.lp-footer__legal + .lp-footer__legal, .lp-footer__related + .lp-footer__legal { margin-top: 0 !important; border-top: 0; }
+@media (max-width: 900px) { .lp-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .lp-footer__cols { grid-template-columns: minmax(0, 1fr); } }
 
 
 /* --------------------------------------------------------------------------
-   19. 麵包屑
-   文字「首頁 › 服務 › X」，同 BreadcrumbList 結構化資料對應。
-   結構：<nav aria-label="麵包屑"><ol class="lp-breadcrumb"><li><a>首頁</a></li>…<li aria-current="page">X</li></ol></nav>
+   16. 動態
+   a. 首屏「落墨」：四格按閱讀次序由左至右揭開，對白泡最後彈出（純 CSS，播一次，播完內容全見）
+   b. 捲動揭示：只喺 landing.js 加咗 html.lp-reveal-on 先會隱藏 [data-lp-reveal]；
+      冇 JS、減少動態時唔會隱藏任何嘢
+   c. html.lp-static：QA／列印用，即刻去到最終狀態（L026）
    -------------------------------------------------------------------------- */
-.lp-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-2);
-  margin: 0;
-  padding: var(--space-4) 0 0;
-  list-style: none;
-  font-family: var(--font-sans);
-  font-size: var(--fs-small);
-  color: var(--muted);
-}
-.lp-breadcrumb li + li::before {
-  content: "›";
-  margin-right: var(--space-2);
-  color: var(--muted);
-}
-.lp-breadcrumb a { color: var(--cobalt-ink); }
-.lp-breadcrumb [aria-current="page"] { color: var(--ink); }
+.lp-hero__page > * { animation: lp-ink .55s var(--lp-ease) both; }
+.lp-hero__reel  { animation-delay: .05s; }
+.lp-hero__title { animation-name: lp-ink-wide; animation-delay: .25s; }
+.lp-hero__clip  { animation-delay: .6s; }
+.lp-hero__intro { animation-delay: .8s; }
+.lp-hero__title .lp-bubble { animation: lp-pop .35s var(--lp-ease) 1.05s both; }
+@keyframes lp-ink      { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes lp-ink-wide { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-40px -40px -60px -40px); } } /* 留位畀對白泡出界 */
+@keyframes lp-pop      { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
 
+.lp-reveal-on [data-lp-reveal]:not(.is-in) { opacity: 0; transform: translateY(18px); }
+.lp-reveal-on [data-lp-reveal] { transition: opacity .5s var(--lp-ease), transform .5s var(--lp-ease); }
 
-/* --------------------------------------------------------------------------
-   20. 列印
-   -------------------------------------------------------------------------- */
+/* 減少動態：全部即時到位，唔郁 */
+@media (prefers-reduced-motion: reduce) {
+  .lp *, .lp *::before, .lp *::after { animation: none !important; transition: none !important; }
+  .lp-hero__page > * { clip-path: none; }
+  .lp-hero__title .lp-bubble { opacity: 1; transform: none; }
+  .lp-work .lp-media { transform: none !important; }
+  .lp [data-lp-reveal] { opacity: 1 !important; transform: none !important; }
+}
+html.lp-static .lp *, html.lp-static .lp *::before, html.lp-static .lp *::after { animation: none !important; transition: none !important; }
+html.lp-static .lp-hero__page > * { clip-path: none; }
+html.lp-static .lp [data-lp-reveal] { opacity: 1 !important; transform: none !important; }
 @media print {
-  .lp-nav__menu,
-  .lp-cta,
-  .lp-skip { display: none; }
-  body.lp { background: #FFFFFF; }
+  .lp [data-lp-reveal] { opacity: 1 !important; transform: none !important; }
+  .lp-vidtoggle, .lp-nav__menu { display: none !important; }
 }
