@@ -199,6 +199,7 @@ body.lp {
   font: 600 var(--lp-fs-label)/1.6 var(--lp-font-mono); padding: 4px 10px;
 }
 .lp-panel--cobalt .lp-files { background: var(--lp-white); color: var(--lp-ink); }
+.lp-files a { color: inherit; text-decoration-thickness: 2px; } /* 標籤做連結（例如收費頁跳去各服務）：跟標籤字色，唔用藍字壓黑底 */
 
 /* 3j. 狀態標籤（已完成／製作中）：方框，唔做圓角膠囊 */
 .lp-tag {
@@ -412,6 +413,9 @@ body.lp {
 .lp-pricing tbody th { font: 900 1.125rem/1.3 var(--lp-font-display); width: 8em; }
 .lp-pricing .price { white-space: nowrap; font-weight: 700; }
 .lp-pricing .is-todo .price-value { color: var(--lp-todo); border-bottom: 2px dashed var(--lp-todo); }
+.lp-pricing td .lp-list li { padding-top: 6px; padding-bottom: 6px; }
+.lp-pricing td .lp-list li::before { top: calc(6px + .55em); }
+.lp-pricing__more { margin-top: 14px; }
 @media (max-width: 640px) {
   .lp-pricing, .lp-pricing tbody, .lp-pricing tr, .lp-pricing th, .lp-pricing td { display: block; width: auto; }
   .lp-pricing { border: 0; background: transparent; }

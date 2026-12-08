@@ -4,6 +4,7 @@
 讀 `data/services.json`（服務人手正本）同 `tools/site_nav.json`（導覽正本），生成：
     services/index.html               服務總覽
     services/<slug>/index.html        每項服務細頁
+    pricing/index.html                收費頁（套餐＋單項加購；未定價格嘅格保留 TODO-PRICE 註解）
     sitemap.xml  <!-- LANDING-START -->…<!-- LANDING-END --> 區塊
     llms.txt     # LANDING-START…# LANDING-END 區塊
 
@@ -78,7 +79,7 @@ SPEED_LINES: str = (
 DISPLAY_TAGS: frozenset[str] = frozenset({"h1", "h2", "h3", "summary"})
 DISPLAY_CLASSES: frozenset[str] = frozenset({
     "lp-bubble", "lp-cap", "lp-btn", "lp-more", "lp-sfx", "lp-nav__links", "lp-nav__menu",
-    "lp-mark", "lp-footer__name", "lp-cta__mail", "lp-cta__end",
+    "lp-mark", "lp-footer__name", "lp-cta__mail", "lp-cta__end", "lp-tier",
 })
 CSS_DISPLAY_TEXT: str = "Q"  # CSS content 產生嘅顯示字（FAQ 嘅「Q」字頭）
 VOID_TAGS: frozenset[str] = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -155,15 +156,38 @@ def validate(data: dict[str, Any], nav: dict[str, Any], locs: set[str]) -> list[
         for key in ("name", "title", "description", "short", "summary", "deliverables", "steps", "for_whom", "faq"):
             if not s.get(key):
                 errs.append(f"{slug}：缺 {key}")
+        if not s.get("tiers"):
+            errs.append(f"{slug}：缺 tiers（收費頁要用）")
+        tier_ids = [t.get("id") for t in s.get("tiers", [])]
+        if len(tier_ids) != len(set(tier_ids)):
+            errs.append(f"{slug}：tiers id 重複")
         for t in s.get("tiers", []):
             p = t.get("price")
-            if p is not None and (not isinstance(p, int) or p <= 0):
+            if p is not None and (isinstance(p, bool) or not isinstance(p, int) or p <= 0):
                 errs.append(f"{slug}/{t.get('id')}：price 只可以係 null 或正整數")
+            for key in ("id", "name", "includes", "unit"):
+                if not t.get(key):
+                    errs.append(f"{slug}/{t.get('id')}：tier 缺 {key}")
         for url in s.get("related_tutorials", []):
             if f"{SITE}{url}" not in locs:
                 errs.append(f"{slug}：related_tutorials {url} 唔喺 sitemap（只准連已上線頁）")
     if len(slugs) != len(set(slugs)):
         errs.append("services slug 重複")
+    addon_ids = [a.get("id") for a in data.get("addons", [])]
+    if len(addon_ids) != len(set(addon_ids)):
+        errs.append("addons id 重複")
+    for a in data.get("addons", []):
+        p = a.get("price")
+        if p is not None and (isinstance(p, bool) or not isinstance(p, int) or p <= 0):
+            errs.append(f"addon/{a.get('id')}：price 只可以係 null 或正整數")
+        for key in ("id", "name", "desc", "unit"):
+            if not a.get(key):
+                errs.append(f"addon/{a.get('id')}：缺 {key}")
+    pr = data.get("pricing", {})
+    for key in ("title", "description", "h1", "lead", "bubble", "quote_label", "todo_label", "tier_lead",
+                "addons_title", "addons_lead", "payment_title", "payment_lines", "process_title", "faq"):
+        if not pr.get(key):
+            errs.append(f"pricing：缺 {key}")
     for c in data.get("overview", {}).get("chain", []):
         if c.get("service") not in slugs:
             errs.append(f"overview.chain 指向未知服務：{c.get('service')}")
@@ -780,6 +804,221 @@ def render_service_detail(s: dict[str, Any], data: dict[str, Any], nav: dict[str
     return page_document({"title": s["title"], "description": s["description"], "canonical": url}, body, graph)
 
 
+def render_price_cell(price_id: str, price: int | None, data: dict[str, Any]) -> str:
+    """收費表一格價錢。
+
+    未定價（price=null）：保留 `<!-- TODO-PRICE: id -->` 註解（D1 驗收靠佢點數），
+    顯示字按 pricing_mode 揀：quote＝「按需求報價」、其他＝「待定」。生成器唔會將 null 寫成 0。
+
+    Args:
+        price_id: 格嘅識別，例如 aeo-seo-geo/starter、addon/extra-language。
+        price: 價錢（正整數 MOP）或 None。
+        data: services.json（攞 pricing_mode、currency、顯示字）。
+    Returns:
+        <td> HTML。
+    """
+    pr = data["pricing"]
+    pid = E(price_id)
+    if price is None:
+        is_quote = data["pricing_mode"] == "quote"
+        label = pr["quote_label"] if is_quote else pr["todo_label"]
+        state = "is-quote" if is_quote else "is-todo"
+        return (f'<td class="price {state}" data-label="價錢" data-price-id="{pid}">'
+                f'<!-- TODO-PRICE: {pid} --><span class="price-value">{E(label)}</span></td>')
+    return (f'<td class="price" data-label="價錢" data-price-id="{pid}">'
+            f'<span class="price-value">{E(data["currency"])} {price:,}</span></td>')
+
+
+def offer_ld(name: str, price: int | None, currency: str, url: str, item: dict[str, Any]) -> dict[str, Any]:
+    """一個 Offer（JSON-LD）。未定價就**唔出** price／priceCurrency（防假價，D3）。
+
+    Args:
+        name: 套餐或加購名。
+        price: 價錢或 None。
+        currency: 貨幣代碼（MOP）。
+        url: 對應收費頁錨點。
+        item: itemOffered 物件。
+    Returns:
+        Offer 物件。
+    """
+    offer: dict[str, Any] = {"@type": "Offer", "name": name, "url": url, "itemOffered": item}
+    if price is not None:
+        offer["price"] = price
+        offer["priceCurrency"] = currency
+    return offer
+
+
+def render_pricing(data: dict[str, Any], nav: dict[str, Any]) -> str:
+    """收費頁 /pricing/：五項服務套餐表、單項加購、付款方式、合作流程、常見問題。
+
+    Args:
+        data: services.json。
+        nav: site_nav.json。
+    Returns:
+        完整 HTML。
+    """
+    pr, contact = data["pricing"], data["contact"]
+    services = sorted(data["services"], key=lambda s: s["order"])
+    url = f"{SITE}/pricing/"
+    subject_quote = "查詢報價｜靈動智境"
+    mail_quote = E(mailto(contact, subject_quote))
+    notice = (f'\n        <p class="lp-phero__lead">{E(pr["todo_notice"])}</p>'
+              if data["pricing_mode"] == "todo" and pr.get("todo_notice") else "")
+
+    # 首屏右格：對白泡＋跳去各服務套餐嘅錨點
+    jumps = "".join(f'<li class="lp-files"><a href="#{E(s["slug"])}">{E(s["nav_name"])}</a></li>' for s in services)
+    jumps += f'<li class="lp-files"><a href="#addons">{E(pr["addons_title"])}</a></li>'
+
+    head_row = ('<thead><tr><th scope="col">套餐</th><th scope="col">包含</th>'
+                '<th scope="col">單位</th><th scope="col">價錢</th></tr></thead>')
+
+    # 每項服務一節：H2（id＝slug，服務頁「看這項收費」連到呢度）＋套餐表
+    svc_sections: list[str] = []
+    for k, s in enumerate(services):
+        rows = []
+        for t in s["tiers"]:
+            inc = '<ul class="lp-list">' + "".join(f"<li>{E(x)}</li>" for x in t["includes"]) + "</ul>"
+            rows.append(f'<tr><th scope="row" class="lp-tier">{E(t["name"])}</th>'
+                        f'<td data-label="包含">{inc}</td><td data-label="單位">{E(t["unit"])}</td>'
+                        f'{render_price_cell(s["slug"] + "/" + t["id"], t["price"], data)}</tr>')
+        flush = " lp-section--flush" if k else ""
+        svc_sections.append(f"""<section class="lp-section{flush}" aria-labelledby="{E(s["slug"])}">
+  <div class="lp-container">
+    {render_chap(s["name"], pr["tier_lead"], s["slug"])}
+    <div data-lp-reveal>
+      <table class="lp-pricing" aria-labelledby="{E(s["slug"])}">
+        {head_row}
+        <tbody>
+          {(chr(10) + "          ").join(rows)}
+        </tbody>
+      </table>
+      <div class="lp-actions lp-pricing__more"><a class="lp-more" href="/services/{E(s["slug"])}/">看服務內容 →</a><a class="lp-more" href="{E(mailto(contact, service_subject(contact, s["name"])))}">查詢這項報價 →</a></div>
+    </div>
+  </div>
+</section>""")
+
+    addon_rows = "\n          ".join(
+        f'<tr><th scope="row" class="lp-tier">{E(a["name"])}</th><td data-label="說明">{E(a["desc"])}</td>'
+        f'<td data-label="單位">{E(a["unit"])}</td>{render_price_cell("addon/" + a["id"], a["price"], data)}</tr>'
+        for a in data["addons"])
+    payment = "".join(f"<li>{E(x)}</li>" for x in pr["payment_lines"])
+    pay_todo = "<!-- TODO-PAY: 具體付款方式等 Joe 提供；唔好自行寫銀行或帳戶資料 -->" if data["payment"].get("methods_todo") else ""
+
+    body = f"""<a class="lp-skip" href="#main">跳到主要內容</a>
+{render_nav(nav, "pricing", contact, has_video=False)}
+<main id="main">
+
+<section class="lp-phero">
+  <div class="lp-container">
+    {render_breadcrumb([("首頁", "/"), ("收費", None)])}
+    <div class="lp-page lp-phero__page">
+      <div class="lp-panel lp-panel--ink lp-phero__title">
+        {SPEED_LINES}
+        <h1>{E(pr["h1"])}</h1>
+        <p class="lp-phero__lead">{E(pr["lead"])}</p>{notice}
+        <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="{mail_quote}">查詢報價</a><a class="lp-btn" href="/services/">看五項服務</a></div>
+      </div>
+      <div class="lp-panel lp-panel--tone lp-phero__side lp-phero__side--text">
+        <span class="lp-sfx" aria-hidden="true">叮</span>
+        <p class="lp-bubble">{E(pr["bubble"])}</p>
+        <ul class="lp-svc__files">{jumps}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{(chr(10) + chr(10)).join(svc_sections)}
+
+<section class="lp-section lp-section--flush" aria-labelledby="addons">
+  <div class="lp-container">
+    {render_chap(pr["addons_title"], pr["addons_lead"], "addons")}
+    <div data-lp-reveal>
+      <table class="lp-pricing" aria-labelledby="addons">
+        <thead><tr><th scope="col">項目</th><th scope="col">說明</th><th scope="col">單位</th><th scope="col">價錢</th></tr></thead>
+        <tbody>
+          {addon_rows}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-section--flush" aria-label="{E(pr["payment_title"])}">
+  <div class="lp-container">
+    <div class="lp-page lp-detail">
+      <div class="lp-panel lp-panel--ink lp-block lp-block--wide" data-lp-reveal><h2 id="payment">{E(pr["payment_title"])}</h2>{pay_todo}<ul class="lp-list">{payment}</ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section" aria-labelledby="process">
+  <div class="lp-container">
+    {render_chap(pr["process_title"], pr.get("process_lead", ""), "process")}
+    {render_steps(data["process"], last_more=("開始查詢 →", "#contact"))}
+  </div>
+</section>
+
+<section class="lp-section lp-section--flush" aria-labelledby="faq">
+  <div class="lp-container">
+    {render_chap("常見問題", "", "faq")}
+    {render_faq(pr["faq"])}
+  </div>
+</section>
+
+{render_cta(contact, subject_quote, "有項目想報價？", "告訴我們你想做甚麼、大概範圍和時間，我們列明交付物再報價。", "查詢報價")}
+
+</main>
+
+{render_footer(nav, services, contact, has_video=False)}"""
+
+    # JSON-LD：每項服務一個 Service（@id 同服務細頁一致）掛 OfferCatalog；未定價嘅 Offer 唔出 price
+    cur = data["currency"]
+    svc_nodes: list[dict[str, Any]] = []
+    for s in services:
+        sid = f"{SITE}/services/{s['slug']}/#service"
+        svc_nodes.append({
+            "@type": "Service",
+            "@id": sid,
+            "name": s["name"],
+            "url": f"{SITE}/services/{s['slug']}/",
+            "provider": {"@id": ORG_ID},
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": f"{s['name']}套餐",
+                "itemListElement": [
+                    offer_ld(f"{s['name']}｜{t['name']}", t["price"], cur, f"{url}#{s['slug']}", {"@id": sid})
+                    for t in s["tiers"]
+                ],
+            },
+        })
+    addons_node = {
+        "@type": "OfferCatalog",
+        "@id": f"{url}#addons",
+        "name": pr["addons_title"],
+        "itemListElement": [
+            offer_ld(a["name"], a["price"], cur, f"{url}#addons",
+                     {"@type": "Service", "name": a["name"], "description": a["desc"], "provider": {"@id": ORG_ID}})
+            for a in data["addons"]
+        ],
+    }
+    graph = [
+        {
+            "@type": "WebPage",
+            "@id": f"{url}#webpage",
+            "url": url,
+            "name": pr["title"],
+            "description": pr["description"],
+            "inLanguage": "zh-Hant",
+            "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": f"{SITE}/"},
+        },
+        *svc_nodes,
+        addons_node,
+        breadcrumb_ld([("首頁", f"{SITE}/"), ("收費", url)]),
+        faq_ld(pr["faq"], url),
+    ]
+    return page_document({"title": pr["title"], "description": pr["description"], "canonical": url}, body, graph)
+
+
 # ── 共用檔 marker 區塊 ────────────────────────────────────
 def replace_block(text: str, start: str, end: str, block: str, insert_before: str | None) -> tuple[str, bool]:
     """替換 marker 區塊；marker 唔見咗就自動補返（自癒）。
@@ -853,12 +1092,15 @@ def build(check: bool) -> tuple[list[str], list[str]]:
     outputs: dict[Path, str] = {ROOT / "services" / "index.html": render_services_index(data, nav)}
     for s in services:
         outputs[ROOT / "services" / s["slug"] / "index.html"] = render_service_detail(s, data, nav)
+    outputs[ROOT / "pricing" / "index.html"] = render_pricing(data, nav)
 
     updated = data["updated"]
     sm_entries = [(f"{SITE}/services/", updated, "0.8")] + [
-        (f"{SITE}/services/{s['slug']}/", updated, "0.7") for s in services]
+        (f"{SITE}/services/{s['slug']}/", updated, "0.7") for s in services] + [
+        (f"{SITE}/pricing/", updated, "0.7")]
     llms_entries = [(f"{SITE}/services/", "服務總覽（AEO／SEO／GEO 規劃、品牌網站、短片宣傳、平台設計、教學文章網站）")] + [
-        (f"{SITE}/services/{s['slug']}/", f"{s['name']}服務說明") for s in services]
+        (f"{SITE}/services/{s['slug']}/", f"{s['name']}服務說明") for s in services] + [
+        (f"{SITE}/pricing/", "收費方案（五項服務套餐框架同單項加購，按需求報價；付款方式、合作流程、常見問題）")]
 
     warnings: list[str] = []
     new_sitemap, healed = replace_block(sitemap_text, "<!-- LANDING-START -->", "<!-- LANDING-END -->",

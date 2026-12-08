@@ -2,7 +2,7 @@
   "_note": "新商業頁（tools/build_landing_pages.py）同之後教學 hub 導覽嘅單一正本。live=false 嘅連結唔會出現喺頁面（頁面未上線，避免 404）；對應頁面上線嗰個工作點先改做 true。",
   "links": [
     {"key": "services", "label": "服務", "href": "/services/", "live": true},
-    {"key": "pricing", "label": "收費", "href": "/pricing/", "live": false},
+    {"key": "pricing", "label": "收費", "href": "/pricing/", "live": true},
     {"key": "works", "label": "作品", "href": "/works/", "live": false},
     {"key": "templates", "label": "模版", "href": "/templates/", "live": false},
     {"key": "tutorials", "label": "教學", "href": "/tutorials/", "live": true},

@@ -12,6 +12,7 @@ https://smartrealm.vercel.app/
 - https://smartrealm.vercel.app/services/short-video/ ：短片宣傳服務說明
 - https://smartrealm.vercel.app/services/platform-design/ ：平台設計服務說明
 - https://smartrealm.vercel.app/services/content-site/ ：教學文章網站服務說明
+- https://smartrealm.vercel.app/pricing/ ：收費方案（五項服務套餐框架同單項加購，按需求報價；付款方式、合作流程、常見問題）
 # LANDING-END
 https://smartrealm.vercel.app/tutorials/
 https://smartrealm.vercel.app/tutorials/film/
