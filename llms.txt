@@ -14,6 +14,7 @@ https://smartrealm.vercel.app/
 - https://smartrealm.vercel.app/services/content-site/ ：教學文章網站服務說明
 - https://smartrealm.vercel.app/pricing/ ：收費方案（五項服務套餐框架同單項加購，按需求報價；付款方式、合作流程、常見問題）
 - https://smartrealm.vercel.app/works/ ：作品列表（已完成和製作中的項目，按服務分類）；目前整理中，未有公開作品
+- https://smartrealm.vercel.app/templates/ ：模版庫（網站風格、漫畫風格、短片模版；每款附預覽或文字說明同適合用途）
 # LANDING-END
 https://smartrealm.vercel.app/tutorials/
 https://smartrealm.vercel.app/tutorials/film/

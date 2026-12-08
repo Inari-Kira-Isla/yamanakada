@@ -718,3 +718,30 @@ html.lp-static .lp [data-lp-reveal] { opacity: 1 !important; transform: none !im
 .lp-wdetail__facts .lp-list li::before { top: .55em; }
 .lp-block__more { margin: 12px 0 0; }
 @media (prefers-reduced-motion: reduce) { .lp-wcard:hover .lp-wcard__cover img { transform: none; } }
+
+
+/* --------------------------------------------------------------------------
+   19. 模版庫（/templates/）
+   a. 三類分區：網站風格（16:10 截圖，三欄）、漫畫風格（2:3 示意圖，三欄）、短片模版（文字卡，兩欄）
+   b. 模版卡：預覽（lazy）＋細字標註（示範內容為虛構／AI 生成示意圖）＋名稱＋一句用途＋「適合」＋查詢掣
+   c. 冇預覽：純文字卡，網點底標題格（唔放假圖）
+   -------------------------------------------------------------------------- */
+.lp-tgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--lp-gut); margin: 0; padding: 0; list-style: none; }
+.lp-tgrid--video { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-tcard { display: flex; flex-direction: column; min-width: 0; border: var(--lp-b) solid var(--lp-ink); background: var(--lp-white); scroll-margin-top: 96px; }
+.lp-tcard__fig { margin: 0; border-bottom: var(--lp-b) solid var(--lp-ink); background: var(--lp-paper); }
+.lp-tcard__img { display: block; overflow: hidden; aspect-ratio: 16 / 10; }
+.lp-tgrid--comic .lp-tcard__img { aspect-ratio: 2 / 3; }
+.lp-tcard__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lp-tcard__note { padding: 4px 10px; border-top: var(--lp-b-thin) solid var(--lp-ink); background: var(--lp-white); color: var(--lp-muted); font: 600 var(--lp-fs-label)/1.6 var(--lp-font-mono); }
+.lp-tcard__text { display: flex; align-items: flex-end; min-height: 160px; padding: var(--lp-pad); border-bottom: var(--lp-b) solid var(--lp-ink); background-color: var(--lp-white); background-image: var(--lp-tone); }
+.lp-tcard__text span { background: var(--lp-white); padding: 2px 6px; font: 900 clamp(1.5rem, 2.6vw, 2.125rem)/1.15 var(--lp-font-display); }
+.lp-tcard__body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 16px 18px 18px; }
+.lp-tcard__body h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); }
+.lp-tcard__body > p { margin: 0; }
+.lp-tcard__fit { color: var(--lp-muted); }
+.lp-tcard__fit .lp-label { margin-right: 6px; color: var(--lp-ink); }
+.lp-tcard__body .lp-btn { align-self: flex-start; margin-top: auto; }
+.lp-tsec__more { margin: calc(var(--lp-gut) * .75) 0 0; }
+@media (max-width: 1100px) { .lp-tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .lp-tgrid, .lp-tgrid--video { grid-template-columns: minmax(0, 1fr); } }

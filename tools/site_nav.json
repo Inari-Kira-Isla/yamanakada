@@ -4,13 +4,13 @@
     {"key": "services", "label": "服務", "href": "/services/", "live": true},
     {"key": "pricing", "label": "收費", "href": "/pricing/", "live": true},
     {"key": "works", "label": "作品", "href": "/works/", "live": true},
-    {"key": "templates", "label": "模版", "href": "/templates/", "live": false},
+    {"key": "templates", "label": "模版", "href": "/templates/", "live": true},
     {"key": "tutorials", "label": "教學", "href": "/tutorials/", "live": true},
     {"key": "about", "label": "關於", "href": "/about.html", "live": true}
   ],
   "resources": [
     {"key": "tutorials", "label": "教學", "href": "/tutorials/", "live": true},
-    {"key": "templates", "label": "模版庫", "href": "/templates/", "live": false},
+    {"key": "templates", "label": "模版庫", "href": "/templates/", "live": true},
     {"key": "works", "label": "作品", "href": "/works/", "live": true},
     {"key": "llms", "label": "llms.txt", "href": "/llms.txt", "live": true},
     {"key": "sitemap", "label": "Sitemap", "href": "/sitemap.xml", "live": true},
