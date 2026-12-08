@@ -1,0 +1,25 @@
+{
+  "_note": "新商業頁（tools/build_landing_pages.py）同之後教學 hub 導覽嘅單一正本。live=false 嘅連結唔會出現喺頁面（頁面未上線，避免 404）；對應頁面上線嗰個工作點先改做 true。",
+  "links": [
+    {"key": "services", "label": "服務", "href": "/services/", "live": true},
+    {"key": "pricing", "label": "收費", "href": "/pricing/", "live": false},
+    {"key": "works", "label": "作品", "href": "/works/", "live": false},
+    {"key": "templates", "label": "模版", "href": "/templates/", "live": false},
+    {"key": "tutorials", "label": "教學", "href": "/tutorials/", "live": true},
+    {"key": "about", "label": "關於", "href": "/about.html", "live": true}
+  ],
+  "resources": [
+    {"key": "tutorials", "label": "教學", "href": "/tutorials/", "live": true},
+    {"key": "templates", "label": "模版庫", "href": "/templates/", "live": false},
+    {"key": "works", "label": "作品", "href": "/works/", "live": false},
+    {"key": "llms", "label": "llms.txt", "href": "/llms.txt", "live": true},
+    {"key": "sitemap", "label": "Sitemap", "href": "/sitemap.xml", "live": true},
+    {"key": "rss", "label": "RSS", "href": "/feed.xml", "live": true}
+  ],
+  "company": {
+    "display_name": "靈動智境人工智能 SMART REALM AI",
+    "legal_name": "靈動智境人工智能科技一人有限公司",
+    "registration": "商業登記 112257(SO) · 澳門"
+  },
+  "license_line": "© 2026 靈動智境人工智能 SMART REALM AI · 內容以 CC BY 4.0 授權"
+}

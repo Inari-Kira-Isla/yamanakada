@@ -1,0 +1,944 @@
+#!/usr/bin/env python3
+"""官網商業頁生成器（只用 Python 3 標準庫）。
+
+讀 `data/services.json`（服務人手正本）同 `tools/site_nav.json`（導覽正本），生成：
+    services/index.html               服務總覽
+    services/<slug>/index.html        每項服務細頁
+    sitemap.xml  <!-- LANDING-START -->…<!-- LANDING-END --> 區塊
+    llms.txt     # LANDING-START…# LANDING-END 區塊
+
+設計重點：
+    - 冪等：同一份資料連跑兩次，第二次唔會改任何檔（排序固定、唔寫今日日期、內容一樣就唔寫檔）。
+    - 只改自己嘅檔同 marker 區塊；共用檔 marker 以外內容一個字都唔郁。
+    - 每頁只下載用到嘅顯示字：生成器收集頁面顯示字（標題、按鈕、對白泡等），
+      用 Google Fonts `text=` 子集載入 Chiron Hei HK 900＋Anton。
+    - 零外部 script、零 iframe、零追蹤；符合現有 CSP。
+
+用法：
+    python3 tools/build_landing_pages.py            # 生成／更新
+    python3 tools/build_landing_pages.py --check    # 只比對唔寫檔；有差異 exit 1
+    python3 tools/build_landing_pages.py --release  # 上線閘：pricing_mode=todo 仍有未定價 → exit 1
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+import urllib.parse
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any
+
+# ── 基本常數 ──────────────────────────────────────────────
+ROOT: Path = Path(__file__).resolve().parent.parent  # repo 根目錄
+SITE: str = "https://smartrealm.vercel.app"  # 正式網址（canonical 以此為準）
+ORG_ID: str = f"{SITE}/#organization"  # 首頁 JSON-LD 公司實體嘅固定 @id
+SERVICES_JSON: Path = ROOT / "data" / "services.json"
+NAV_JSON: Path = ROOT / "tools" / "site_nav.json"
+SITEMAP: Path = ROOT / "sitemap.xml"
+LLMS: Path = ROOT / "llms.txt"
+
+# 生成檔頭標記（check_landing.py 靠佢認新頁；只刪帶呢個標記嘅檔）
+GENERATED_COMMENT: str = (
+    "<!-- generated:build_landing_pages — 唔好手改，改 data/*.json 再跑 tools/build_landing_pages.py -->"
+)
+# 現站每頁第一個 script：舊 GitHub Pages 網址轉去 Vercel（官網規則：要保留）
+MOVE_SCRIPT: str = (
+    "<script>/* smartrealm-move */if(/github\\.io$/.test(location.hostname))"
+    "{location.replace('https://smartrealm.vercel.app'+location.pathname.replace(/^\\/yamanakada/,'')"
+    "+location.search+location.hash)}</script>"
+)
+# 分頁小圖示：data: SVG（CSP img-src 已准 data:），唔使多一個檔
+FAVICON: str = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+    "%3Crect width='32' height='32' fill='%23F6F5F1'/%3E%3Crect x='3' y='3' width='12' height='26' "
+    "fill='none' stroke='%23111' stroke-width='3'/%3E%3Crect x='17' y='3' width='12' height='12' "
+    "fill='%23245CFF'/%3E%3C/svg%3E"
+)
+FONT_FAMILIES: str = "family=Anton&family=Chiron+Hei+HK:wght@900&display=swap"
+OG_IMAGE: str = f"{SITE}/images/og-image.jpg"
+AREA_SERVED: list[dict[str, str]] = [  # 只用首頁 JSON-LD 已有嘅地區，唔加新地區
+    {"@type": "Place", "name": "澳門特別行政區"},
+    {"@type": "Place", "name": "粵港澳大灣區"},
+]
+# 黑格速度線（裝飾）：由中心放射
+SPEED_LINES: str = (
+    '<svg class="lp-speed" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g>'
+    + "".join(
+        f'<line x1="400" y1="200" x2="{x}" y2="{y}"/>'
+        for x, y in ((0, 0), (120, 0), (260, 0), (540, 0), (690, 0), (800, 60), (800, 220),
+                     (800, 360), (620, 400), (180, 400), (0, 330), (0, 160))
+    )
+    + "</g></svg>"
+)
+
+# 用顯示字體（Chiron Hei HK／Anton）嘅元素：標籤名或 class（對應 assets/landing.css）
+DISPLAY_TAGS: frozenset[str] = frozenset({"h1", "h2", "h3", "summary"})
+DISPLAY_CLASSES: frozenset[str] = frozenset({
+    "lp-bubble", "lp-cap", "lp-btn", "lp-more", "lp-sfx", "lp-nav__links", "lp-nav__menu",
+    "lp-mark", "lp-footer__name", "lp-cta__mail", "lp-cta__end",
+})
+CSS_DISPLAY_TEXT: str = "Q"  # CSS content 產生嘅顯示字（FAQ 嘅「Q」字頭）
+VOID_TAGS: frozenset[str] = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input",
+                                       "link", "meta", "source", "track", "wbr"})
+
+E = html.escape  # 所有動態文字輸出前都經呢個轉義
+
+
+# ── 讀資料 ────────────────────────────────────────────────
+def load_json(path: Path) -> Any:
+    """以 UTF-8 讀 JSON 檔。
+
+    Args:
+        path: 檔案路徑。
+    Returns:
+        解析後嘅資料。
+    """
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def sitemap_locs(text: str) -> list[str]:
+    """抽出 sitemap 全部 <loc>（百分號解碼後）。
+
+    Args:
+        text: sitemap.xml 內容。
+    Returns:
+        網址清單。
+    """
+    return [urllib.parse.unquote(html.unescape(m)) for m in re.findall(r"<loc>\s*([^<]+?)\s*</loc>", text)]
+
+
+def page_title_of(url_path: str) -> str:
+    """讀本機頁面 <title>，去走尾部「| 靈動智境」，用嚟做相關教學連結文字。
+
+    Args:
+        url_path: 根相對路徑，例如 /tutorials/ai-brand-film/。
+    Returns:
+        頁面標題；讀唔到就回傳路徑本身。
+    """
+    f = ROOT / url_path.strip("/") / "index.html"
+    if not f.is_file():
+        return url_path
+    m = re.search(r"<title>([^<]+)</title>", f.read_text(encoding="utf-8"))
+    if not m:
+        return url_path
+    return re.sub(r"\s*[|｜]\s*靈動智境.*$", "", html.unescape(m.group(1)).strip())
+
+
+def validate(data: dict[str, Any], nav: dict[str, Any], locs: set[str]) -> list[str]:
+    """檢查 services.json／site_nav.json 嘅基本規則（唔過就唔生成）。
+
+    Args:
+        data: services.json 內容。
+        nav: site_nav.json 內容。
+        locs: sitemap 現有網址（解碼後）。
+    Returns:
+        錯誤訊息清單；空清單＝通過。
+    """
+    errs: list[str] = []
+    if data.get("schema") != "smartrealm.services/v1":
+        errs.append("services.json schema 應為 smartrealm.services/v1")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(data.get("updated", ""))):
+        errs.append("services.json 缺 updated（YYYY-MM-DD），sitemap lastmod 要用")
+    if data.get("pricing_mode") not in ("todo", "quote", "priced"):
+        errs.append("pricing_mode 只可以係 todo／quote／priced")
+    if "@" not in str(data.get("contact", {}).get("email", "")):
+        errs.append("contact.email 未填")
+    slugs: list[str] = []
+    for s in data.get("services", []):
+        slug = s.get("slug", "")
+        slugs.append(slug)
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+            errs.append(f"slug 格式錯：{slug!r}")
+        for key in ("name", "title", "description", "short", "summary", "deliverables", "steps", "for_whom", "faq"):
+            if not s.get(key):
+                errs.append(f"{slug}：缺 {key}")
+        for t in s.get("tiers", []):
+            p = t.get("price")
+            if p is not None and (not isinstance(p, int) or p <= 0):
+                errs.append(f"{slug}/{t.get('id')}：price 只可以係 null 或正整數")
+        for url in s.get("related_tutorials", []):
+            if f"{SITE}{url}" not in locs:
+                errs.append(f"{slug}：related_tutorials {url} 唔喺 sitemap（只准連已上線頁）")
+    if len(slugs) != len(set(slugs)):
+        errs.append("services slug 重複")
+    for c in data.get("overview", {}).get("chain", []):
+        if c.get("service") not in slugs:
+            errs.append(f"overview.chain 指向未知服務：{c.get('service')}")
+    for group in ("links", "resources"):
+        for link in nav.get(group, []):
+            if not str(link.get("href", "")).startswith("/"):
+                errs.append(f"site_nav {group}：href 要用根相對路徑：{link.get('href')}")
+    return errs
+
+
+# ── 共用小工具 ────────────────────────────────────────────
+def mailto(contact: dict[str, Any], subject: str) -> str:
+    """組 mailto 連結（主題預填、百分號編碼）。
+
+    Args:
+        contact: services.json 嘅 contact 欄。
+        subject: 電郵主題。
+    Returns:
+        mailto: 網址（未做 HTML 轉義）。
+    """
+    return f"mailto:{contact['email']}?subject={urllib.parse.quote(subject, safe='')}"
+
+
+def service_subject(contact: dict[str, Any], name: str) -> str:
+    """某項服務嘅查詢電郵主題。"""
+    return contact["subject_service"].replace("{name}", name)
+
+
+def jsonld_script(obj: Any) -> str:
+    """將資料轉成 JSON-LD <script>；`</` 轉義成 `<\\/` 防止提早閉合。
+
+    Args:
+        obj: JSON-LD 資料。
+    Returns:
+        完整 <script type="application/ld+json"> 字串。
+    """
+    raw = json.dumps(obj, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{raw}\n</script>'
+
+
+def live_links(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """只留已上線（live=true）嘅連結，避免出 404 連結。"""
+    return [i for i in items if i.get("live")]
+
+
+def nav_live(nav: dict[str, Any], key: str) -> bool:
+    """某個導覽頁（例如 pricing）係咪已上線。"""
+    return any(i.get("key") == key and i.get("live") for i in nav.get("links", []))
+
+
+class DisplayTextCollector(HTMLParser):
+    """收集用顯示字體顯示嘅文字（決定 Google Fonts `text=` 子集）。"""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._stack: list[bool] = []  # 每層元素係咪「顯示字」
+        self._skip: int = 0  # <script>/<style> 入面唔收
+        self.chars: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in ("script", "style"):
+            self._skip += 1
+        if tag in VOID_TAGS:
+            return
+        classes = set((dict(attrs).get("class") or "").split())
+        inherited = bool(self._stack and self._stack[-1])
+        self._stack.append(inherited or tag in DISPLAY_TAGS or bool(classes & DISPLAY_CLASSES))
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ("script", "style") and self._skip:
+            self._skip -= 1
+        if tag not in VOID_TAGS and self._stack:
+            self._stack.pop()
+
+    def handle_data(self, data: str) -> None:
+        if not self._skip and self._stack and self._stack[-1]:
+            self.chars.update(ch for ch in data if not ch.isspace())
+
+
+def font_href(body_html: str) -> str:
+    """按頁面實際顯示字組 Google Fonts 網址（字元排序固定 → 冪等）。
+
+    Args:
+        body_html: 頁面 <body> 內容。
+    Returns:
+        fonts.googleapis.com 網址（未做 HTML 轉義）。
+    """
+    collector = DisplayTextCollector()
+    collector.feed(body_html)
+    collector.close()
+    chars = "".join(sorted(collector.chars | set(CSS_DISPLAY_TEXT)))
+    return f"https://fonts.googleapis.com/css2?{FONT_FAMILIES}&text={urllib.parse.quote(chars, safe='')}"
+
+
+# ── 頁面片段 ──────────────────────────────────────────────
+def render_nav(nav: dict[str, Any], active: str, contact: dict[str, Any], has_video: bool) -> str:
+    """頁頭：字標、已上線連結、查詢掣、（有片先出）暫停掣、手機選單。
+
+    Args:
+        nav: site_nav.json。
+        active: 當前頁 key（加 aria-current）。
+        contact: 聯絡資料。
+        has_video: 呢頁有冇自動播片。
+    Returns:
+        <header> HTML。
+    """
+    href_mail = E(mailto(contact, contact["subject_general"]))
+
+    def items() -> str:
+        out = []
+        for link in live_links(nav["links"]):
+            cur = ' aria-current="page"' if link["key"] == active else ""
+            out.append(f'<li><a href="{E(link["href"])}"{cur}>{E(link["label"])}</a></li>')
+        return "".join(out)
+
+    toggle = ('\n    <button class="lp-vidtoggle" type="button" data-lp-video-toggle hidden>暫停影片</button>'
+              if has_video else "")
+    return f"""<header class="lp-nav">
+  <div class="lp-container lp-nav__bar">
+    <a class="lp-mark" href="/" aria-label="靈動智境 SMART REALM 首頁"><b>SMART REALM</b><span>靈動智境</span></a>
+    <ul class="lp-nav__links">{items()}</ul>
+    <a class="lp-btn lp-btn--pri lp-btn--sm" href="{href_mail}">查詢服務</a>{toggle}
+    <details class="lp-nav__menu">
+      <summary>選單</summary>
+      <ul>{items()}<li><a href="{href_mail}">查詢服務</a></li></ul>
+    </details>
+  </div>
+</header>"""
+
+
+def render_breadcrumb(items: list[tuple[str, str | None]]) -> str:
+    """可見麵包屑（最後一項係當前頁，冇連結）。
+
+    Args:
+        items: [(名稱, 根相對路徑或 None)]。
+    Returns:
+        <nav> HTML。
+    """
+    lis = []
+    for name, href in items:
+        if href:
+            lis.append(f'<li><a href="{E(href)}">{E(name)}</a></li>')
+        else:
+            lis.append(f'<li><span aria-current="page">{E(name)}</span></li>')  # 底色放 span，唔包住分隔符
+    return f'<nav aria-label="麵包屑"><ol class="lp-breadcrumb">{"".join(lis)}</ol></nav>'
+
+
+def breadcrumb_ld(items: list[tuple[str, str]]) -> dict[str, Any]:
+    """BreadcrumbList JSON-LD（position 由 1 連續）。
+
+    Args:
+        items: [(名稱, 完整網址)]。
+    Returns:
+        JSON-LD 物件。
+    """
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)
+        ],
+    }
+
+
+def render_steps(steps: list[dict[str, Any]], labels: list[str] | None = None,
+                 links: list[str] | None = None, last_more: tuple[str, str] | None = None) -> str:
+    """流程條（桌面橫排、手機直排）。
+
+    Args:
+        steps: [{"title", "detail"}]。
+        labels: 每步標籤文字（預設 01、02…）。
+        links: 每步「了解詳情」連結（可選）。
+        last_more: 最後一步額外連結 (文字, href)（可選）。
+    Returns:
+        <ol class="lp-steps"> HTML。
+    """
+    lis = []
+    for i, st in enumerate(steps):
+        label = labels[i] if labels else f"{i + 1:02d}"
+        more = ""
+        if links:
+            more = f'<a class="lp-more" href="{E(links[i])}">了解詳情 →</a>'
+        elif last_more and i == len(steps) - 1:
+            more = f'<a class="lp-more" href="{E(last_more[1])}">{E(last_more[0])}</a>'
+        lis.append(f'<li class="lp-step"><span class="lp-label">{E(label)}</span>'
+                   f'<h3>{E(st["title"])}</h3><p>{E(st["detail"])}</p>{more}</li>')
+    return '<ol class="lp-steps" data-lp-reveal>\n      ' + "\n      ".join(lis) + "\n    </ol>"
+
+
+def render_chap(title: str, lead: str, heading_id: str | None = None) -> str:
+    """章節標題（大標＋一句說明）。"""
+    hid = f' id="{E(heading_id)}"' if heading_id else ""
+    lead_html = f"<p>{E(lead)}</p>" if lead else ""
+    return f'<div class="lp-chap" data-lp-reveal><h2{hid}>{E(title)}</h2>{lead_html}</div>'
+
+
+def render_cta(contact: dict[str, Any], subject: str, bubble: str, note: str, button: str) -> str:
+    """結尾 CTA：「完」字黑格＋對白泡＋大電郵。
+
+    Args:
+        contact: 聯絡資料。
+        subject: 電郵主題。
+        bubble: 對白泡問句。
+        note: 掣旁說明。
+        button: 主按鈕文字。
+    Returns:
+        <section> HTML。
+    """
+    href = E(mailto(contact, subject))
+    return f"""<section class="lp-section lp-section--flush lp-cta" id="contact" aria-label="查詢">
+  <div class="lp-container">
+    <div class="lp-page">
+      <div class="lp-panel lp-panel--ink lp-cta__end" data-lp-reveal><b aria-hidden="true">完</b></div>
+      <div class="lp-panel lp-cta__body" data-lp-reveal>
+        <p class="lp-bubble lp-bubble--pill lp-bubble--tail-down">{E(bubble)}</p>
+        <a class="lp-cta__mail" href="{href}">{E(contact["email"])}</a>
+        <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="{href}">{E(button)}</a><p>{E(note)}</p></div>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
+def render_footer(nav: dict[str, Any], services: list[dict[str, Any]], contact: dict[str, Any],
+                  has_video: bool) -> str:
+    """頁尾：公司／服務／資源／關於四欄＋授權聲明。
+
+    Args:
+        nav: site_nav.json。
+        services: 服務清單（已排序）。
+        contact: 聯絡資料。
+        has_video: 有片就加「AI 輔助生成」說明。
+    Returns:
+        <footer> HTML。
+    """
+    co = nav["company"]
+    svc = "".join(f'<li><a href="/services/{E(s["slug"])}/">{E(s["nav_name"])}</a></li>' for s in services)
+    res = "".join(f'<li><a href="{E(r["href"])}">{E(r["label"])}</a></li>' for r in live_links(nav["resources"]))
+    about = next((link for link in nav["links"] if link["key"] == "about"), None)
+    about_li = f'<li><a href="{E(about["href"])}">關於靈動智境</a></li>' if about and about.get("live") else ""
+    ai_note = ('\n    <p class="lp-footer__related">片段影像由 AI 輔助生成，人物為虛構。</p>' if has_video else "")
+    return f"""<footer class="lp-footer" id="footer">
+  <div class="lp-container">
+    <div class="lp-footer__cols">
+      <div>
+        <h2>公司</h2>
+        <p class="lp-footer__name">{E(co["display_name"])}</p>
+        <p>{E(co["legal_name"])}</p>
+        <p>{E(co["registration"])}</p>
+      </div>
+      <div>
+        <h2>服務</h2>
+        <ul><li><a href="/services/">服務總覽</a></li>{svc}</ul>
+      </div>
+      <div>
+        <h2>資源</h2>
+        <ul>{res}</ul>
+      </div>
+      <div>
+        <h2>關於</h2>
+        <ul>{about_li}<li><a href="{E(mailto(contact, contact["subject_general"]))}">聯絡（電郵）</a></li></ul>
+      </div>
+    </div>{ai_note}
+    <p class="lp-footer__legal">{E(nav["license_line"])}</p>
+  </div>
+</footer>"""
+
+
+def page_document(meta: dict[str, str], body: str, graph: list[dict[str, Any]]) -> str:
+    """組成完整 HTML 文件（head＋body）。
+
+    Args:
+        meta: {"title", "description", "canonical"}。
+        body: <body> 內容（唔包 <body> 標籤）。
+        graph: JSON-LD @graph 節點。
+    Returns:
+        完整 HTML（\\n 換行、檔尾一個換行）。
+    """
+    fonts = E(font_href(body))
+    ld = jsonld_script({"@context": "https://schema.org", "@graph": graph})
+    t, d, c = E(meta["title"]), E(meta["description"]), E(meta["canonical"])
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+{GENERATED_COMMENT}
+<head>
+  {MOVE_SCRIPT}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{t}</title>
+  <meta name="description" content="{d}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="{c}">
+  <link rel="llms-txt" href="{SITE}/llms.txt">
+  <link rel="alternate" type="application/rss+xml" title="靈動智境 SMART REALM AI" href="/feed.xml">
+  <link rel="icon" href="{FAVICON}">
+  <meta property="og:title" content="{t}">
+  <meta property="og:description" content="{d}">
+  <meta property="og:image" content="{OG_IMAGE}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{c}">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{fonts}">
+  <link rel="stylesheet" href="/assets/landing.css">
+  <script src="/assets/landing.js" defer></script>
+  {ld}
+</head>
+<body class="lp">
+{body}
+</body>
+</html>
+"""
+
+
+def provider_ld() -> dict[str, Any]:
+    """服務提供者（指向首頁公司實體 @id）。"""
+    return {"@type": "Organization", "@id": ORG_ID, "name": "靈動智境人工智能 SMART REALM AI", "url": f"{SITE}/"}
+
+
+def faq_ld(faq: list[dict[str, str]], url: str) -> dict[str, Any]:
+    """FAQPage JSON-LD（同可見 FAQ 逐字一致）。"""
+    return {
+        "@type": "FAQPage",
+        "@id": f"{url}#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+            for f in faq
+        ],
+    }
+
+
+def render_faq(faq: list[dict[str, str]]) -> str:
+    """常見問題（原生 <details>，第一條預設展開）。"""
+    rows = []
+    for i, f in enumerate(faq):
+        op = " open" if i == 0 else ""
+        rows.append(f"<details{op}><summary>{E(f['q'])}</summary><p>{E(f['a'])}</p></details>")
+    return '<div class="lp-faq" data-lp-reveal>\n      ' + "\n      ".join(rows) + "\n    </div>"
+
+
+# ── 頁面 ──────────────────────────────────────────────────
+def render_services_index(data: dict[str, Any], nav: dict[str, Any]) -> str:
+    """服務總覽 /services/。
+
+    Args:
+        data: services.json。
+        nav: site_nav.json。
+    Returns:
+        完整 HTML。
+    """
+    ov, contact = data["overview"], data["contact"]
+    services = sorted(data["services"], key=lambda s: s["order"])
+    by_slug = {s["slug"]: s for s in services}
+    url = f"{SITE}/services/"
+    mail_general = E(mailto(contact, contact["subject_general"]))
+    pricing_btn = ('<a class="lp-btn" href="/pricing/">看收費方案</a>' if nav_live(nav, "pricing")
+                   else '<a class="lp-btn" href="#list">看五項服務</a>')
+
+    # 四步一條線：每步標籤＝序號＋服務短名，連去服務細頁
+    chain = ov["chain"]
+    chain_html = render_steps(
+        [{"title": c["title"], "detail": c["detail"]} for c in chain],
+        labels=[f"{i + 1:02d} · {by_slug[c['service']]['nav_name']}" for i, c in enumerate(chain)],
+        links=[f"/services/{c['service']}/" for c in chain],
+    )
+
+    # 五格服務：第 1 格主打（網點大格），其餘按 panel 欄揀白／cobalt 底
+    cards = []
+    for i, s in enumerate(services):
+        cls = ["lp-panel", "lp-svc__item"]
+        if i == 0:
+            cls += ["lp-panel--tone", "lp-svc__item--lead"]
+        elif s.get("panel") == "cobalt":
+            cls.append("lp-panel--cobalt")
+        files = "".join(f'<li class="lp-files">{E(d)}</li>' for d in s["deliverables"][:3])
+        cards.append(
+            f'<article class="{" ".join(cls)}" data-lp-reveal><span class="lp-sfx" aria-hidden="true">{E(s["sfx"])}</span>\n'
+            f'        <h3>{E(s["name"])}</h3>\n'
+            f'        <p>{E(s["short"])}</p>\n'
+            f'        <ul class="lp-svc__files">{files}</ul>\n'
+            f'        <a class="lp-more" href="/services/{E(s["slug"])}/">了解詳情 →</a></article>'
+        )
+
+    body = f"""<a class="lp-skip" href="#main">跳到主要內容</a>
+{render_nav(nav, "services", contact, has_video=False)}
+<main id="main">
+
+<section class="lp-phero">
+  <div class="lp-container">
+    {render_breadcrumb([("首頁", "/"), ("服務", None)])}
+    <div class="lp-page lp-phero__page">
+      <div class="lp-panel lp-panel--ink lp-phero__title">
+        {SPEED_LINES}
+        <h1>{E(ov["h1"])}</h1>
+        <p class="lp-phero__lead">{E(ov["lead"])}</p>
+        <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="{mail_general}">查詢服務</a>{pricing_btn}</div>
+      </div>
+      <div class="lp-panel lp-panel--tone lp-phero__side lp-phero__side--text">
+        <span class="lp-sfx" aria-hidden="true">咻</span>
+        <p class="lp-bubble">{E(ov["bubble"])}</p>
+        <ul class="lp-svc__files">{"".join(f'<li class="lp-files">{E(s["nav_name"])}</li>' for s in services)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section" aria-labelledby="chain">
+  <div class="lp-container">
+    {render_chap(ov["chain_title"], ov["chain_lead"], "chain")}
+    {chain_html}
+  </div>
+</section>
+
+<section class="lp-section lp-section--flush" aria-labelledby="list">
+  <div class="lp-container">
+    {render_chap(ov["list_title"], ov["list_lead"], "list")}
+    <div class="lp-page lp-svc">
+      {chr(10).join("      " + c if k else c for k, c in enumerate(cards))}
+    </div>
+  </div>
+</section>
+
+<section class="lp-section" aria-labelledby="process">
+  <div class="lp-container">
+    {render_chap(ov["process_title"], ov["process_lead"], "process")}
+    {render_steps(data["process"], last_more=("開始查詢 →", "#contact"))}
+  </div>
+</section>
+
+{render_cta(contact, contact["subject_general"], "有項目想傾？", "告訴我們你的店做甚麼、想解決甚麼，我們按範圍報價。", "寫電郵給我們")}
+
+</main>
+
+{render_footer(nav, services, contact, has_video=False)}"""
+
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "@id": f"{url}#webpage",
+            "url": url,
+            "name": ov["title"],
+            "description": ov["description"],
+            "inLanguage": "zh-Hant",
+            "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": f"{SITE}/"},
+            "mainEntity": {
+                "@type": "ItemList",
+                "numberOfItems": len(services),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": i,
+                        "item": {
+                            "@type": "Service",
+                            "@id": f"{SITE}/services/{s['slug']}/#service",
+                            "name": s["name"],
+                            "description": s["short"],
+                            "url": f"{SITE}/services/{s['slug']}/",
+                            "provider": {"@id": ORG_ID},
+                        },
+                    }
+                    for i, s in enumerate(services, 1)
+                ],
+            },
+        },
+        breadcrumb_ld([("首頁", f"{SITE}/"), ("服務", url)]),
+    ]
+    return page_document({"title": ov["title"], "description": ov["description"], "canonical": url}, body, graph)
+
+
+def render_service_detail(s: dict[str, Any], data: dict[str, Any], nav: dict[str, Any]) -> str:
+    """服務細頁 /services/<slug>/。
+
+    Args:
+        s: 一項服務資料。
+        data: services.json（攞 contact、服務清單）。
+        nav: site_nav.json。
+    Returns:
+        完整 HTML。
+    """
+    contact = data["contact"]
+    services = sorted(data["services"], key=lambda x: x["order"])
+    url = f"{SITE}/services/{s['slug']}/"
+    subject = service_subject(contact, s["name"])
+    mail = E(mailto(contact, subject))
+    media = s.get("media")
+    has_video = bool(media)
+
+    # 首屏右格：有片就放直片（入畫面先載入），冇片就擬聲字＋重點標籤
+    if media:
+        side = (f'<div class="lp-panel lp-phero__side lp-phero__side--video">\n'
+                f'        <video class="lp-media" data-src="{E(media["video"])}" poster="{E(media["poster"])}" '
+                f'width="{int(media["width"])}" height="{int(media["height"])}" muted loop playsinline preload="none" '
+                f'title="{E(media["label"])}"></video>\n'
+                f'        <span class="lp-media__tag">{E(media["tag"])}</span>\n      </div>')
+    else:
+        tone = {"tone": " lp-panel--tone", "cobalt": " lp-panel--cobalt"}.get(s.get("panel", ""), "")
+        tags = "".join(f'<li class="lp-files">{E(t)}</li>' for t in s.get("tags", []))
+        side = (f'<div class="lp-panel{tone} lp-phero__side lp-phero__side--text">\n'
+                f'        <span class="lp-sfx" aria-hidden="true">{E(s["sfx"])}</span>\n'
+                f'        <ul class="lp-svc__files">{tags}</ul>\n      </div>')
+
+    price_btn = (f'<a class="lp-btn" href="/pricing/#{E(s["slug"])}">看這項收費</a>' if nav_live(nav, "pricing")
+                 else '<a class="lp-btn" href="#steps">看流程</a>')
+
+    def ul(items: list[str]) -> str:
+        return '<ul class="lp-list">' + "".join(f"<li>{E(x)}</li>" for x in items) + "</ul>"
+
+    summary = "".join(f"<p>{E(p)}</p>" for p in s["summary"])
+
+    # 相關教學（只連已入 sitemap 嘅頁）＋可用模版（模版庫未上線 → 只出「即將推出」文字）
+    extra_blocks: list[str] = []
+    if s.get("related_tutorials"):
+        links = "".join(f'<li><a href="{E(u)}">{E(page_title_of(u))}</a></li>' for u in s["related_tutorials"])
+        extra_blocks.append(f'<div class="lp-panel lp-block" data-lp-reveal><h2>相關教學</h2>'
+                            f'<ul class="lp-list">{links}</ul></div>')
+    if s.get("template_kinds"):
+        kind_names = {"site": "網站風格", "comic": "漫畫風格", "video": "短片模版"}
+        kinds = "、".join(kind_names.get(k, k) for k in s["template_kinds"])
+        if nav_live(nav, "templates"):
+            tpl = "".join(f'<li><a href="/templates/#{E(k)}">{E(kind_names.get(k, k))}</a></li>'
+                          for k in s["template_kinds"])
+            tpl_html = f'<ul class="lp-list">{tpl}</ul>'
+        else:
+            tpl_html = (f'<p>{E(kinds)}等相關模版正在整理，查詢時可以先告訴我們你喜歡的風格或參考例子。</p>'
+                        '<p><span class="lp-soon">模版庫即將推出</span></p>')
+        extra_blocks.append(f'<div class="lp-panel lp-panel--tone lp-block lp-block--tone" data-lp-reveal>'
+                            f'<h2>可用模版</h2>{tpl_html}</div>')
+    if len(extra_blocks) == 1:
+        extra_blocks[0] = extra_blocks[0].replace("lp-block", "lp-block lp-block--wide", 1)
+    extra_html = ""
+    if extra_blocks:
+        extra_html = f"""
+<section class="lp-section lp-section--flush" aria-label="相關資源">
+  <div class="lp-container">
+    <div class="lp-page lp-detail">
+      {(chr(10) + "      ").join(extra_blocks)}
+    </div>
+  </div>
+</section>
+"""
+
+    what_title = s.get("what_title", "重點工作")
+    body = f"""<a class="lp-skip" href="#main">跳到主要內容</a>
+{render_nav(nav, "services", contact, has_video=has_video)}
+<main id="main">
+
+<section class="lp-phero">
+  <div class="lp-container">
+    {render_breadcrumb([("首頁", "/"), ("服務", "/services/"), (s["name"], None)])}
+    <div class="lp-page lp-phero__page">
+      <div class="lp-panel lp-panel--ink lp-phero__title">
+        {SPEED_LINES}
+        <h1>{E(s["name"])}</h1>
+        <p class="lp-phero__lead">{E(s["short"])}</p>
+        <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="{mail}">查詢這項服務</a>{price_btn}</div>
+      </div>
+      {side}
+    </div>
+  </div>
+</section>
+
+<section class="lp-section" aria-label="服務內容">
+  <div class="lp-container">
+    <div class="lp-page lp-detail">
+      <div class="lp-panel lp-block" data-lp-reveal><h2>做甚麼</h2>{summary}</div>
+      <div class="lp-panel lp-panel--tone lp-block lp-block--tone" data-lp-reveal><h2>{E(what_title)}</h2>{ul(s["what"])}</div>
+      <div class="lp-panel lp-panel--ink lp-block" data-lp-reveal><h2>交付物</h2>{ul(s["deliverables"])}</div>
+      <div class="lp-panel lp-block" data-lp-reveal><h2>適合哪類客人</h2>{ul(s["for_whom"])}</div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-section--flush" aria-labelledby="steps">
+  <div class="lp-container">
+    {render_chap("流程", "每一步完成後都會給你看，確認後才進入下一步。", "steps")}
+    {render_steps(s["steps"])}
+  </div>
+</section>
+{extra_html}
+<section class="lp-section" aria-labelledby="faq">
+  <div class="lp-container">
+    {render_chap("常見問題", "", "faq")}
+    {render_faq(s["faq"])}
+  </div>
+</section>
+
+{render_cta(contact, subject, "想做" + s["nav_name"] + "？", "告訴我們你的情況和想達到的效果，我們按範圍報價。", "查詢這項服務")}
+
+</main>
+
+{render_footer(nav, services, contact, has_video=has_video)}"""
+
+    service_node: dict[str, Any] = {
+        "@type": "Service",
+        "@id": f"{url}#service",
+        "name": s["name"],
+        "serviceType": s["service_type"],
+        "description": "".join(s["summary"]),
+        "provider": provider_ld(),
+        "areaServed": AREA_SERVED,
+        "url": url,
+        "availableChannel": {
+            "@type": "ServiceChannel",
+            "serviceUrl": url,
+            "availableLanguage": ["zh-Hant"],
+        },
+    }
+    graph = [
+        service_node,
+        breadcrumb_ld([("首頁", f"{SITE}/"), ("服務", f"{SITE}/services/"), (s["name"], url)]),
+        faq_ld(s["faq"], url),
+    ]
+    return page_document({"title": s["title"], "description": s["description"], "canonical": url}, body, graph)
+
+
+# ── 共用檔 marker 區塊 ────────────────────────────────────
+def replace_block(text: str, start: str, end: str, block: str, insert_before: str | None) -> tuple[str, bool]:
+    """替換 marker 區塊；marker 唔見咗就自動補返（自癒）。
+
+    Args:
+        text: 原檔內容。
+        start: 開始 marker。
+        end: 結束 marker。
+        block: 新區塊（包 marker 本身，結尾有換行）。
+        insert_before: marker 唔見咗時插喺呢個字串之前；None＝加喺檔尾。
+    Returns:
+        (新內容, 係咪自動補返 marker)。
+    """
+    i, j = text.find(start), text.find(end)
+    if i >= 0 and j > i:
+        line_start = text.rfind("\n", 0, i) + 1  # 由該行開頭（含縮排）開始換
+        line_end = text.find("\n", j)
+        line_end = len(text) if line_end < 0 else line_end + 1
+        return text[:line_start] + block + text[line_end:], False
+    if insert_before and insert_before in text:
+        k = text.rfind(insert_before)
+        return text[:k] + block + text[k:], True
+    return text.rstrip("\n") + "\n" + block, True
+
+
+def sitemap_block(entries: list[tuple[str, str, str]]) -> str:
+    """sitemap LANDING 區塊。
+
+    Args:
+        entries: [(網址, lastmod, priority)]。
+    Returns:
+        區塊文字（含 marker、結尾換行）。
+    """
+    rows = ["  <!-- LANDING-START -->"]
+    for loc, lastmod, prio in entries:
+        rows += ["  <url>", f"    <loc>{E(loc)}</loc>", f"    <lastmod>{lastmod}</lastmod>",
+                 "    <changefreq>monthly</changefreq>", f"    <priority>{prio}</priority>", "  </url>"]
+    rows.append("  <!-- LANDING-END -->")
+    return "\n".join(rows) + "\n"
+
+
+def llms_block(entries: list[tuple[str, str]]) -> str:
+    """llms.txt LANDING 區塊（每個網址後加一句說明）。
+
+    Args:
+        entries: [(網址, 說明)]。
+    Returns:
+        區塊文字（含 marker、結尾換行）。
+    """
+    rows = ["# LANDING-START"] + [f"- {u} ：{d}" for u, d in entries] + ["# LANDING-END"]
+    return "\n".join(rows) + "\n"
+
+
+# ── 主程式 ────────────────────────────────────────────────
+def build(check: bool) -> tuple[list[str], list[str]]:
+    """生成全部輸出。
+
+    Args:
+        check: True＝只比對唔寫檔。
+    Returns:
+        (有改動／會改動嘅檔案清單, 警告清單)。
+    """
+    data, nav = load_json(SERVICES_JSON), load_json(NAV_JSON)
+    sitemap_text = SITEMAP.read_text(encoding="utf-8")
+    llms_text = LLMS.read_text(encoding="utf-8")
+    errs = validate(data, nav, set(sitemap_locs(sitemap_text)))
+    if errs:
+        raise SystemExit("資料檢查唔過，冇生成任何檔：\n  - " + "\n  - ".join(errs))
+
+    services = sorted(data["services"], key=lambda s: s["order"])
+    outputs: dict[Path, str] = {ROOT / "services" / "index.html": render_services_index(data, nav)}
+    for s in services:
+        outputs[ROOT / "services" / s["slug"] / "index.html"] = render_service_detail(s, data, nav)
+
+    updated = data["updated"]
+    sm_entries = [(f"{SITE}/services/", updated, "0.8")] + [
+        (f"{SITE}/services/{s['slug']}/", updated, "0.7") for s in services]
+    llms_entries = [(f"{SITE}/services/", "服務總覽（AEO／SEO／GEO 規劃、品牌網站、短片宣傳、平台設計、教學文章網站）")] + [
+        (f"{SITE}/services/{s['slug']}/", f"{s['name']}服務說明") for s in services]
+
+    warnings: list[str] = []
+    new_sitemap, healed = replace_block(sitemap_text, "<!-- LANDING-START -->", "<!-- LANDING-END -->",
+                                        sitemap_block(sm_entries), "</urlset>")
+    if healed:
+        warnings.append("sitemap.xml 冇 LANDING marker，已喺 </urlset> 前補返")
+    new_llms, healed = replace_block(llms_text, "# LANDING-START", "# LANDING-END", llms_block(llms_entries), None)
+    if healed:
+        warnings.append("llms.txt 冇 LANDING marker，已喺檔尾補返")
+    outputs[SITEMAP] = new_sitemap
+    outputs[LLMS] = new_llms
+
+    changed: list[str] = []
+    for path, content in outputs.items():
+        old = path.read_text(encoding="utf-8") if path.is_file() else None
+        if old == content:
+            continue  # 內容一樣就唔寫（冪等）
+        changed.append(path.relative_to(ROOT).as_posix())
+        if not check:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="\n")
+
+    # 已唔再存在嘅服務資料夾：只刪帶生成標記嘅 index.html
+    keep = {s["slug"] for s in services}
+    svc_dir = ROOT / "services"
+    if svc_dir.is_dir():
+        for sub in sorted(p for p in svc_dir.iterdir() if p.is_dir() and p.name not in keep):
+            f = sub / "index.html"
+            if f.is_file() and GENERATED_COMMENT[:30] in f.read_text(encoding="utf-8")[:2000]:
+                changed.append(f.relative_to(ROOT).as_posix() + "（刪除）")
+                if not check:
+                    f.unlink()
+                    if not any(sub.iterdir()):
+                        sub.rmdir()
+    return changed, warnings
+
+
+def release_gate() -> list[str]:
+    """上線閘：pricing_mode=todo 而仍有 price=null → 唔准上線。
+
+    Returns:
+        阻擋原因清單；空＝可以上線。
+    """
+    data = load_json(SERVICES_JSON)
+    if data.get("pricing_mode") != "todo":
+        return []
+    nulls = [f"{s['slug']}/{t['id']}" for s in data["services"] for t in s.get("tiers", []) if t.get("price") is None]
+    nulls += [f"addon/{a['id']}" for a in data.get("addons", []) if a.get("price") is None]
+    return [f"pricing_mode=todo，仍有 {len(nulls)} 格未定價"] if nulls else []
+
+
+def main(argv: list[str] | None = None) -> int:
+    """程式入口。
+
+    Args:
+        argv: 命令列參數（測試用）。
+    Returns:
+        結束碼：0 成功；1 --check 有差異或 --release 唔過。
+    """
+    ap = argparse.ArgumentParser(description="官網商業頁生成器")
+    ap.add_argument("--check", action="store_true", help="只比對唔寫檔；有差異 exit 1")
+    ap.add_argument("--release", action="store_true", help="上線閘：未定價而 pricing_mode=todo → exit 1")
+    args = ap.parse_args(argv)
+
+    if args.release:
+        blocked = release_gate()
+        for b in blocked:
+            print(f"RELEASE BLOCKED: {b}")
+        if blocked:
+            return 1
+
+    changed, warnings = build(check=args.check)
+    for w in warnings:
+        print(f"WARN: {w}")
+    if args.check:
+        print("無差異" if not changed else "有差異：\n  " + "\n  ".join(changed))
+        return 1 if changed else 0
+    print("已更新：\n  " + "\n  ".join(changed) if changed else "冇改動（已係最新）")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
