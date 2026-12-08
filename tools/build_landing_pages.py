@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """官網商業頁生成器（只用 Python 3 標準庫）。
 
-讀 `data/services.json`（服務人手正本）同 `tools/site_nav.json`（導覽正本），生成：
+讀 `data/services.json`（服務人手正本）、`data/portfolio.json`（公開作品；由私人白名單 build 輸出複製，
+唔准手改）同 `tools/site_nav.json`（導覽正本），生成：
     services/index.html               服務總覽
     services/<slug>/index.html        每項服務細頁
     pricing/index.html                收費頁（套餐＋單項加購；未定價格嘅格保留 TODO-PRICE 註解）
+    works/index.html                  作品列表（0 件＝空狀態，noindex、唔入 sitemap）
+    works/<slug>/index.html           每件作品頁（0 件時唔出）
     sitemap.xml  <!-- LANDING-START -->…<!-- LANDING-END --> 區塊
     llms.txt     # LANDING-START…# LANDING-END 區塊
 
@@ -19,10 +22,13 @@
     python3 tools/build_landing_pages.py            # 生成／更新
     python3 tools/build_landing_pages.py --check    # 只比對唔寫檔；有差異 exit 1
     python3 tools/build_landing_pages.py --release  # 上線閘：pricing_mode=todo 仍有未定價 → exit 1
+    # 本機試版面（唔郁 repo）：用另一份 portfolio，輸出去 repo 以外嘅資料夾
+    python3 tools/build_landing_pages.py --portfolio /path/test-portfolio.json --out /tmp/site-preview
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import html
 import json
 import re
@@ -38,6 +44,7 @@ SITE: str = "https://smartrealm.vercel.app"  # 正式網址（canonical 以此�
 ORG_ID: str = f"{SITE}/#organization"  # 首頁 JSON-LD 公司實體嘅固定 @id
 SERVICES_JSON: Path = ROOT / "data" / "services.json"
 NAV_JSON: Path = ROOT / "tools" / "site_nav.json"
+PORTFOLIO_JSON: Path = ROOT / "data" / "portfolio.json"
 SITEMAP: Path = ROOT / "sitemap.xml"
 LLMS: Path = ROOT / "llms.txt"
 
@@ -79,7 +86,7 @@ SPEED_LINES: str = (
 DISPLAY_TAGS: frozenset[str] = frozenset({"h1", "h2", "h3", "summary"})
 DISPLAY_CLASSES: frozenset[str] = frozenset({
     "lp-bubble", "lp-cap", "lp-btn", "lp-more", "lp-sfx", "lp-nav__links", "lp-nav__menu",
-    "lp-mark", "lp-footer__name", "lp-cta__mail", "lp-cta__end", "lp-tier",
+    "lp-mark", "lp-footer__name", "lp-cta__mail", "lp-cta__end", "lp-tier", "lp-wempty__big",
 })
 CSS_DISPLAY_TEXT: str = "Q"  # CSS content 產生嘅顯示字（FAQ 嘅「Q」字頭）
 VOID_TAGS: frozenset[str] = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -196,6 +203,211 @@ def validate(data: dict[str, Any], nav: dict[str, Any], locs: set[str]) -> list[
             if not str(link.get("href", "")).startswith("/"):
                 errs.append(f"site_nav {group}：href 要用根相對路徑：{link.get('href')}")
     return errs
+
+
+# ── 作品資料（data/portfolio.json，schema smartrealm.portfolio/v1）──────────
+# 規則同私人 repo 嘅 index/public_rules.py 一致；呢度再驗一次（fail-closed：任何一項唔過就成個唔生成）
+PORTFOLIO_SCHEMA: str = "smartrealm.portfolio/v1"
+WORK_KEYS_REQUIRED: frozenset[str] = frozenset({"slug", "title", "summary", "category", "services", "date", "stage"})
+WORK_KEYS_OPTIONAL: frozenset[str] = frozenset({"description", "cover", "cover_alt", "link_url", "featured"})
+# 分類 → 對應服務頁 slug（分類名用該服務嘅短名顯示）
+WORK_CATEGORIES: dict[str, str] = {
+    "aeo": "aeo-seo-geo", "website": "brand-website", "video": "short-video",
+    "platform": "platform-design", "content": "content-site",
+}
+WORK_STAGES: dict[str, str] = {"delivered": "已完成", "in_progress": "製作中"}
+WORK_MAX_LEN: dict[str, int] = {"slug": 40, "title": 40, "summary": 120, "cover_alt": 80}
+WORK_DESC_MAX: tuple[int, int] = (3, 300)  # 最多幾段、每段最多幾字
+# link_url 只准 https＋呢幾個 host（逐個列明，唔做通配）
+WORK_LINK_HOSTS: frozenset[str] = frozenset({
+    "smartrealm.vercel.app", "www.youtube.com", "youtu.be", "www.instagram.com", "www.facebook.com",
+})
+COVER_MAX_BYTES: int = 250 * 1024
+COVER_SIZE: tuple[int, int] = (1200, 750)  # 闊 × 高（16:10）
+# 公開文字唔准出現嘅嘢（防內部資料漏出）：HTML 符號、網址、電郵、本機路徑、控制字元、無來源宣稱詞
+WORK_TEXT_DENY: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("HTML 符號", re.compile(r"[<>＜＞]")),
+    ("網址", re.compile(r"https?://|www\.|\.vercel\.app|\.github\.io|localhost", re.I)),
+    ("電郵", re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")),
+    ("本機路徑", re.compile(r"~/|/Users/|[A-Za-z]:\\")),
+    ("控制字元", re.compile("[\u0000-\u0009\u000b-\u001f\u007f​-‏‪-‮⁠-⁤﻿]")),
+    ("無來源宣稱詞", re.compile(r"首個|唯一|領先|最佳|第一|保證|No\.?\s*1(?![0-9])|[0-9０-９]\s*[%％]", re.I)),
+)
+WORKS_TUTORIALS: tuple[str, ...] = (  # 空狀態「製作實錄」三個教學連結（要已喺 sitemap）
+    "/tutorials/ai-brand-film/", "/tutorials/macao-cartoon-5-steps/", "/tutorials/uni-reel-21-versions/",
+)
+
+
+def jpeg_size(data: bytes) -> tuple[int, int]:
+    """由 JPEG SOF 區段讀闊高（純標準庫）。
+
+    Args:
+        data: JPEG 檔案內容。
+    Returns:
+        (闊, 高)。
+    Raises:
+        ValueError: 唔係合法 JPEG／讀唔到尺寸。
+    """
+    if data[:2] != b"\xff\xd8":
+        raise ValueError("唔係 JPEG")
+    i = 2
+    while i + 4 <= len(data):
+        if data[i] != 0xFF:
+            raise ValueError("JPEG 區段錯")
+        marker = data[i + 1]
+        if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        seg_len = int.from_bytes(data[i + 2:i + 4], "big")
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            h = int.from_bytes(data[i + 5:i + 7], "big")
+            w = int.from_bytes(data[i + 7:i + 9], "big")
+            return w, h
+        i += 2 + seg_len
+    raise ValueError("JPEG 冇 SOF")
+
+
+def _text_problems(label: str, value: Any, max_len: int) -> list[str]:
+    """檢查一個公開文字欄：要係非空字串、唔超長、冇禁用內容。
+
+    Args:
+        label: 錯誤訊息用嘅欄位名。
+        value: 欄位值。
+        max_len: 最多幾字。
+    Returns:
+        錯誤清單（只講規則名，唔引原文，防漏出）。
+    """
+    if not isinstance(value, str) or not value.strip():
+        return [f"{label} 要係非空字串"]
+    errs = [f"{label} 超過 {max_len} 字"] if len(value) > max_len else []
+    errs += [f"{label} 含{name}" for name, rx in WORK_TEXT_DENY if rx.search(value)]
+    return errs
+
+
+def validate_portfolio(pf: Any, service_slugs: set[str], cover_roots: list[Path],
+                       today: dt.date | None = None) -> list[str]:
+    """檢查 portfolio.json；任何唔合規都回錯（呼叫者會停手，唔寫任何檔）。
+
+    Args:
+        pf: portfolio.json 內容。
+        service_slugs: services.json 入面嘅服務 slug。
+        cover_roots: 搵封面檔嘅根目錄（依次搵 <root>/images/works/<slug>.jpg）。
+        today: 「唔可以係未來」用嘅今日（測試可指定）。
+    Returns:
+        錯誤訊息清單；空＝通過。
+    """
+    today = today or dt.date.today()
+    if not isinstance(pf, dict):
+        return ["portfolio.json 頂層要係物件"]
+    errs: list[str] = []
+    extra_top = set(pf) - {"schema", "revision", "updated", "works"}
+    if extra_top:
+        errs.append(f"portfolio.json 有未知頂層欄位：{sorted(extra_top)}")
+    if pf.get("schema") != PORTFOLIO_SCHEMA:
+        errs.append(f"portfolio.json schema 應為 {PORTFOLIO_SCHEMA}")
+    rev = pf.get("revision")
+    if isinstance(rev, bool) or not isinstance(rev, int) or rev < 0:
+        errs.append("revision 要係 ≥0 整數")
+    works = pf.get("works")
+    if not isinstance(works, list):
+        return errs + ["works 要係陣列"]
+
+    def valid_date(v: Any) -> bool:
+        if not isinstance(v, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+            return False
+        try:
+            return dt.date.fromisoformat(v) <= today
+        except ValueError:
+            return False
+
+    upd = pf.get("updated")
+    if works and not valid_date(upd):
+        errs.append("有作品時 updated 要係 YYYY-MM-DD（唔可以係未來）")
+    if not works and upd is not None and not valid_date(upd):
+        errs.append("updated 要係 null 或 YYYY-MM-DD")
+
+    slugs: list[str] = []
+    for n, w in enumerate(works, 1):
+        tag = f"works[{n}]"
+        if not isinstance(w, dict):
+            errs.append(f"{tag} 要係物件")
+            continue
+        keys = set(w)
+        missing = WORK_KEYS_REQUIRED - keys
+        unknown = keys - WORK_KEYS_REQUIRED - WORK_KEYS_OPTIONAL
+        if missing:
+            errs.append(f"{tag} 缺欄位：{sorted(missing)}")
+        if unknown:  # 例如 id／private_note 等內部欄位漏咗出嚟
+            errs.append(f"{tag} 有唔准公開嘅欄位：{sorted(unknown)}")
+        slug = w.get("slug")
+        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug) \
+                or len(slug) > WORK_MAX_LEN["slug"]:
+            errs.append(f"{tag} slug 格式錯")
+            slug = None
+        else:
+            slugs.append(slug)
+            tag = f"works[{slug}]"
+        errs += _text_problems(f"{tag} title", w.get("title"), WORK_MAX_LEN["title"])
+        errs += _text_problems(f"{tag} summary", w.get("summary"), WORK_MAX_LEN["summary"])
+        desc = w.get("description", [])
+        if not isinstance(desc, list) or len(desc) > WORK_DESC_MAX[0]:
+            errs.append(f"{tag} description 要係最多 {WORK_DESC_MAX[0]} 段嘅陣列")
+        else:
+            for k, para in enumerate(desc, 1):
+                errs += _text_problems(f"{tag} description[{k}]", para, WORK_DESC_MAX[1])
+        if w.get("category") not in WORK_CATEGORIES:
+            errs.append(f"{tag} category 只可以係 {'／'.join(WORK_CATEGORIES)}")
+        svcs = w.get("services")
+        if not isinstance(svcs, list) or not svcs or not all(isinstance(x, str) for x in svcs):
+            errs.append(f"{tag} services 要係非空字串陣列")
+        else:
+            bad = sorted(set(svcs) - service_slugs)
+            if bad:
+                errs.append(f"{tag} services 有未知服務：{bad}")
+            if len(svcs) != len(set(svcs)):
+                errs.append(f"{tag} services 重複")
+        if not valid_date(w.get("date")):
+            errs.append(f"{tag} date 要係 YYYY-MM-DD 而且唔可以係未來")
+        if w.get("stage") not in WORK_STAGES:
+            errs.append(f"{tag} stage 只可以係 delivered／in_progress")
+        if "featured" in w and not isinstance(w["featured"], bool):
+            errs.append(f"{tag} featured 要係 true／false")
+        link = w.get("link_url")
+        if link is not None:
+            parts = urllib.parse.urlsplit(link) if isinstance(link, str) else None
+            if (parts is None or parts.scheme != "https" or (parts.hostname or "") not in WORK_LINK_HOSTS
+                    or parts.username or parts.password or parts.port):
+                errs.append(f"{tag} link_url 只准 https 同白名單網站")
+        cover = w.get("cover")
+        if cover is not None:
+            if slug is None or cover != f"/images/works/{slug}.jpg":
+                errs.append(f"{tag} cover 只可以係 /images/works/<slug>.jpg 或 null")
+            else:
+                f = next((r / "images" / "works" / f"{slug}.jpg" for r in cover_roots
+                          if (r / "images" / "works" / f"{slug}.jpg").is_file()), None)
+                if f is None:
+                    errs.append(f"{tag} 封面檔唔存在")
+                else:
+                    data = f.read_bytes()
+                    if len(data) > COVER_MAX_BYTES:
+                        errs.append(f"{tag} 封面超過 250KB")
+                    try:
+                        if jpeg_size(data) != COVER_SIZE:
+                            errs.append(f"{tag} 封面尺寸唔係 1200×750")
+                    except ValueError:
+                        errs.append(f"{tag} 封面唔係合法 JPEG")
+            errs += _text_problems(f"{tag} cover_alt", w.get("cover_alt"), WORK_MAX_LEN["cover_alt"])
+        elif "cover_alt" in w and w["cover_alt"] not in (None, ""):
+            errs.append(f"{tag} 冇封面就唔好有 cover_alt")
+    if len(slugs) != len(set(slugs)):
+        errs.append("works slug 重複")
+    return errs
+
+
+def sorted_works(pf: dict[str, Any]) -> list[dict[str, Any]]:
+    """作品排序：date 新到舊，同日按 slug（同 LP-02 build 一致，確定性）。"""
+    by_slug = sorted(pf["works"], key=lambda w: w["slug"])
+    return sorted(by_slug, key=lambda w: w["date"], reverse=True)
 
 
 # ── 共用小工具 ────────────────────────────────────────────
@@ -459,7 +671,7 @@ def page_document(meta: dict[str, str], body: str, graph: list[dict[str, Any]]) 
     """組成完整 HTML 文件（head＋body）。
 
     Args:
-        meta: {"title", "description", "canonical"}。
+        meta: {"title", "description", "canonical"}；可選 "robots"（預設 index）、"og_image"（預設品牌圖）。
         body: <body> 內容（唔包 <body> 標籤）。
         graph: JSON-LD @graph 節點。
     Returns:
@@ -468,6 +680,8 @@ def page_document(meta: dict[str, str], body: str, graph: list[dict[str, Any]]) 
     fonts = E(font_href(body))
     ld = jsonld_script({"@context": "https://schema.org", "@graph": graph})
     t, d, c = E(meta["title"]), E(meta["description"]), E(meta["canonical"])
+    robots = E(meta.get("robots", "index, follow, max-snippet:-1, max-image-preview:large"))
+    og_image = E(meta.get("og_image", OG_IMAGE))
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 {GENERATED_COMMENT}
@@ -477,14 +691,14 @@ def page_document(meta: dict[str, str], body: str, graph: list[dict[str, Any]]) 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t}</title>
   <meta name="description" content="{d}">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="robots" content="{robots}">
   <link rel="canonical" href="{c}">
   <link rel="llms-txt" href="{SITE}/llms.txt">
   <link rel="alternate" type="application/rss+xml" title="靈動智境 SMART REALM AI" href="/feed.xml">
   <link rel="icon" href="{FAVICON}">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{d}">
-  <meta property="og:image" content="{OG_IMAGE}">
+  <meta property="og:image" content="{og_image}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{c}">
   <meta property="og:locale" content="zh_TW">
@@ -658,13 +872,15 @@ def render_services_index(data: dict[str, Any], nav: dict[str, Any]) -> str:
     return page_document({"title": ov["title"], "description": ov["description"], "canonical": url}, body, graph)
 
 
-def render_service_detail(s: dict[str, Any], data: dict[str, Any], nav: dict[str, Any]) -> str:
+def render_service_detail(s: dict[str, Any], data: dict[str, Any], nav: dict[str, Any],
+                          works: list[dict[str, Any]] | None = None) -> str:
     """服務細頁 /services/<slug>/。
 
     Args:
         s: 一項服務資料。
         data: services.json（攞 contact、服務清單）。
         nav: site_nav.json。
+        works: 已排序嘅公開作品（反查「相關作品」；作品頁未上線或冇相關作品就唔出呢格）。
     Returns:
         完整 HTML。
     """
@@ -716,8 +932,18 @@ def render_service_detail(s: dict[str, Any], data: dict[str, Any], nav: dict[str
                         '<p><span class="lp-soon">模版庫即將推出</span></p>')
         extra_blocks.append(f'<div class="lp-panel lp-panel--tone lp-block lp-block--tone" data-lp-reveal>'
                             f'<h2>可用模版</h2>{tpl_html}</div>')
-    if len(extra_blocks) == 1:
-        extra_blocks[0] = extra_blocks[0].replace("lp-block", "lp-block lp-block--wide", 1)
+    # 相關作品（反查 works[].services；最多 3 件，新到舊）
+    related = [w for w in (works or []) if s["slug"] in w["services"]][:3] if nav_live(nav, "works") else []
+    if related:
+        items = "".join(
+            f'<li><a href="/works/{E(w["slug"])}/">{E(w["title"])}</a> '
+            f'<span class="lp-tag{" lp-tag--active" if w["stage"] == "in_progress" else ""}">'
+            f'{E(WORK_STAGES[w["stage"]])}</span></li>' for w in related)
+        extra_blocks.append(f'<div class="lp-panel lp-block" data-lp-reveal><h2>相關作品</h2>'
+                            f'<ul class="lp-list">{items}</ul>'
+                            f'<p class="lp-block__more"><a class="lp-more" href="/works/">看全部作品 →</a></p></div>')
+    if len(extra_blocks) % 2 == 1:  # 單數格：最後一格佔全版，唔留半格空位
+        extra_blocks[-1] = extra_blocks[-1].replace("lp-block", "lp-block lp-block--wide", 1)
     extra_html = ""
     if extra_blocks:
         extra_html = f"""
@@ -1019,6 +1245,285 @@ def render_pricing(data: dict[str, Any], nav: dict[str, Any]) -> str:
     return page_document({"title": pr["title"], "description": pr["description"], "canonical": url}, body, graph)
 
 
+# ── 作品頁 ────────────────────────────────────────────────
+WORKS_TITLE: str = "作品｜靈動智境"
+WORKS_DESCRIPTION: str = ("靈動智境已完成和製作中的作品：AEO／SEO 規劃、品牌網站、短片、平台和教學網站，"
+                          "每件列明做法、相關服務和完成日期。")
+
+
+def category_label(cat: str, by_slug: dict[str, dict[str, Any]]) -> str:
+    """作品分類顯示名＝對應服務嘅短名（例如 video → 短片宣傳）。"""
+    return by_slug[WORK_CATEGORIES[cat]]["nav_name"]
+
+
+def render_work_card(w: dict[str, Any], by_slug: dict[str, dict[str, Any]], heading: str = "h3") -> str:
+    """作品卡：封面（或純文字版式）＋分類／階段／日期＋標題＋一句。
+
+    Args:
+        w: 一件作品。
+        by_slug: 服務 slug → 服務資料（分類名用）。
+        heading: 標題用嘅標籤（列表 h3；其他作品亦 h3）。
+    Returns:
+        <li> HTML（data-cat 畀 CSS 篩選用）。
+    """
+    href = f"/works/{E(w['slug'])}/"
+    stage_cls = " lp-tag--active" if w["stage"] == "in_progress" else ""
+    meta = (f'<p class="lp-wcard__meta"><span class="lp-files">{E(category_label(w["category"], by_slug))}</span>'
+            f'<span class="lp-tag{stage_cls}">{E(WORK_STAGES[w["stage"]])}</span>'
+            f'<time class="lp-label" datetime="{E(w["date"])}">{E(w["date"])}</time></p>')
+    if w.get("cover"):
+        cover = (f'<a class="lp-wcard__cover" href="{href}" tabindex="-1" aria-hidden="true">'
+                 f'<img src="{E(w["cover"])}" alt="" width="{COVER_SIZE[0]}" height="{COVER_SIZE[1]}" '
+                 f'loading="lazy" decoding="async"></a>')
+        cls = "lp-wcard"
+    else:  # 冇封面：網點底大字標題格（唔放假圖）
+        cover = (f'<div class="lp-wcard__cover lp-wcard__cover--text" aria-hidden="true">'
+                 f'<span>{E(w["title"])}</span></div>')
+        cls = "lp-wcard lp-wcard--text"
+    return (f'<li class="{cls}" data-cat="{E(w["category"])}">{cover}'
+            f'<div class="lp-wcard__body">{meta}<{heading}><a href="{href}">{E(w["title"])}</a></{heading}>'
+            f'<p>{E(w["summary"])}</p></div></li>')
+
+
+def render_works_index(pf: dict[str, Any], data: dict[str, Any], nav: dict[str, Any]) -> str:
+    """作品列表 /works/：有作品＝分類篩選＋作品卡；0 件＝「作品整理中」空狀態（noindex）。
+
+    Args:
+        pf: portfolio.json（已驗證）。
+        data: services.json。
+        nav: site_nav.json。
+    Returns:
+        完整 HTML。
+    """
+    contact = data["contact"]
+    services = sorted(data["services"], key=lambda s: s["order"])
+    by_slug = {s["slug"]: s for s in services}
+    works = sorted_works(pf)
+    url = f"{SITE}/works/"
+    mail_general = E(mailto(contact, contact["subject_general"]))
+    cat_tags = "".join(f'<li class="lp-files">{E(category_label(c, by_slug))}</li>' for c in WORK_CATEGORIES)
+
+    if works:
+        bubble = "每件附做法。"
+        # 篩選：radio＋CSS :has()；冇 JS／唔支援 :has() 時全部顯示
+        counts = {c: sum(w["category"] == c for w in works) for c in WORK_CATEGORIES}
+        opts = [f'<input class="lp-sr-only" type="radio" name="wf" id="wf-all" value="all" checked>'
+                f'<label for="wf-all">全部 <span class="lp-label">{len(works)}</span></label>']
+        for c in WORK_CATEGORIES:
+            dis = " disabled" if not counts[c] else ""
+            opts.append(f'<input class="lp-sr-only" type="radio" name="wf" id="wf-{c}" value="{c}"{dis}>'
+                        f'<label for="wf-{c}">{E(category_label(c, by_slug))} '
+                        f'<span class="lp-label">{counts[c]}</span></label>')
+        cards = "\n      ".join(render_work_card(w, by_slug) for w in works)
+        main_html = f"""<section class="lp-section" aria-labelledby="list">
+  <div class="lp-container">
+    {render_chap("全部作品", "按服務分類篩選；每件作品頁列明做法、相關服務和完成日期。", "list")}
+    <div class="lp-wfilter-wrap">
+    <fieldset class="lp-wfilter">
+      <legend class="lp-sr-only">按分類篩選作品</legend>
+      {"".join(opts)}
+    </fieldset>
+    <ul class="lp-wgrid">
+      {cards}
+    </ul>
+    </div>
+  </div>
+</section>"""
+    else:
+        bubble = "逐件上架中。"
+        tut = "".join(f'<li><a href="{E(u)}">{E(page_title_of(u))}</a></li>' for u in WORKS_TUTORIALS)
+        main_html = f"""<section class="lp-section" aria-labelledby="empty">
+  <div class="lp-container">
+    <div class="lp-page lp-wempty">
+      <div class="lp-panel lp-panel--tone lp-wempty__main" data-lp-reveal>
+        <span class="lp-wempty__no lp-label" aria-hidden="true">EP.00</span>
+        <h2 id="empty">作品整理中</h2>
+        <p>我們正逐件整理可公開的作品。想先了解做法，可以看製作實錄：</p>
+        <ul class="lp-list">{tut}</ul>
+        <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="{mail_general}">查詢服務</a><a class="lp-btn" href="/services/">看五項服務</a></div>
+      </div>
+      <div class="lp-panel lp-panel--ink lp-wempty__side" data-lp-reveal>
+        <b class="lp-wempty__big" aria-hidden="true">待續</b>
+        <p class="lp-cap">下回預告</p>
+        <p>作品經確認可以公開後，會按服務分類放在這裏，每件附做法、相關服務和完成日期。</p>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    body = f"""<a class="lp-skip" href="#main">跳到主要內容</a>
+{render_nav(nav, "works", contact, has_video=False)}
+<main id="main">
+
+<section class="lp-phero">
+  <div class="lp-container">
+    {render_breadcrumb([("首頁", "/"), ("作品", None)])}
+    <div class="lp-page lp-phero__page">
+      <div class="lp-panel lp-panel--ink lp-phero__title">
+        {SPEED_LINES}
+        <h1>作品</h1>
+        <p class="lp-phero__lead">AEO／SEO 規劃、品牌網站、短片、平台和教學網站：已完成和製作中的項目都放在這裏。</p>
+        <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="{mail_general}">查詢服務</a><a class="lp-btn" href="/services/">看五項服務</a></div>
+      </div>
+      <div class="lp-panel lp-panel--tone lp-phero__side lp-phero__side--text">
+        <span class="lp-sfx" aria-hidden="true">沙</span>
+        <p class="lp-bubble">{E(bubble)}</p>
+        <ul class="lp-svc__files">{cat_tags}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{main_html}
+
+{render_cta(contact, contact["subject_general"], "想做類似的項目？", "告訴我們你的店做甚麼、想達到甚麼效果，我們按範圍報價。", "查詢服務")}
+
+</main>
+
+{render_footer(nav, services, contact, has_video=False)}"""
+
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "@id": f"{url}#webpage",
+            "url": url,
+            "name": WORKS_TITLE,
+            "description": WORKS_DESCRIPTION,
+            "inLanguage": "zh-Hant",
+            "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": f"{SITE}/"},
+            "mainEntity": {
+                "@type": "ItemList",
+                "numberOfItems": len(works),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": i,
+                        "item": {
+                            "@type": "CreativeWork",
+                            "@id": f"{SITE}/works/{w['slug']}/#work",
+                            "name": w["title"],
+                            "url": f"{SITE}/works/{w['slug']}/",
+                            "creator": {"@id": ORG_ID},
+                        },
+                    }
+                    for i, w in enumerate(works, 1)
+                ],
+            },
+        },
+        breadcrumb_ld([("首頁", f"{SITE}/"), ("作品", url)]),
+    ]
+    meta = {"title": WORKS_TITLE, "description": WORKS_DESCRIPTION, "canonical": url}
+    if not works:
+        meta["robots"] = "noindex, follow"  # 空狀態唔畀搜尋引擎收錄；有第一件作品自動轉 index
+    return page_document(meta, body, graph)
+
+
+def render_work_detail(w: dict[str, Any], works: list[dict[str, Any]], data: dict[str, Any],
+                       nav: dict[str, Any]) -> str:
+    """作品頁 /works/<slug>/。
+
+    Args:
+        w: 呢件作品。
+        works: 全部作品（已排序，攞「其他作品」）。
+        data: services.json。
+        nav: site_nav.json。
+    Returns:
+        完整 HTML。
+    """
+    contact = data["contact"]
+    services = sorted(data["services"], key=lambda s: s["order"])
+    by_slug = {s["slug"]: s for s in services}
+    url = f"{SITE}/works/{w['slug']}/"
+    subject = f"查詢：想做類似「{w['title']}」｜靈動智境"
+    mail = E(mailto(contact, subject))
+    cat = category_label(w["category"], by_slug)
+    stage = WORK_STAGES[w["stage"]]
+    link_btn = (f'<a class="lp-btn" href="{E(w["link_url"])}" rel="noopener">看作品 ↗</a>'
+                if w.get("link_url") else "")
+
+    if w.get("cover"):
+        cover_html = (f'<div class="lp-panel lp-wdetail__cover">'
+                      f'<img src="{E(w["cover"])}" alt="{E(w["cover_alt"])}" width="{COVER_SIZE[0]}" '
+                      f'height="{COVER_SIZE[1]}" decoding="async"></div>')
+    else:
+        cover_html = ""
+
+    desc = "".join(f"<p>{E(p)}</p>" for p in w.get("description", []))
+    svc_links = "".join(f'<li><a href="/services/{E(x)}/">{E(by_slug[x]["name"])}</a></li>' for x in w["services"])
+    others = [o for o in works if o["slug"] != w["slug"]][:3]
+    others_html = ""
+    if others:
+        others_html = f"""
+<section class="lp-section lp-section--flush" aria-labelledby="others">
+  <div class="lp-container">
+    {render_chap("其他作品", "", "others")}
+    <ul class="lp-wgrid">
+      {(chr(10) + "      ").join(render_work_card(o, by_slug) for o in others)}
+    </ul>
+  </div>
+</section>
+"""
+
+    body = f"""<a class="lp-skip" href="#main">跳到主要內容</a>
+{render_nav(nav, "works", contact, has_video=False)}
+<main id="main">
+
+<section class="lp-phero">
+  <div class="lp-container">
+    {render_breadcrumb([("首頁", "/"), ("作品", "/works/"), (w["title"], None)])}
+    <div class="lp-page lp-wdetail__head">
+      <div class="lp-panel lp-panel--ink lp-wdetail__title">
+        {SPEED_LINES}
+        <p class="lp-wcard__meta"><span class="lp-files">{E(cat)}</span><span class="lp-tag{" lp-tag--active" if w["stage"] == "in_progress" else ""}">{E(stage)}</span><time class="lp-label" datetime="{E(w["date"])}">{E(w["date"])}</time></p>
+        <h1>{E(w["title"])}</h1>
+      </div>
+      {cover_html}
+    </div>
+  </div>
+</section>
+
+<section class="lp-section" aria-label="作品內容">
+  <div class="lp-container">
+    <div class="lp-page lp-detail">
+      <div class="lp-panel lp-block" data-lp-reveal><h2>簡介</h2><p class="lp-wdetail__summary">{E(w["summary"])}</p>{desc}</div>
+      <div class="lp-panel lp-panel--tone lp-block lp-block--tone" data-lp-reveal><h2>資料</h2>
+        <dl class="lp-wdetail__facts">
+          <div><dt>分類</dt><dd>{E(cat)}</dd></div>
+          <div><dt>相關服務</dt><dd><ul class="lp-list">{svc_links}</ul></dd></div>
+          <div><dt>日期</dt><dd><time datetime="{E(w["date"])}">{E(w["date"])}</time></dd></div>
+          <div><dt>階段</dt><dd>{E(stage)}</dd></div>
+        </dl>
+        <div class="lp-actions">{link_btn}<a class="lp-btn lp-btn--pri" href="{mail}">查詢服務</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+{others_html}
+{render_cta(contact, subject, "想做類似的？", "告訴我們你的情況和想達到的效果，我們按範圍報價。", "查詢服務")}
+
+</main>
+
+{render_footer(nav, services, contact, has_video=False)}"""
+
+    work_node: dict[str, Any] = {
+        "@type": "CreativeWork",
+        "@id": f"{url}#work",
+        "name": w["title"],
+        "description": w["summary"],
+        "url": url,
+        "creator": {"@id": ORG_ID},
+        "dateCreated": w["date"],
+        "genre": cat,
+        "inLanguage": "zh-Hant",
+    }
+    meta = {"title": f"{w['title']}｜作品｜靈動智境", "description": w["summary"], "canonical": url}
+    if w.get("cover"):
+        work_node["image"] = f"{SITE}{w['cover']}"
+        meta["og_image"] = f"{SITE}{w['cover']}"
+    graph = [work_node, breadcrumb_ld([("首頁", f"{SITE}/"), ("作品", f"{SITE}/works/"), (w["title"], url)])]
+    return page_document(meta, body, graph)
+
+
 # ── 共用檔 marker 區塊 ────────────────────────────────────
 def replace_block(text: str, start: str, end: str, block: str, insert_before: str | None) -> tuple[str, bool]:
     """替換 marker 區塊；marker 唔見咗就自動補返（自癒）。
@@ -1073,26 +1578,43 @@ def llms_block(entries: list[tuple[str, str]]) -> str:
 
 
 # ── 主程式 ────────────────────────────────────────────────
-def build(check: bool) -> tuple[list[str], list[str]]:
+def build(check: bool, portfolio_path: Path = PORTFOLIO_JSON, out_root: Path = ROOT) -> tuple[list[str], list[str]]:
     """生成全部輸出。
 
     Args:
         check: True＝只比對唔寫檔。
+        portfolio_path: 作品資料（預設 data/portfolio.json；本機試版面可指定測試檔）。
+        out_root: 輸出根目錄（預設 repo；試版面時指去 repo 以外，repo 一個字都唔郁）。
+            sitemap／llms 一律由 repo 讀原檔，改好嘅版本寫去 out_root。
     Returns:
         (有改動／會改動嘅檔案清單, 警告清單)。
     """
     data, nav = load_json(SERVICES_JSON), load_json(NAV_JSON)
     sitemap_text = SITEMAP.read_text(encoding="utf-8")
     llms_text = LLMS.read_text(encoding="utf-8")
-    errs = validate(data, nav, set(sitemap_locs(sitemap_text)))
+    locs = set(sitemap_locs(sitemap_text))
+    errs = validate(data, nav, locs)
+    errs += [f"空狀態教學連結 {u} 唔喺 sitemap" for u in WORKS_TUTORIALS if f"{SITE}{u}" not in locs]
+    pf: Any = None
+    try:
+        pf = load_json(portfolio_path)
+    except (OSError, ValueError) as exc:
+        errs.append(f"讀唔到 portfolio：{type(exc).__name__}")
+    if pf is not None:
+        roots = [out_root] + ([ROOT] if out_root != ROOT else [])
+        errs += validate_portfolio(pf, {s["slug"] for s in data["services"]}, roots)
     if errs:
         raise SystemExit("資料檢查唔過，冇生成任何檔：\n  - " + "\n  - ".join(errs))
 
     services = sorted(data["services"], key=lambda s: s["order"])
-    outputs: dict[Path, str] = {ROOT / "services" / "index.html": render_services_index(data, nav)}
+    works = sorted_works(pf)
+    outputs: dict[str, str] = {"services/index.html": render_services_index(data, nav)}
     for s in services:
-        outputs[ROOT / "services" / s["slug"] / "index.html"] = render_service_detail(s, data, nav)
-    outputs[ROOT / "pricing" / "index.html"] = render_pricing(data, nav)
+        outputs[f"services/{s['slug']}/index.html"] = render_service_detail(s, data, nav, works)
+    outputs["pricing/index.html"] = render_pricing(data, nav)
+    outputs["works/index.html"] = render_works_index(pf, data, nav)
+    for w in works:
+        outputs[f"works/{w['slug']}/index.html"] = render_work_detail(w, works, data, nav)
 
     updated = data["updated"]
     sm_entries = [(f"{SITE}/services/", updated, "0.8")] + [
@@ -1101,6 +1623,13 @@ def build(check: bool) -> tuple[list[str], list[str]]:
     llms_entries = [(f"{SITE}/services/", "服務總覽（AEO／SEO／GEO 規劃、品牌網站、短片宣傳、平台設計、教學文章網站）")] + [
         (f"{SITE}/services/{s['slug']}/", f"{s['name']}服務說明") for s in services] + [
         (f"{SITE}/pricing/", "收費方案（五項服務套餐框架同單項加購，按需求報價；付款方式、合作流程、常見問題）")]
+    # 作品：llms 一律列 /works/；sitemap 要有第一件作品先加（空狀態 noindex，唔入 sitemap）
+    llms_entries.append((f"{SITE}/works/", "作品列表（已完成和製作中的項目，按服務分類）"
+                         + ("" if works else "；目前整理中，未有公開作品")))
+    llms_entries += [(f"{SITE}/works/{w['slug']}/", f"作品：{w['title']}") for w in works]
+    if works:
+        sm_entries.append((f"{SITE}/works/", pf["updated"], "0.7"))
+        sm_entries += [(f"{SITE}/works/{w['slug']}/", w["date"], "0.6") for w in works]
 
     warnings: list[str] = []
     new_sitemap, healed = replace_block(sitemap_text, "<!-- LANDING-START -->", "<!-- LANDING-END -->",
@@ -1110,27 +1639,29 @@ def build(check: bool) -> tuple[list[str], list[str]]:
     new_llms, healed = replace_block(llms_text, "# LANDING-START", "# LANDING-END", llms_block(llms_entries), None)
     if healed:
         warnings.append("llms.txt 冇 LANDING marker，已喺檔尾補返")
-    outputs[SITEMAP] = new_sitemap
-    outputs[LLMS] = new_llms
+    outputs["sitemap.xml"] = new_sitemap
+    outputs["llms.txt"] = new_llms
 
     changed: list[str] = []
-    for path, content in outputs.items():
+    for rel_path, content in outputs.items():
+        path = out_root / rel_path
         old = path.read_text(encoding="utf-8") if path.is_file() else None
         if old == content:
             continue  # 內容一樣就唔寫（冪等）
-        changed.append(path.relative_to(ROOT).as_posix())
+        changed.append(rel_path)
         if not check:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
 
-    # 已唔再存在嘅服務資料夾：只刪帶生成標記嘅 index.html
-    keep = {s["slug"] for s in services}
-    svc_dir = ROOT / "services"
-    if svc_dir.is_dir():
-        for sub in sorted(p for p in svc_dir.iterdir() if p.is_dir() and p.name not in keep):
+    # 已唔再存在嘅服務／作品資料夾：只刪帶生成標記嘅 index.html（作品被撤回、改 slug 都靠呢步清走舊頁）
+    for folder, keep in (("services", {s["slug"] for s in services}), ("works", {w["slug"] for w in works})):
+        base = out_root / folder
+        if not base.is_dir():
+            continue
+        for sub in sorted(p for p in base.iterdir() if p.is_dir() and p.name not in keep):
             f = sub / "index.html"
             if f.is_file() and GENERATED_COMMENT[:30] in f.read_text(encoding="utf-8")[:2000]:
-                changed.append(f.relative_to(ROOT).as_posix() + "（刪除）")
+                changed.append(f"{folder}/{sub.name}/index.html（刪除）")
                 if not check:
                     f.unlink()
                     if not any(sub.iterdir()):
@@ -1158,11 +1689,15 @@ def main(argv: list[str] | None = None) -> int:
     Args:
         argv: 命令列參數（測試用）。
     Returns:
-        結束碼：0 成功；1 --check 有差異或 --release 唔過。
+        結束碼：0 成功；1 --check 有差異或 --release 唔過；2 --out 指錯位置。
     """
     ap = argparse.ArgumentParser(description="官網商業頁生成器")
     ap.add_argument("--check", action="store_true", help="只比對唔寫檔；有差異 exit 1")
     ap.add_argument("--release", action="store_true", help="上線閘：未定價而 pricing_mode=todo → exit 1")
+    ap.add_argument("--portfolio", type=Path, default=PORTFOLIO_JSON,
+                    help="作品資料檔（預設 data/portfolio.json；本機試版面先指定其他檔）")
+    ap.add_argument("--out", type=Path, default=ROOT,
+                    help="輸出根目錄（預設 repo；試版面時指去 repo 以外嘅暫存資料夾）")
     args = ap.parse_args(argv)
 
     if args.release:
@@ -1172,7 +1707,12 @@ def main(argv: list[str] | None = None) -> int:
         if blocked:
             return 1
 
-    changed, warnings = build(check=args.check)
+    out_root = args.out.expanduser().resolve()
+    portfolio = args.portfolio.expanduser().resolve()
+    if ROOT in out_root.parents:
+        print("--out 唔可以指去 repo 入面嘅子資料夾（試版面要放 repo 以外）")
+        return 2
+    changed, warnings = build(check=args.check, portfolio_path=portfolio, out_root=out_root)
     for w in warnings:
         print(f"WARN: {w}")
     if args.check:

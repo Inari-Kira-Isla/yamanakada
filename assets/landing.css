@@ -646,3 +646,75 @@ html.lp-static .lp [data-lp-reveal] { opacity: 1 !important; transform: none !im
 
 /* 即將推出（未上線嘅頁面，只出文字唔出連結） */
 .lp-soon { display: inline-block; border: var(--lp-b-thin) dashed var(--lp-ink); padding: 2px 8px; font: 600 var(--lp-fs-label)/1.6 var(--lp-font-mono); }
+
+
+/* --------------------------------------------------------------------------
+   18. 作品頁（/works/、/works/<slug>/）
+   a. 篩選：<fieldset> radio＋:has()；冇 JS／唔支援 :has() 時全部顯示
+   b. 作品卡：一格一件（封面 16:10＋分類／階段／日期＋標題＋一句）；冇封面＝網點底大字格
+   c. 空狀態：旁白大格（作品整理中＋製作實錄連結＋查詢）＋黑格「下回預告」
+   d. 作品頁：黑格標題＋全版封面、簡介／資料兩格
+   -------------------------------------------------------------------------- */
+.lp-wfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--lp-gut); padding: 0; border: 0; min-width: 0; }
+.lp-wfilter label {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; cursor: pointer;
+  border: var(--lp-b) solid var(--lp-ink); background: var(--lp-white); color: var(--lp-ink);
+  font: 900 1rem/1 var(--lp-font-display);
+}
+.lp-wfilter label .lp-label { font-weight: 600; }
+.lp-wfilter input:checked + label { background: var(--lp-ink); color: var(--lp-white); box-shadow: 4px 4px 0 var(--lp-cobalt); }
+.lp-wfilter input:focus-visible + label { outline: 3px solid var(--lp-cobalt); outline-offset: 3px; }
+.lp-wfilter input:disabled + label { cursor: default; border-style: dashed; color: var(--lp-muted); }
+.lp-wfilter-wrap:has(#wf-aeo:checked)      .lp-wgrid > :not([data-cat="aeo"]),
+.lp-wfilter-wrap:has(#wf-website:checked)  .lp-wgrid > :not([data-cat="website"]),
+.lp-wfilter-wrap:has(#wf-video:checked)    .lp-wgrid > :not([data-cat="video"]),
+.lp-wfilter-wrap:has(#wf-platform:checked) .lp-wgrid > :not([data-cat="platform"]),
+.lp-wfilter-wrap:has(#wf-content:checked)  .lp-wgrid > :not([data-cat="content"]) { display: none; }
+
+.lp-wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--lp-gut); margin: 0; padding: 0; list-style: none; }
+.lp-wcard { display: flex; flex-direction: column; min-width: 0; border: var(--lp-b) solid var(--lp-ink); background: var(--lp-white); }
+.lp-wcard__cover { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: var(--lp-b) solid var(--lp-ink); background: var(--lp-paper); }
+.lp-wcard__cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--lp-ease); }
+.lp-wcard:hover .lp-wcard__cover img { transform: scale(1.03); }
+.lp-wcard__cover--text { display: flex; align-items: flex-end; padding: var(--lp-pad); background-color: var(--lp-white); background-image: var(--lp-tone); }
+.lp-wcard__cover--text span { background: var(--lp-white); padding: 2px 6px; font: 900 clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--lp-font-display); }
+.lp-wcard__body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; }
+.lp-wcard__body h3 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); }
+.lp-wcard__body h3 a { color: var(--lp-ink); text-decoration: none; }
+.lp-wcard__body h3 a:hover { text-decoration: underline; text-decoration-color: var(--lp-cobalt); text-decoration-thickness: 3px; }
+.lp-wcard__body > p { margin: 0; }
+.lp-wcard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; }
+@media (max-width: 900px) { .lp-wgrid { grid-template-columns: minmax(0, 1fr); } }
+
+.lp-wempty { align-items: stretch; }
+.lp-wempty__main { grid-column: 1 / 9; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: var(--lp-pad); }
+.lp-wempty__main > h2, .lp-wempty__main > p, .lp-wempty__main > .lp-list { background: var(--lp-white); }
+.lp-wempty__main > h2 { padding: 0 6px; font-size: clamp(2rem, 4.4vw, 3.5rem); }
+.lp-wempty__main > p { margin: 0; padding: 4px 8px; max-width: 36em; }
+.lp-wempty__main > .lp-list { padding: 4px 12px; align-self: stretch; max-width: 40em; }
+.lp-wempty__main .lp-actions { margin-top: 8px; }
+.lp-wempty__no { background: var(--lp-ink); color: var(--lp-white); padding: 0 8px; }
+.lp-wempty__side { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: var(--lp-pad); }
+.lp-wempty__side p:last-child { margin: 0; color: var(--lp-ink-soft); }
+.lp-wempty__big { flex: 1; display: flex; align-items: center; justify-content: center; font: 900 clamp(4.5rem, 9vw, 8.5rem)/1 var(--lp-font-display); letter-spacing: .04em; }
+.lp-wempty__side .lp-cap { align-self: flex-start; }
+@media (max-width: 900px) { .lp-wempty__main, .lp-wempty__side { grid-column: 1 / -1; } }
+
+.lp-wdetail__head { align-items: stretch; }
+.lp-wdetail__title { grid-column: 1 / -1; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; min-height: clamp(200px, 28vh, 300px); padding: clamp(20px, 3vw, 48px); }
+.lp-wdetail__title h1 { position: relative; font-size: clamp(2.25rem, 5.6vw, 5rem); line-height: 1.08; }
+.lp-wdetail__title .lp-wcard__meta { position: relative; }
+.lp-wdetail__title .lp-files { background: var(--lp-white); color: var(--lp-ink); }
+.lp-wdetail__title .lp-label { color: var(--lp-ink-soft); }
+.lp-wdetail__cover { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+.lp-wdetail__cover img { width: 100%; height: 100%; object-fit: cover; }
+.lp-wdetail__summary { font-weight: 700; }
+.lp-wdetail__facts { margin: 0 0 16px; background: var(--lp-white); padding: 4px 12px; }
+.lp-wdetail__facts > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: var(--lp-b-thin) solid var(--lp-ink); }
+.lp-wdetail__facts > div:first-child { border-top: 0; }
+.lp-wdetail__facts dt { font: 600 var(--lp-fs-label)/1.9 var(--lp-font-mono); }
+.lp-wdetail__facts dd { margin: 0; }
+.lp-wdetail__facts .lp-list li { padding-top: 0; padding-bottom: 4px; border-top: 0; }
+.lp-wdetail__facts .lp-list li::before { top: .55em; }
+.lp-block__more { margin: 12px 0 0; }
+@media (prefers-reduced-motion: reduce) { .lp-wcard:hover .lp-wcard__cover img { transform: none; } }
