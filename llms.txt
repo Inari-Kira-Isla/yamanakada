@@ -5,7 +5,14 @@
 # Generated: 2026-04-05T06:05:01.972029
 
 https://smartrealm.vercel.app/
-https://smartrealm.vercel.app/services
+# LANDING-START
+- https://smartrealm.vercel.app/services/ ：服務總覽（AEO／SEO／GEO 規劃、品牌網站、短片宣傳、平台設計、教學文章網站）
+- https://smartrealm.vercel.app/services/aeo-seo-geo/ ：AEO／SEO／GEO 優化設計規劃服務說明
+- https://smartrealm.vercel.app/services/brand-website/ ：品牌網站設計服務說明
+- https://smartrealm.vercel.app/services/short-video/ ：短片宣傳服務說明
+- https://smartrealm.vercel.app/services/platform-design/ ：平台設計服務說明
+- https://smartrealm.vercel.app/services/content-site/ ：教學文章網站服務說明
+# LANDING-END
 https://smartrealm.vercel.app/tutorials/
 https://smartrealm.vercel.app/tutorials/film/
 https://smartrealm.vercel.app/tutorials/games/
