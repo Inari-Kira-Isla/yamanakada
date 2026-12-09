@@ -1,46 +1,45 @@
 #!/usr/bin/env python3
-"""Regenerate tutorial hub pages (tutorials/<slug>/index.html) and the home
-page 教學分類 section from tutorials/categories.json.  Usage: python3 tools/build_tutorial_hubs.py"""
-import json, html, pathlib
+"""由 tutorials/categories.json 重新生成教學 hub 頁同首頁「教學分類」卡。
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = json.loads((ROOT / "tutorials" / "categories.json").read_text(encoding="utf-8"))
-SITE = DATA["site"]
+輸出：
+    tutorials/<slug>/index.html   每個分類嘅 hub 頁
+    tutorials/index.html          全部教學總覽
+    index.html                    只改 <!-- TUTORIAL-CATEGORIES-START/END --> 之間；marker 唔齊就唔郁首頁
+
+LP-09 起：
+    - 導覽同頁尾由 tools/build_landing_pages.py 嘅 shell_parts／shell_head 產生（正本 tools/site_nav.json），
+      同 about.html、新商業頁同一個來源，唔再人手抄。
+    - 唔出 emoji 圖示；分類色用 class（hub 頁喺 <head> 內 <style> 生成，首頁用 assets/landing.css 嘅
+      .cat-card--<slug>，生成前核對顏色一致，唔一致就停、乜都唔寫）。
+
+用法：python3 tools/build_tutorial_hubs.py
+"""
+from __future__ import annotations
+
+import html
+import json
+import pathlib
+import re
+import sys
+from typing import Any
+
+ROOT: pathlib.Path = pathlib.Path(__file__).resolve().parent.parent
+sys.dont_write_bytecode = True  # import 生成器時唔好留 tools/__pycache__/ 喺 repo
+sys.path.insert(0, str(ROOT / "tools"))
+import build_landing_pages as blp  # noqa: E402  導覽／頁尾單一來源
+
+DATA: dict[str, Any] = json.loads((ROOT / "tutorials" / "categories.json").read_text(encoding="utf-8"))
+SITE: str = DATA["site"]
 E = html.escape
+LANDING_CSS: pathlib.Path = ROOT / "assets" / "landing.css"
+HOME_START, HOME_END = "<!-- TUTORIAL-CATEGORIES-START -->", "<!-- TUTORIAL-CATEGORIES-END -->"
+BACK_HREF: str = "/#tutorial-categories"  # 返回首頁教學分類錨點
 
-HUB = """<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <script>/* smartrealm-move */if(/github\\.io$/.test(location.hostname)){{location.replace('https://smartrealm.vercel.app'+location.pathname.replace(/^\\/yamanakada/,'')+location.search+location.hash)}}</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{name}教學 | 靈動智境</title>
-  <meta name="description" content="{desc_attr}">
-  <meta name="robots" content="{robots}">
-  <meta name="author" content="Joe｜建築AI男">
-  <link rel="canonical" href="{site}/tutorials/{slug}/">
-  <link rel="llms-txt" href="{site}/llms.txt">
-  <meta property="og:title" content="{name}教學 | 靈動智境">
-  <meta property="og:description" content="{desc_attr}">
-  <meta property="og:image" content="{site}/images/og-image.jpg">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{site}/tutorials/{slug}/">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI">
-  <script type="application/ld+json">
-  {jsonld}
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {{ --cat: {color}; --cat-soft: {soft}; --bg: #fafafa; --text: #1e293b; --text-light: #475569; --card-bg: #ffffff; --border: #e2e8f0; --accent: #6366f1; }}
+# hub 頁共用樣式（正文樣式同 LP-09 之前一樣；導覽／頁尾樣式改由 landing.css 提供）
+BASE_CSS: str = """    :root {{ --cat: {color}; --cat-soft: {soft}; --bg: #fafafa; --text: #1e293b; --text-light: #475569; --card-bg: #ffffff; --border: #e2e8f0; --accent: #6366f1; }}
     * {{ margin: 0; padding: 0; box-sizing: border-box; }}
     body {{ font-family: 'Noto Sans TC', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; overflow-wrap: anywhere; overflow-x: hidden; }}
     a {{ color: var(--cat); }}
-    nav {{ background: #fff; border-bottom: 1px solid var(--border); }}
-    nav .container {{ max-width: 1080px; margin: 0 auto; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; height: 56px; }}
-    nav .logo {{ font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }}
-    nav .logo span {{ color: var(--accent); }}
-    nav .back {{ font-size: 0.9rem; color: var(--text-light); }}
     .hero {{ background: var(--cat); color: #fff; padding: 48px 16px 40px; }}
     .hero .inner {{ max-width: 1080px; margin: 0 auto; }}
     .kicker {{ display: inline-block; border: 1px solid rgba(255,255,255,0.85); border-radius: 4px; padding: 2px 10px; font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 18px; }}
@@ -59,191 +58,238 @@ HUB = """<!DOCTYPE html>
     .empty {{ background: var(--cat-soft); border: 1px dashed var(--cat); border-radius: 12px; padding: 40px 20px; text-align: center; }}
     .empty p {{ font-size: 1.1rem; margin-bottom: 12px; }}
     .others {{ margin-top: 48px; }}
-    .others a {{ display: inline-block; margin: 0 8px 8px 0; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; text-decoration: none; font-size: 0.9rem; }}
-    footer {{ text-align: center; padding: 24px 16px; font-size: 0.85rem; color: var(--text-light); border-top: 1px solid var(--border); }}
+    .others__label {{ margin-bottom: 8px; color: var(--text-light); }}
+    .others a {{ display: inline-block; margin: 0 8px 8px 0; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; text-decoration: none; font-size: 0.9rem; color: var(--cat); }}
+    .px {{ position: absolute; left: -9999px; }}
     @media (max-width: 600px) {{ .hero h1 {{ font-size: 1.5rem; }} .grid {{ grid-template-columns: 1fr; }} }}
-  </style>
-</head>
-<body>
+{cat_css}"""
 
-<nav>
-  <div class="container">
-    <a class="logo" href="../../">靈動智<span>境</span> AI</a>
-    <a class="back" href="../../#tutorial-categories">&larr; 返回教學分類</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="inner">
-    <span class="kicker">{icon} 教學分類</span>
-    <h1>{name}教學</h1>
-    <p class="lead">{desc}</p>
-  </div>
-</header>
-
-<main class="wrap">
-  <h2>{name}　共 {count} 篇</h2>
-{body}
-  <div class="others">
-    <p style="margin-bottom:8px;color:var(--text-light)">其他分類</p>
-{others}
-  </div>
-</main>
-
-<footer>
-  <p>靈動智境人工智能 SMART REALM AI · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
-</footer>
-<img src="https://client-ai-tracker.inariglobal.workers.dev/yamanakada/pixel.gif?p=/tutorials/{slug}/" width="1" height="1" alt="" loading="eager" style="position:absolute;left:-9999px">
-</body>
-</html>
-"""
-
-def hub(c):
-    ts = sorted(c["tutorials"], key=lambda t: t["date"], reverse=True)
-    if ts:
-        cards = "\n".join(
-            f'    <a class="tcard" href="{E(t["url"])}"><span class="tag">{E(c["name"])}</span><h3>{E(t["title"])}</h3><span class="date">{E(t["date"])}</span></a>'
-            for t in ts)
-        body = f'  <div class="grid">\n{cards}\n  </div>'
-    else:
-        body = '  <div class="empty"><p>準備中，陸續上架</p><a class="btn" href="../../#tutorial-categories">睇其他分類</a></div>'
-    others = "\n".join(f'    <a href="../{o["slug"]}/" style="color:{o["color"]}">{o["icon"]} {E(o["name"])}</a>'
-                       for o in DATA["categories"] if o["slug"] != c["slug"])
-    url = f'{SITE}/tutorials/{c["slug"]}/'
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f'{c["name"]}教學',
-          "description": c["description"], "inLanguage": "zh-Hant", "url": url,
-          "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": SITE + "/"},
-          "mainEntity": {"@type": "ItemList", "itemListElement": [
-              {"@type": "ListItem", "position": i + 1, "name": t["title"], "url": SITE + t["url"]} for i, t in enumerate(ts)]}}
-    return HUB.format(name=c["name"], desc=E(c["description"]), desc_attr=E(c["description"], quote=True), slug=c["slug"],
-                      site=SITE, color=c["color"], soft=c["color_soft"], icon=c["icon"], count=len(ts), body=body,
-                      others=others, robots="index, follow" if ts else "noindex, follow",
-                      jsonld=json.dumps(ld, ensure_ascii=False, indent=2).replace("\n", "\n  "))
-
-INDEX_TITLE = "全部教學"
-INDEX_DESC = "靈動智境全部 AI 教學總覽：短片製作、AI 工具、遊戲設計、程式設計四個分類，每篇附日期同連結。"
-
-INDEX_EXTRA_CSS = """    .hero { background: #1e293b; }
+INDEX_EXTRA_CSS: str = """    .hero { background: #1e293b; }
     .sec { margin-bottom: 48px; }
     .sec h2 { color: var(--cat); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
     .sec h2 small { font-size: 0.85rem; font-weight: 400; color: var(--text-light); }
     .sec .more { display: inline-block; margin-top: 14px; font-size: 0.95rem; }
-  </style>"""
+"""
 
-def index_page():
-    """tutorials/index.html: overview of every category and its tutorials (all data from categories.json)."""
-    head = HUB.format(name="", desc="", desc_attr="", slug="", site=SITE, color="#1e293b", soft="#f1f5f9", icon="", count=0,
-                      body="", others="", robots="index, follow", jsonld="{}")
-    style = head[head.index("<style>"):head.index("</style>") + len("</style>")].replace("</style>", INDEX_EXTRA_CSS)
-    move = head[head.index("<script>"):head.index("</script>") + len("</script>")]
-    url = f"{SITE}/tutorials/"
-    secs, items, pos = [], [], 0
-    for c in DATA["categories"]:
-        ts = sorted(c["tutorials"], key=lambda t: t["date"], reverse=True)
-        if ts:
-            cards = "\n".join(
-                f'    <a class="tcard" href="{E(t["url"])}"><span class="tag">{E(c["name"])}</span><h3>{E(t["title"])}</h3><span class="date">{E(t["date"])}</span></a>' for t in ts)
-            body = f'  <div class="grid">\n{cards}\n  </div>\n  <a class="more" href="{c["slug"]}/">查看「{E(c["name"])}」全部教學 &rarr;</a>'
-            for t in ts:
-                pos += 1
-                items.append({"@type": "ListItem", "position": pos, "name": t["title"], "url": SITE + t["url"]})
-        else:
-            body = '  <div class="empty"><p>即將推出</p></div>'
-        secs.append(f'<section class="sec" id="{c["slug"]}" style="--cat:{c["color"]};--cat-soft:{c["color_soft"]}">\n'
-                    f'  <h2>{c["icon"]} {E(c["name"])}<small>{len(ts)} 篇</small></h2>\n{body}\n</section>')
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": INDEX_TITLE, "description": INDEX_DESC,
-          "inLanguage": "zh-Hant", "url": url,
-          "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": SITE + "/"},
-          "mainEntity": {"@type": "ItemList", "itemListElement": items}}
-    jsonld = json.dumps(ld, ensure_ascii=False, indent=2).replace("\n", "\n  ")
-    desc = E(INDEX_DESC, quote=True)
-    sections = "\n".join(secs)
+INDEX_TITLE: str = "全部教學"
+INDEX_DESC: str = "靈動智境全部 AI 教學總覽：短片製作、AI 工具、遊戲設計、程式設計四個分類，每篇附日期同連結。"
+
+
+def cat_css() -> str:
+    """每個分類一個色 class（.cat-<slug>），代替 inline style。"""
+    return "\n".join(f'    .cat-{c["slug"]} {{ --cat: {c["color"]}; --cat-soft: {c["color_soft"]}; }}'
+                     for c in DATA["categories"])
+
+
+def shell() -> dict[str, str]:
+    """導覽、頁尾、head 引入（全部嚟自 build_landing_pages.py，正本 tools/site_nav.json）。
+
+    Returns:
+        {"nav", "footer", "head"}，每段未縮排。
+    """
+    nav = blp.load_json(blp.NAV_JSON)
+    data = blp.load_json(blp.SERVICES_JSON)
+    parts = blp.shell_parts(nav, data, "tutorials")
+    parts["head"] = blp.shell_head(parts["nav"] + parts["footer"])
+    return parts
+
+
+def indent(text: str, pad: str = "  ") -> str:
+    """每行加縮排（空行唔加）。"""
+    return "\n".join(pad + ln if ln else ln for ln in text.split("\n"))
+
+
+def cards(c: dict[str, Any], ts: list[dict[str, Any]]) -> str:
+    """一個分類嘅教學卡（已排序）。"""
+    return "\n".join(
+        f'    <a class="tcard" href="{E(t["url"])}"><span class="tag">{E(c["name"])}</span>'
+        f'<h3>{E(t["title"])}</h3><span class="date">{E(t["date"])}</span></a>' for t in ts)
+
+
+def page(*, title: str, desc: str, url: str, robots: str, jsonld: dict[str, Any], css: str,
+         kicker: str, h1: str, lead: str, main: str, pixel_path: str, sh: dict[str, str]) -> str:
+    """組成一頁 hub HTML。
+
+    Args:
+        title: <title> 前半（會加「| 靈動智境」）。
+        desc: meta description（未轉義）。
+        url: canonical 完整網址。
+        robots: robots meta。
+        jsonld: JSON-LD 物件。
+        css: <style> 內容。
+        kicker: 首屏細標籤文字。
+        h1: 主標。
+        lead: 導言（未轉義）。
+        main: <main> 內容 HTML。
+        pixel_path: 追蹤像素 p= 參數。
+        sh: shell() 結果。
+    Returns:
+        完整 HTML。
+    """
+    ld = json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n  ")
+    d = E(desc, quote=True)
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  {move}
+  {blp.MOVE_SCRIPT}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{INDEX_TITLE} | 靈動智境</title>
-  <meta name="description" content="{desc}">
-  <meta name="robots" content="index, follow">
+  <title>{title} | 靈動智境</title>
+  <meta name="description" content="{d}">
+  <meta name="robots" content="{robots}">
   <meta name="author" content="Joe｜建築AI男">
   <link rel="canonical" href="{url}">
   <link rel="llms-txt" href="{SITE}/llms.txt">
-  <meta property="og:title" content="{INDEX_TITLE} | 靈動智境">
-  <meta property="og:description" content="{desc}">
+  <meta property="og:title" content="{title} | 靈動智境">
+  <meta property="og:description" content="{d}">
   <meta property="og:image" content="{SITE}/images/og-image.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{url}">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI">
   <script type="application/ld+json">
-  {jsonld}
+  {ld}
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  {style}
+{indent(sh["head"])}
+  <style>
+{css}
+  </style>
 </head>
 <body>
-
-<nav>
-  <div class="container">
-    <a class="logo" href="../">靈動智<span>境</span> AI</a>
-    <a class="back" href="../#tutorial-categories">&larr; 返回教學分類</a>
-  </div>
+<a class="lp-skip" href="#main">跳到主要內容</a>
+{sh["nav"]}
+<nav class="lp lp-shell lp-back" aria-label="返回">
+  <div class="lp-container"><a href="{BACK_HREF}">&larr; 返回教學分類</a></div>
 </nav>
 
 <header class="hero">
   <div class="inner">
-    <span class="kicker">📚 教學總覽</span>
-    <h1>{INDEX_TITLE}</h1>
-    <p class="lead">{E(INDEX_DESC)}</p>
+    <span class="kicker">{E(kicker)}</span>
+    <h1>{E(h1)}</h1>
+    <p class="lead">{E(lead)}</p>
   </div>
 </header>
 
-<main class="wrap">
-{sections}
+<main class="wrap" id="main">
+{main}
 </main>
 
-<footer>
-  <p>靈動智境人工智能 SMART REALM AI · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></p>
-</footer>
-<img src="https://client-ai-tracker.inariglobal.workers.dev/yamanakada/pixel.gif?p=/tutorials/" width="1" height="1" alt="" loading="eager" style="position:absolute;left:-9999px">
+{sh["footer"]}
+<img class="px" src="https://client-ai-tracker.inariglobal.workers.dev/yamanakada/pixel.gif?p={pixel_path}" width="1" height="1" alt="" loading="eager">
 </body>
 </html>
 """
 
-def home_cards():
+
+def hub(c: dict[str, Any], sh: dict[str, str]) -> str:
+    """一個分類嘅 hub 頁。"""
+    ts = sorted(c["tutorials"], key=lambda t: t["date"], reverse=True)
+    if ts:
+        body = f'  <div class="grid">\n{cards(c, ts)}\n  </div>'
+    else:
+        body = f'  <div class="empty"><p>準備中，陸續上架</p><a class="btn" href="{BACK_HREF}">睇其他分類</a></div>'
+    others = "\n".join(f'    <a class="cat-{o["slug"]}" href="../{o["slug"]}/">{E(o["name"])}</a>'
+                       for o in DATA["categories"] if o["slug"] != c["slug"])
+    main = (f'  <h2>{E(c["name"])}　共 {len(ts)} 篇</h2>\n{body}\n'
+            f'  <div class="others">\n    <p class="others__label">其他分類</p>\n{others}\n  </div>')
+    url = f'{SITE}/tutorials/{c["slug"]}/'
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f'{c["name"]}教學',
+          "description": c["description"], "inLanguage": "zh-Hant", "url": url,
+          "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": SITE + "/"},
+          "mainEntity": {"@type": "ItemList", "itemListElement": [
+              {"@type": "ListItem", "position": i + 1, "name": t["title"], "url": SITE + t["url"]}
+              for i, t in enumerate(ts)]}}
+    return page(title=f'{c["name"]}教學', desc=c["description"], url=url,
+                robots="index, follow" if ts else "noindex, follow", jsonld=ld,
+                css=BASE_CSS.format(color=c["color"], soft=c["color_soft"], cat_css=cat_css()),
+                kicker="教學分類", h1=f'{c["name"]}教學', lead=c["description"], main=main,
+                pixel_path=f'/tutorials/{c["slug"]}/', sh=sh)
+
+
+def index_page(sh: dict[str, str]) -> str:
+    """tutorials/index.html：全部分類同教學總覽（資料全部嚟自 categories.json）。"""
+    secs: list[str] = []
+    items: list[dict[str, Any]] = []
+    for c in DATA["categories"]:
+        ts = sorted(c["tutorials"], key=lambda t: t["date"], reverse=True)
+        if ts:
+            body = (f'  <div class="grid">\n{cards(c, ts)}\n  </div>\n'
+                    f'  <a class="more" href="{c["slug"]}/">查看「{E(c["name"])}」全部教學 &rarr;</a>')
+            items += [{"@type": "ListItem", "position": len(items) + i + 1, "name": t["title"], "url": SITE + t["url"]}
+                      for i, t in enumerate(ts)]
+        else:
+            body = '  <div class="empty"><p>即將推出</p></div>'
+        secs.append(f'<section class="sec cat-{c["slug"]}" id="{c["slug"]}">\n'
+                    f'  <h2>{E(c["name"])}<small>{len(ts)} 篇</small></h2>\n{body}\n</section>')
+    url = f"{SITE}/tutorials/"
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": INDEX_TITLE, "description": INDEX_DESC,
+          "inLanguage": "zh-Hant", "url": url,
+          "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": SITE + "/"},
+          "mainEntity": {"@type": "ItemList", "itemListElement": items}}
+    css = BASE_CSS.format(color="#1e293b", soft="#f1f5f9", cat_css=cat_css()) + "\n" + INDEX_EXTRA_CSS.rstrip("\n")
+    return page(title=INDEX_TITLE, desc=INDEX_DESC, url=url, robots="index, follow", jsonld=ld, css=css,
+                kicker="教學總覽", h1=INDEX_TITLE, lead=INDEX_DESC, main="\n".join(secs),
+                pixel_path="/tutorials/", sh=sh)
+
+
+def home_cards() -> str:
+    """首頁教學分類卡（marker 內容）：冇 emoji、冇 inline style，色由 landing.css .cat-card--<slug> 提供。"""
     out = []
     for c in DATA["categories"]:
         n = len(c["tutorials"])
         status = f"{n} 篇教學" if n else "準備中，陸續上架"
-        out.append(f'''      <a class="cat-card" href="tutorials/{c["slug"]}/" style="--cat:{c["color"]};--cat-soft:{c["color_soft"]}">
-        <div class="icon">{c["icon"]}</div>
+        out.append(f'''      <a class="cat-card cat-card--{c["slug"]}" href="tutorials/{c["slug"]}/">
         <h3>{E(c["name"])}</h3>
         <p>{E(c["description"])}</p>
         <span class="cat-count">{status}</span>
       </a>''')
     return "\n".join(out)
 
-def main():
+
+def check_home_css() -> list[str]:
+    """核對 landing.css 每個分類都有 .cat-card--<slug> { --cat: <同 JSON 一樣嘅色>; }。
+
+    Returns:
+        錯誤清單（空＝一致）。
+    """
+    css = LANDING_CSS.read_text(encoding="utf-8")
+    errs = []
+    for c in DATA["categories"]:
+        rx = rf'\.cat-card--{re.escape(c["slug"])}\s*\{{\s*--cat:\s*{re.escape(c["color"])}\s*;'
+        if not re.search(rx, css, re.I):
+            errs.append(f'assets/landing.css 冇 .cat-card--{c["slug"]} {{ --cat: {c["color"]}; }}')
+    return errs
+
+
+def write_if_changed(path: pathlib.Path, content: str) -> None:
+    """內容唔同先寫（冪等，唔郁檔案時間）。"""
+    if not path.is_file() or path.read_text(encoding="utf-8") != content:
+        path.write_text(content, encoding="utf-8", newline="\n")
+    print("wrote", path)
+
+
+def main() -> None:
+    """生成全部 hub 頁同首頁分類卡。"""
+    errs = check_home_css()
+    if errs:
+        raise SystemExit("分類色同 landing.css 唔一致，冇生成任何檔：\n  - " + "\n  - ".join(errs))
+    sh = shell()
     for c in DATA["categories"]:
         d = ROOT / "tutorials" / c["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(hub(c), encoding="utf-8")
-        print("wrote", d / "index.html")
-    (ROOT / "tutorials" / "index.html").write_text(index_page(), encoding="utf-8")
-    print("wrote", ROOT / "tutorials" / "index.html")
+        write_if_changed(d / "index.html", hub(c, sh))
+    write_if_changed(ROOT / "tutorials" / "index.html", index_page(sh))
     idx = ROOT / "index.html"
     s = idx.read_text(encoding="utf-8")
-    a, b = "<!-- TUTORIAL-CATEGORIES-START -->", "<!-- TUTORIAL-CATEGORIES-END -->"
-    if a in s and b in s:
-        pre, rest = s.split(a, 1)
-        _, post = rest.split(b, 1)
-        s = pre + a + "\n" + home_cards() + "\n      " + b + post
-        idx.write_text(s, encoding="utf-8")
+    if s.count(HOME_START) == 1 and s.count(HOME_END) == 1:
+        pre, rest = s.split(HOME_START, 1)
+        _, post = rest.split(HOME_END, 1)
+        write_if_changed(idx, pre + HOME_START + "\n" + home_cards() + "\n      " + HOME_END + post)
         print("updated home cards")
     else:
         print("home markers not found; home not touched")
+
 
 if __name__ == "__main__":
     main()
