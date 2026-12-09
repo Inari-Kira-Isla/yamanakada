@@ -9,6 +9,8 @@
     works/index.html                  作品列表（0 件＝空狀態，noindex、唔入 sitemap）
     works/<slug>/index.html           每件作品頁（0 件時唔出）
     templates/index.html              模版庫（網站風格／漫畫風格／短片模版三類；讀 data/templates.json）
+    index.html   三組首頁 marker（SERVICES-ENTRY／WORKS-FEATURED／TEMPLATES-ENTRY）＋ data-lp-fonts 字體連結；
+                 marker 唔齊就印「home markers not found; home not touched」，首頁唔郁
     sitemap.xml  <!-- LANDING-START -->…<!-- LANDING-END --> 區塊
     llms.txt     # LANDING-START…# LANDING-END 區塊
 
@@ -1778,6 +1780,191 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
     return page_document(meta, body, graph)
 
 
+# ── 首頁 marker 區塊（LP-08）──────────────────────────────
+# 首頁 index.html 係人手檔；生成器只改以下三組 marker 之間嘅內容（同 build_tutorial_hubs.py 一樣做法），
+# 另外按首頁顯示字更新 <link data-lp-fonts> 字體子集連結。三組 marker 唔齊就一個字都唔郁。
+HOME: Path = ROOT / "index.html"
+HOME_MARKERS: dict[str, tuple[str, str]] = {
+    "services": ("<!-- SERVICES-ENTRY-START -->", "<!-- SERVICES-ENTRY-END -->"),
+    "works": ("<!-- WORKS-FEATURED-START -->", "<!-- WORKS-FEATURED-END -->"),
+    "templates": ("<!-- TEMPLATES-ENTRY-START -->", "<!-- TEMPLATES-ENTRY-END -->"),
+}
+HOME_INDENT: str = "    "  # marker 行縮排（喺 <div class="lp-container"> 入面）
+HOME_WORKS_MAX: int = 6  # 首頁精選作品最多幾件
+HOME_FONT_LINK_RX = re.compile(r'<link rel="stylesheet" data-lp-fonts href="[^"]*">')
+# 首頁字體子集固定加埋 0–9：件數、序號變咗都唔使改字體連結（作品同步 PR 只准改 marker 區塊）
+HOME_FONT_EXTRA: str = "0123456789"
+
+
+def home_block(key: str, inner: str) -> str:
+    """包一組首頁 marker（含縮排、結尾換行），畀 replace_block 用。
+
+    Args:
+        key: HOME_MARKERS 嘅 key。
+        inner: marker 之間嘅 HTML（每行已含縮排）。
+    Returns:
+        區塊文字。
+    """
+    start, end = HOME_MARKERS[key]
+    return f"{HOME_INDENT}{start}\n{inner}\n{HOME_INDENT}{end}\n"
+
+
+def render_home_services(data: dict[str, Any], nav: dict[str, Any]) -> str:
+    """首頁「四步一條龍」：四項主服務串成一條線（連服務細頁）＋其餘服務做附加格。
+
+    Args:
+        data: services.json。
+        nav: site_nav.json（收費頁上線先出收費連結）。
+    Returns:
+        SERVICES-ENTRY marker 區塊。
+    """
+    ov = data["overview"]
+    services = sorted(data["services"], key=lambda s: s["order"])
+    by_slug = {s["slug"]: s for s in services}
+    chain = ov["chain"]
+    steps = render_steps(
+        [{"title": c["title"], "detail": c["detail"]} for c in chain],
+        labels=[f"{i + 1:02d} · {by_slug[c['service']]['nav_name']}" for i, c in enumerate(chain)],
+        links=[f"/services/{c['service']}/" for c in chain],
+    )
+    in_chain = {c["service"] for c in chain}
+    extras = []
+    for s in services:
+        if s["slug"] in in_chain:
+            continue
+        extras.append(
+            f'<div class="lp-panel lp-panel--tone lp-hsvc__extra" data-lp-reveal>'
+            f'<span class="lp-label">{s["order"]:02d} · 附加服務</span>'
+            f'<h3>{E(s["name"])}</h3><p>{E(s["short"])}</p>'
+            f'<a class="lp-more" href="/services/{E(s["slug"])}/">了解詳情 →</a></div>'
+        )
+    more = ['<a class="lp-more" href="/services/">看五項服務 →</a>']
+    if nav_live(nav, "pricing"):
+        more.append('<a class="lp-more" href="/pricing/">看收費方案 →</a>')
+    all_panel = (f'<div class="lp-panel lp-panel--ink lp-hsvc__all" data-lp-reveal>'
+                 f'<p class="lp-cap">可以單做一格，亦可以由頭做到尾。</p>{"".join(more)}</div>')
+    i2 = HOME_INDENT
+    inner = (f"{i2}{render_chap(ov['chain_title'], ov['chain_lead'])}\n"
+             f"{i2}{steps}\n"
+             f'{i2}<div class="lp-page lp-hsvc">\n'
+             + "".join(f"{i2}  {x}\n" for x in extras + [all_panel])
+             + f"{i2}</div>")
+    return home_block("services", inner)
+
+
+def home_featured(works: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """揀首頁精選作品：featured=true 嘅優先；一件都冇標 featured 就用最新嘅。最多 HOME_WORKS_MAX 件。
+
+    Args:
+        works: 已排序（新到舊）嘅作品。
+    Returns:
+        首頁要顯示嘅作品。
+    """
+    feat = [w for w in works if w.get("featured")]
+    return (feat or works)[:HOME_WORKS_MAX]
+
+
+def render_home_works(works: list[dict[str, Any]], data: dict[str, Any]) -> str:
+    """首頁「精選作品」：有作品＝作品卡（最多 6 件）；0 件＝「作品整理中」＋三篇製作實錄。
+
+    Args:
+        works: 已排序作品（傳 [] 就出空狀態；計字體子集時都用空狀態版）。
+        data: services.json。
+    Returns:
+        WORKS-FEATURED marker 區塊。
+    """
+    by_slug = {s["slug"]: s for s in data["services"]}
+    i2 = HOME_INDENT
+    picked = home_featured(works)
+    if picked:
+        cards = "".join(f"{i2}  {render_work_card(w, by_slug)}\n" for w in picked)
+        body = f'{i2}<ul class="lp-wgrid lp-wfeat">\n{cards}{i2}</ul>'
+    else:
+        tut = "".join(f'<li><a href="{E(u)}">{E(page_title_of(u))}</a></li>' for u in WORKS_TUTORIALS)
+        body = (f'{i2}<div class="lp-page lp-wempty">\n'
+                f'{i2}  <div class="lp-panel lp-panel--tone lp-wempty__main" data-lp-reveal>'
+                f'<h3>作品整理中</h3>'
+                f'<p>我們正逐件整理可公開的作品。想先了解做法，可以看製作實錄：</p>'
+                f'<ul class="lp-list">{tut}</ul></div>\n'
+                f'{i2}  <div class="lp-panel lp-panel--ink lp-wempty__side" data-lp-reveal>'
+                f'<b class="lp-wempty__big" aria-hidden="true">待續</b><p class="lp-cap">下回預告</p>'
+                f'<p>作品經確認可以公開後，會放在這裏，每件附做法、相關服務和完成日期。</p></div>\n'
+                f"{i2}</div>")
+    more = f'{i2}<p class="lp-block__more"><a class="lp-more" href="/works/">看全部作品 →</a></p>'
+    return home_block("works", f"{body}\n{more}")
+
+
+def render_home_templates(tf: dict[str, Any]) -> str:
+    """首頁「模版入口」：三類模版各一格，件數由 templates.json 計（唔寫死）。
+
+    Args:
+        tf: templates.json（已驗證）。
+    Returns:
+        TEMPLATES-ENTRY marker 區塊。
+    """
+    i2 = HOME_INDENT
+    tones = {"site": " lp-panel--tone", "comic": "", "video": " lp-panel--cobalt"}  # 三格輪流換底，唔好三張一樣
+    cells = []
+    for kind, meta in TEMPLATE_KINDS.items():
+        n = sum(1 for it in tf.get("items", []) if it.get("kind") == kind)
+        count = f"{n} 款" if n else "整理中"
+        cells.append(
+            f'{i2}  <li class="lp-panel lp-tentry__item{tones.get(kind, "")}" data-lp-reveal>'
+            f'<h3>{E(meta["label"])}</h3><p class="lp-label">{E(count)}</p><p>{E(meta["lead"])}</p>'
+            f'<a class="lp-more" href="/templates/#{kind}">選模版 →</a></li>\n'
+        )
+    return home_block("templates", f'{i2}<ul class="lp-tentry">\n{"".join(cells)}{i2}</ul>')
+
+
+def home_font_href(text: str, data: dict[str, Any]) -> str:
+    """首頁字體子集連結：按首頁顯示字計，但精選作品區一律用「空狀態」版本計。
+
+    咁樣作品增減（同步 PR）唔會改到 marker 以外嘅字體連結；首頁作品卡標題用正文字體顯示
+    （landing.css `.lp-wfeat`），唔靠顯示字體子集。
+
+    Args:
+        text: 首頁全文（已更新 marker 區塊）。
+        data: services.json。
+    Returns:
+        fonts.googleapis.com 網址（未做 HTML 轉義）。
+    """
+    start, end = HOME_MARKERS["works"]
+    text, _ = replace_block(text, start, end, render_home_works([], data), None)
+    body = text[text.find("<body"):text.rfind("</body>")]
+    return font_href(body + f"<h1>{HOME_FONT_EXTRA}</h1>")
+
+
+def update_home(text: str, data: dict[str, Any], nav: dict[str, Any], works: list[dict[str, Any]],
+                tf: dict[str, Any]) -> tuple[str | None, list[str]]:
+    """更新首頁三組 marker 區塊同字體連結。
+
+    Args:
+        text: 首頁原文。
+        data: services.json。
+        nav: site_nav.json。
+        works: 已排序作品。
+        tf: templates.json。
+    Returns:
+        (新內容；marker 唔齊就 None＝唔郁首頁, 警告清單)。
+    """
+    missing = [s for pair in HOME_MARKERS.values() for s in pair if text.count(s) != 1]
+    if missing:
+        return None, [f"首頁 marker 唔齊：{'、'.join(missing)}"]
+    blocks = {"services": render_home_services(data, nav), "works": render_home_works(works, data),
+              "templates": render_home_templates(tf)}
+    new = text
+    for key, block in blocks.items():
+        new, _ = replace_block(new, *HOME_MARKERS[key], block, None)
+    warnings: list[str] = []
+    m = HOME_FONT_LINK_RX.search(new)
+    if m:
+        link = f'<link rel="stylesheet" data-lp-fonts href="{E(home_font_href(new, data))}">'
+        new = new[:m.start()] + link + new[m.end():]
+    else:
+        warnings.append('首頁冇 <link rel="stylesheet" data-lp-fonts …>，字體子集冇更新')
+    return new, warnings
+
+
 # ── 共用檔 marker 區塊 ────────────────────────────────────
 def replace_block(text: str, start: str, end: str, block: str, insert_before: str | None) -> tuple[str, bool]:
     """替換 marker 區塊；marker 唔見咗就自動補返（自癒）。
@@ -1912,6 +2099,14 @@ def build(check: bool, portfolio_path: Path = PORTFOLIO_JSON, out_root: Path = R
         warnings.append("llms.txt 冇 LANDING marker，已喺檔尾補返")
     outputs["sitemap.xml"] = new_sitemap
     outputs["llms.txt"] = new_llms
+
+    # 首頁：三組 marker 齊先改（同 build_tutorial_hubs.py 一樣）；唔齊就印一句、首頁一個字都唔郁
+    new_home, home_warn = update_home(HOME.read_text(encoding="utf-8"), data, nav, works, tf)
+    if new_home is None:
+        print("home markers not found; home not touched")
+    else:
+        outputs["index.html"] = new_home
+    warnings += home_warn
 
     changed: list[str] = []
     for rel_path, content in outputs.items():
