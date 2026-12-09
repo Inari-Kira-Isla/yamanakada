@@ -281,9 +281,10 @@ body.lp {
 
 @media (max-width: 900px) {
   .lp-nav__links, .lp-nav__bar > .lp-btn { display: none; }
-  .lp-nav__menu { display: block; }
+  .lp-nav__menu { display: block; margin-left: auto; }   /* 選單靠右：下拉清單右對齊，唔會凸出左邊畫面（LP-09 修） */
   .lp-nav__bar { gap: 10px; }
   .lp-vidtoggle { margin-left: auto; }
+  .lp-vidtoggle:not([hidden]) ~ .lp-nav__menu { margin-left: 0; }
 }
 @media (max-width: 480px) {
   .lp-mark span { display: none; }               /* 細屏只留 SMART REALM；「靈動智境」喺主標大字出現 */
