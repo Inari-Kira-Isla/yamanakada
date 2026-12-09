@@ -820,3 +820,8 @@ html.lp-static .lp [data-lp-reveal] { opacity: 1 !important; transform: none !im
 @media (max-width: 900px) { .lp-eco { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .lp-eco { grid-template-columns: minmax(0, 1fr); } }
 .lp-footer__related a { color: var(--lp-muted) !important; }
+/* 最新文章分類 chip：教學分類色（同 tutorials/categories.json 一致；只用於教學相關 chip，見規格 7.1） */
+.lp-alist .cat-chip--film     { background: #C2410C; }
+.lp-alist .cat-chip--ai-tools { background: #4338CA; }
+.lp-alist .cat-chip--games    { background: #7E22CE; }
+.lp-alist .cat-chip--code     { background: #15803D; }
