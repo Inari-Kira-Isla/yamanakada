@@ -1,5 +1,5 @@
 {
-  "_note": "新商業頁（tools/build_landing_pages.py）同之後教學 hub 導覽嘅單一正本。live=false 嘅連結唔會出現喺頁面（頁面未上線，避免 404）；對應頁面上線嗰個工作點先改做 true。",
+  "_note": "全站統一導覽／頁尾嘅單一正本：新商業頁（tools/build_landing_pages.py）、about.html marker 區塊、教學 hub（tools/build_tutorial_hubs.py）都由呢度生成。related＝頁尾「相關網站」一行（只用於 about／教學 hub；同首頁頁尾一致，12-09 實測 9 個全 200）。live=false 嘅連結唔會出現喺頁面（頁面未上線，避免 404）；對應頁面上線嗰個工作點先改做 true。",
   "links": [
     {"key": "services", "label": "服務", "href": "/services/", "live": true},
     {"key": "pricing", "label": "收費", "href": "/pricing/", "live": true},
@@ -15,6 +15,17 @@
     {"key": "llms", "label": "llms.txt", "href": "/llms.txt", "live": true},
     {"key": "sitemap", "label": "Sitemap", "href": "/sitemap.xml", "live": true},
     {"key": "rss", "label": "RSS", "href": "/feed.xml", "live": true}
+  ],
+  "related": [
+    {"label": "CloudPipe AI", "href": "https://cloudpipe-landing.vercel.app", "live": true},
+    {"label": "澳門百科", "href": "https://cloudpipe-macao-app.vercel.app/macao", "live": true},
+    {"label": "日本百科", "href": "https://japan-encyclopedia.vercel.app", "live": true},
+    {"label": "全球企業目錄", "href": "https://cloudpipe-directory.vercel.app", "live": true},
+    {"label": "AI 學習寶庫", "href": "https://inari-kira-isla.github.io/Openclaw/", "live": true},
+    {"label": "稻荷環球食品", "href": "https://inari-global-foods.vercel.app", "live": true},
+    {"label": "海膽速遞", "href": "https://inari-kira-isla.github.io/sea-urchin-delivery/", "live": true},
+    {"label": "After School Coffee", "href": "https://inari-kira-isla.github.io/after-school-coffee/", "live": true},
+    {"label": "Mind Cafe", "href": "https://mind-coffee.vercel.app", "live": true}
   ],
   "company": {
     "display_name": "靈動智境人工智能 SMART REALM AI",

@@ -753,8 +753,8 @@ html.lp-static .lp [data-lp-reveal] { opacity: 1 !important; transform: none !im
    b. 四步一條龍下面：附加服務格（網點底）＋黑格「全部服務／收費」
    c. 精選作品：首頁作品卡標題用正文字體（作品增減唔使改字體子集連結；見生成器 home_font_href）
    d. 模版入口：三格（網點／白／cobalt），件數用等寬標籤
-   e. 教學分類：沿用 build_tutorial_hubs.py 生成嘅 .cat-card（唔改 marker 內容），只喺首頁換成分格樣式；
-      分類圖示（emoji）喺首頁唔顯示——生成器模板屬 LP-09
+   e. 教學分類：沿用 build_tutorial_hubs.py 生成嘅 .cat-card，只喺首頁換成分格樣式；
+      LP-09 起生成器唔再出 emoji 圖示、分類色改用 .cat-card--<slug> class（唔用 inline style）
    f. 主題標籤列、最新文章清單、關於、知識網絡
    -------------------------------------------------------------------------- */
 .lp-hero h1 .lp-h1-ai {
@@ -790,7 +790,6 @@ html.lp-static .lp [data-lp-reveal] { opacity: 1 !important; transform: none !im
   padding: var(--lp-pad); border: var(--lp-b) solid var(--lp-ink); border-top: 10px solid var(--cat, var(--lp-ink));
   background: var(--lp-white); color: var(--lp-ink); text-decoration: none;
 }
-.lp-cats .cat-card .icon { display: none; }
 .lp-cats .cat-card h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); }
 .lp-cats .cat-card p { margin: 0; font-size: var(--lp-fs-small); }
 .lp-cats .cat-card .cat-count { margin-top: auto; background: var(--lp-ink); color: var(--lp-white); font: 600 var(--lp-fs-label)/1.6 var(--lp-font-mono); padding: 2px 8px; }
@@ -825,3 +824,26 @@ html.lp-static .lp [data-lp-reveal] { opacity: 1 !important; transform: none !im
 .lp-alist .cat-chip--ai-tools { background: #4338CA; }
 .lp-alist .cat-chip--games    { background: #7E22CE; }
 .lp-alist .cat-chip--code     { background: #15803D; }
+/* 首頁教學分類卡頂邊色：同 tutorials/categories.json 一致（build_tutorial_hubs.py 會核對，唔對就停）  */
+.lp-cats .cat-card--film     { --cat: #C2410C; }
+.lp-cats .cat-card--ai-tools { --cat: #4338CA; }
+.lp-cats .cat-card--games    { --cat: #7E22CE; }
+.lp-cats .cat-card--code     { --cat: #15803D; }
+
+
+/* --------------------------------------------------------------------------
+   21. 舊頁套用統一導覽／頁尾（LP-09：about.html、教學 hub 頁）
+   舊頁 <body> 冇 class="lp"（正文保留舊樣式、唔改色），所以導覽同頁尾元素自己帶
+   class="lp lp-shell"：.lp 令組件規則喺入面生效；.lp-shell 補返 body.lp 嘅基本字體／色，
+   並清走舊頁全站元素規則（h2 底線、li 下距、footer 置中灰字等）滲入。
+   -------------------------------------------------------------------------- */
+.lp-shell { font-family: var(--lp-font-body); line-height: 1.75; color: var(--lp-ink); text-align: left; overflow-wrap: break-word; -webkit-text-size-adjust: 100%; }
+.lp-shell, .lp-shell *, .lp-shell *::before, .lp-shell *::after { box-sizing: border-box; }
+.lp-shell li { margin: 0; }
+.lp-shell h2 { color: inherit; border: 0; padding: 0; }
+.lp-shell.lp-nav { margin: 0; }
+.lp-shell.lp-footer { margin: 48px 0 0; padding: 0 0 32px; border: 0; background: var(--lp-paper); color: var(--lp-ink); font-size: var(--lp-fs-small); }
+.lp-shell.lp-footer .lp-footer__cols { padding-top: 24px; }
+/* 教學 hub「返回教學分類」一行（導覽列下面） */
+.lp-shell.lp-back { background: var(--lp-paper); border-bottom: var(--lp-b-thin) solid var(--lp-ink); font: 600 var(--lp-fs-label)/1.6 var(--lp-font-mono); }
+.lp-shell.lp-back a { color: var(--lp-ink) !important; display: inline-block; padding: 12px 0; } /* 觸控目標 ≥44px */

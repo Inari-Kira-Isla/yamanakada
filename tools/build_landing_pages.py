@@ -11,6 +11,7 @@
     templates/index.html              模版庫（網站風格／漫畫風格／短片模版三類；讀 data/templates.json）
     index.html   三組首頁 marker（SERVICES-ENTRY／WORKS-FEATURED／TEMPLATES-ENTRY）＋ data-lp-fonts 字體連結；
                  marker 唔齊就印「home markers not found; home not touched」，首頁唔郁
+    about.html   三組 marker（SITE-SHELL-HEAD／SITE-NAV／SITE-FOOTER）：統一導覽同頁尾，正文唔郁（LP-09）
     sitemap.xml  <!-- LANDING-START -->…<!-- LANDING-END --> 區塊
     llms.txt     # LANDING-START…# LANDING-END 區塊
 
@@ -206,6 +207,9 @@ def validate(data: dict[str, Any], nav: dict[str, Any], locs: set[str]) -> list[
         for link in nav.get(group, []):
             if not str(link.get("href", "")).startswith("/"):
                 errs.append(f"site_nav {group}：href 要用根相對路徑：{link.get('href')}")
+    for link in nav.get("related", []):  # 頁尾「相關網站」：外站，一律 https
+        if not str(link.get("href", "")).startswith("https://"):
+            errs.append(f"site_nav related：href 要用 https 完整網址：{link.get('href')}")
     return errs
 
 
@@ -499,7 +503,8 @@ def font_href(body_html: str) -> str:
 
 
 # ── 頁面片段 ──────────────────────────────────────────────
-def render_nav(nav: dict[str, Any], active: str, contact: dict[str, Any], has_video: bool) -> str:
+def render_nav(nav: dict[str, Any], active: str, contact: dict[str, Any], has_video: bool,
+               shell: bool = False) -> str:
     """頁頭：字標、已上線連結、查詢掣、（有片先出）暫停掣、手機選單。
 
     Args:
@@ -507,6 +512,7 @@ def render_nav(nav: dict[str, Any], active: str, contact: dict[str, Any], has_vi
         active: 當前頁 key（加 aria-current）。
         contact: 聯絡資料。
         has_video: 呢頁有冇自動播片。
+        shell: True＝舊頁（body 冇 class="lp"）用：元素自己帶 class="lp lp-shell"（見 landing.css 第 21 節）。
     Returns:
         <header> HTML。
     """
@@ -521,7 +527,8 @@ def render_nav(nav: dict[str, Any], active: str, contact: dict[str, Any], has_vi
 
     toggle = ('\n    <button class="lp-vidtoggle" type="button" data-lp-video-toggle hidden>暫停影片</button>'
               if has_video else "")
-    return f"""<header class="lp-nav">
+    cls = "lp lp-shell lp-nav" if shell else "lp-nav"
+    return f"""<header class="{cls}">
   <div class="lp-container lp-nav__bar">
     <a class="lp-mark" href="/" aria-label="靈動智境 SMART REALM 首頁"><b>SMART REALM</b><span>靈動智境</span></a>
     <ul class="lp-nav__links">{items()}</ul>
@@ -627,7 +634,7 @@ def render_cta(contact: dict[str, Any], subject: str, bubble: str, note: str, bu
 
 
 def render_footer(nav: dict[str, Any], services: list[dict[str, Any]], contact: dict[str, Any],
-                  has_video: bool) -> str:
+                  has_video: bool, shell: bool = False) -> str:
     """頁尾：公司／服務／資源／關於四欄＋授權聲明。
 
     Args:
@@ -635,6 +642,7 @@ def render_footer(nav: dict[str, Any], services: list[dict[str, Any]], contact: 
         services: 服務清單（已排序）。
         contact: 聯絡資料。
         has_video: 有片就加「AI 輔助生成」說明。
+        shell: True＝舊頁用（class="lp lp-shell"）＋加「相關網站」一行（site_nav.json related，同首頁頁尾一致）。
     Returns:
         <footer> HTML。
     """
@@ -644,7 +652,12 @@ def render_footer(nav: dict[str, Any], services: list[dict[str, Any]], contact: 
     about = next((link for link in nav["links"] if link["key"] == "about"), None)
     about_li = f'<li><a href="{E(about["href"])}">關於靈動智境</a></li>' if about and about.get("live") else ""
     ai_note = ('\n    <p class="lp-footer__related">片段影像由 AI 輔助生成，人物為虛構。</p>' if has_video else "")
-    return f"""<footer class="lp-footer" id="footer">
+    related = live_links(nav.get("related", [])) if shell else []
+    if related:
+        rel_links = " · ".join(f'<a href="{E(r["href"])}">{E(r["label"])}</a>' for r in related)
+        ai_note += f'\n    <p class="lp-footer__related">相關網站：{rel_links}</p>'
+    cls = "lp lp-shell lp-footer" if shell else "lp-footer"
+    return f"""<footer class="{cls}" id="footer">
   <div class="lp-container">
     <div class="lp-footer__cols">
       <div>
@@ -1965,6 +1978,75 @@ def update_home(text: str, data: dict[str, Any], nav: dict[str, Any], works: lis
     return new, warnings
 
 
+# ── 舊頁統一導覽／頁尾（LP-09）─────────────────────────────
+# 人手寫嘅舊頁（正文唔郁）：只換三組 marker 區塊——head 內樣式引入、<header> 導覽、<footer> 頁尾。
+# 教學 hub（tools/build_tutorial_hubs.py）亦 import 下面 shell_parts／shell_head，確保導覽頁尾同一個來源。
+SHELL_PAGES: dict[str, str] = {"about.html": "about"}  # 檔（相對 repo）→ 導覽 aria-current 嘅 key
+SHELL_MARKERS: dict[str, tuple[str, str]] = {
+    "head": ("<!-- SITE-SHELL-HEAD-START -->", "<!-- SITE-SHELL-HEAD-END -->"),
+    "nav": ("<!-- SITE-NAV-START -->", "<!-- SITE-NAV-END -->"),
+    "footer": ("<!-- SITE-FOOTER-START -->", "<!-- SITE-FOOTER-END -->"),
+}
+SHELL_INDENT: str = "  "  # 舊頁 marker 縮排
+
+
+def shell_parts(nav: dict[str, Any], data: dict[str, Any], active: str) -> dict[str, str]:
+    """舊頁用嘅導覽同頁尾（同新頁同一個 render_nav／render_footer，只係加 shell class）。
+
+    Args:
+        nav: site_nav.json。
+        data: services.json（聯絡、服務清單）。
+        active: 當前頁 key（例如 about、tutorials）。
+    Returns:
+        {"nav": <header> HTML, "footer": <footer> HTML}。
+    """
+    contact = data["contact"]
+    services = sorted(data["services"], key=lambda s: s["order"])
+    return {"nav": render_nav(nav, active, contact, has_video=False, shell=True),
+            "footer": render_footer(nav, services, contact, has_video=False, shell=True)}
+
+
+def shell_head(display_html: str) -> str:
+    """舊頁 <head> 要加嘅引入：字體子集（只含導覽／頁尾顯示字）＋ landing.css。唔載 landing.js（導覽唔使 JS）。
+
+    Args:
+        display_html: 導覽＋頁尾 HTML（用嚟計字體子集）。
+    Returns:
+        多行 HTML（未縮排）。
+    """
+    return ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+            f'<link rel="stylesheet" data-lp-fonts href="{E(font_href(display_html))}">\n'
+            '<link rel="stylesheet" href="/assets/landing.css">')
+
+
+def indent_block(start: str, end: str, inner: str, indent: str = SHELL_INDENT) -> str:
+    """包一組 marker（每行加縮排、結尾換行），畀 replace_block 用。"""
+    body = "\n".join(indent + ln if ln else ln for ln in inner.split("\n"))
+    return f"{indent}{start}\n{body}\n{indent}{end}\n"
+
+
+def update_shell_page(text: str, nav: dict[str, Any], data: dict[str, Any], active: str) -> str | None:
+    """更新舊頁三組 marker（head 引入、導覽、頁尾）；marker 唔齊就回 None（唔郁、唔自動補）。
+
+    Args:
+        text: 舊頁原文。
+        nav: site_nav.json。
+        data: services.json。
+        active: 當前頁 key。
+    Returns:
+        新內容；marker 唔齊回 None。
+    """
+    if any(text.count(m) != 1 for pair in SHELL_MARKERS.values() for m in pair):
+        return None
+    parts = shell_parts(nav, data, active)
+    parts["head"] = shell_head(parts["nav"] + parts["footer"])
+    new = text
+    for key, (start, end) in SHELL_MARKERS.items():
+        new, _ = replace_block(new, start, end, indent_block(start, end, parts[key]), None)
+    return new
+
+
 # ── 共用檔 marker 區塊 ────────────────────────────────────
 def replace_block(text: str, start: str, end: str, block: str, insert_before: str | None) -> tuple[str, bool]:
     """替換 marker 區塊；marker 唔見咗就自動補返（自癒）。
@@ -2107,6 +2189,14 @@ def build(check: bool, portfolio_path: Path = PORTFOLIO_JSON, out_root: Path = R
     else:
         outputs["index.html"] = new_home
     warnings += home_warn
+
+    # 舊頁（about.html）：統一導覽／頁尾 marker；唔齊就警告、唔郁
+    for rel_path, active in SHELL_PAGES.items():
+        new_page = update_shell_page((ROOT / rel_path).read_text(encoding="utf-8"), nav, data, active)
+        if new_page is None:
+            warnings.append(f"{rel_path} 導覽／頁尾 marker 唔齊，冇更新")
+        else:
+            outputs[rel_path] = new_page
 
     changed: list[str] = []
     for rel_path, content in outputs.items():
