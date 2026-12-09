@@ -157,19 +157,20 @@ def page(*, title: str, desc: str, url: str, robots: str, jsonld: dict[str, Any]
   </style>
 </head>
 <body>
+<!-- 首屏用 <div>：頁面得一個 <header>（統一導覽），避免兩個 banner landmark -->
 <a class="lp-skip" href="#main">跳到主要內容</a>
 {sh["nav"]}
 <nav class="lp lp-shell lp-back" aria-label="返回">
   <div class="lp-container"><a href="{BACK_HREF}">&larr; 返回教學分類</a></div>
 </nav>
 
-<header class="hero">
+<div class="hero">
   <div class="inner">
     <span class="kicker">{E(kicker)}</span>
     <h1>{E(h1)}</h1>
     <p class="lead">{E(lead)}</p>
   </div>
-</header>
+</div>
 
 <main class="wrap" id="main">
 {main}

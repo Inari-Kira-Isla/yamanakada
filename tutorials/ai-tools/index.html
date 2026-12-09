@@ -100,6 +100,7 @@
   </style>
 </head>
 <body>
+<!-- 首屏用 <div>：頁面得一個 <header>（統一導覽），避免兩個 banner landmark -->
 <a class="lp-skip" href="#main">跳到主要內容</a>
 <header class="lp lp-shell lp-nav">
   <div class="lp-container lp-nav__bar">
@@ -116,13 +117,13 @@
   <div class="lp-container"><a href="/#tutorial-categories">&larr; 返回教學分類</a></div>
 </nav>
 
-<header class="hero">
+<div class="hero">
   <div class="inner">
     <span class="kicker">教學分類</span>
     <h1>AI 工具教學</h1>
     <p class="lead">Claude、Codex 等 AI 工具嘅實用設定：唔使寫程式，每步有可複製提示詞。</p>
   </div>
-</header>
+</div>
 
 <main class="wrap" id="main">
   <h2>AI 工具　共 4 篇</h2>

@@ -106,6 +106,7 @@
   </style>
 </head>
 <body>
+<!-- 首屏用 <div>：頁面得一個 <header>（統一導覽），避免兩個 banner landmark -->
 <a class="lp-skip" href="#main">跳到主要內容</a>
 <header class="lp lp-shell lp-nav">
   <div class="lp-container lp-nav__bar">
@@ -122,13 +123,13 @@
   <div class="lp-container"><a href="/#tutorial-categories">&larr; 返回教學分類</a></div>
 </nav>
 
-<header class="hero">
+<div class="hero">
   <div class="inner">
     <span class="kicker">教學分類</span>
     <h1>短片製作教學</h1>
     <p class="lead">用 AI 一個人做短片：拆參考、鎖角色、生成、剪接、後期，一步步跟住做。</p>
   </div>
-</header>
+</div>
 
 <main class="wrap" id="main">
   <h2>短片製作　共 5 篇</h2>
