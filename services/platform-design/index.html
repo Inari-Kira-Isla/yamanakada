@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- generated:build_landing_pages — 唔好手改，改 data/*.json 再跑 tools/build_landing_pages.py -->
+<head>
+  <script>/* smartrealm-move */if(/github\.io$/.test(location.hostname)){location.replace('https://smartrealm.vercel.app'+location.pathname.replace(/^\/yamanakada/,'')+location.search+location.hash)}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>平台設計：資料目錄、內容平台、內部管理工具｜服務｜靈動智境</title>
+  <meta name="description" content="資料目錄、內容平台和內部管理工具的設計與開發：由需求訪談、資料結構、介面原型、開發、測試到上線，交付可用版本和交接文件。">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://smartrealm.vercel.app/services/platform-design/">
+  <link rel="llms-txt" href="https://smartrealm.vercel.app/llms.txt">
+  <link rel="alternate" type="application/rss+xml" title="靈動智境 SMART REALM AI" href="/feed.xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F5F1'/%3E%3Crect x='3' y='3' width='12' height='26' fill='none' stroke='%23111' stroke-width='3'/%3E%3Crect x='17' y='3' width='12' height='12' fill='%23245CFF'/%3E%3C/svg%3E">
+  <meta property="og:title" content="平台設計：資料目錄、內容平台、內部管理工具｜服務｜靈動智境">
+  <meta property="og:description" content="資料目錄、內容平台和內部管理工具的設計與開發：由需求訪談、資料結構、介面原型、開發、測試到上線，交付可用版本和交接文件。">
+  <meta property="og:image" content="https://smartrealm.vercel.app/images/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smartrealm.vercel.app/services/platform-design/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Chiron+Hei+HK:wght@900&amp;display=swap&amp;text=.%40AEILMQRSTacdegilmopu%E4%B8%80%E4%B8%8A%E4%BA%A4%E4%BA%BA%E4%BB%98%E4%BD%9C%E5%80%8B%E5%81%9A%E5%85%AC%E5%8B%95%E5%8B%99%E5%8E%9F%E5%8F%B0%E5%8F%B8%E5%90%88%E5%93%81%E5%93%AA%E5%95%8F%E5%96%AE%E5%97%8E%E5%9E%8B%E5%A2%83%E5%AD%B8%E5%AE%8C%E5%AE%9A%E5%AE%A2%E5%B7%A5%E5%B8%B8%E5%B9%B3%E5%BE%8C%E6%83%B3%E6%94%B6%E6%95%99%E6%95%B4%E6%96%99%E6%96%BC%E6%99%BA%E6%9C%8D%E6%9F%A5%E6%A7%8B%E6%A8%A1%E6%AC%A1%E6%B1%82%E6%B5%81%E6%B8%AC%E6%BA%90%E7%89%88%E7%89%A9%E7%94%9A%E7%94%B1%E7%99%BC%E7%9C%8B%E7%A8%8B%E7%B5%90%E7%B6%AD%E7%B7%9A%E8%83%BD%E8%A6%81%E8%A6%8B%E8%A8%88%E8%A8%AA%E8%A8%AD%E8%A9%A2%E8%A9%A6%E8%AA%B0%E8%AB%87%E8%AD%B7%E8%B2%BB%E8%B3%87%E9%80%99%E9%81%A9%E9%81%B8%E9%87%8D%E9%96%8B%E9%97%9C%E9%9C%80%E9%9D%88%E9%A0%85%E9%A1%8C%E9%A1%9E%E9%BA%BC%E9%BB%9E%EF%BC%9F">
+  <link rel="stylesheet" href="/assets/landing.css">
+  <script src="/assets/landing.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://smartrealm.vercel.app/services/platform-design/#service",
+      "name": "平台設計",
+      "serviceType": "Web platform and internal tool design",
+      "description": "平台設計是為需要整理大量資料或多人協作的機構，建立網上平台或內部工具。我們由需求訪談開始，定好資料結構，再製作介面原型、開發可用版本，測試後上線並交接文件。",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://smartrealm.vercel.app/#organization",
+        "name": "靈動智境人工智能 SMART REALM AI",
+        "url": "https://smartrealm.vercel.app/"
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "澳門特別行政區"
+        },
+        {
+          "@type": "Place",
+          "name": "粵港澳大灣區"
+        }
+      ],
+      "url": "https://smartrealm.vercel.app/services/platform-design/",
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://smartrealm.vercel.app/services/platform-design/",
+        "availableLanguage": [
+          "zh-Hant"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://smartrealm.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "服務",
+          "item": "https://smartrealm.vercel.app/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "平台設計",
+          "item": "https://smartrealm.vercel.app/services/platform-design/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://smartrealm.vercel.app/services/platform-design/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "一定要一次做完整個平台嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不一定。可以先做需求與資料結構規劃和原型，確認方向後再開發。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "上線後由誰維護？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "交付時會交接帳號和文件；如需要持續維護，可以在報價時一併商討。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="lp">
+<a class="lp-skip" href="#main">跳到主要內容</a>
+<header class="lp-nav">
+  <div class="lp-container lp-nav__bar">
+    <a class="lp-mark" href="/" aria-label="靈動智境 SMART REALM 首頁"><b>SMART REALM</b><span>靈動智境</span></a>
+    <ul class="lp-nav__links"><li><a href="/services/" aria-current="page">服務</a></li><li><a href="/pricing/">收費</a></li><li><a href="/works/">作品</a></li><li><a href="/templates/">模版</a></li><li><a href="/tutorials/">教學</a></li><li><a href="/about.html">關於</a></li></ul>
+    <a class="lp-btn lp-btn--pri lp-btn--sm" href="mailto:cloudpipemo@gmail.com?subject=%E6%9F%A5%E8%A9%A2%E6%9C%8D%E5%8B%99%EF%BD%9C%E9%9D%88%E5%8B%95%E6%99%BA%E5%A2%83">查詢服務</a>
+    <details class="lp-nav__menu">
+      <summary>選單</summary>
+      <ul><li><a href="/services/" aria-current="page">服務</a></li><li><a href="/pricing/">收費</a></li><li><a href="/works/">作品</a></li><li><a href="/templates/">模版</a></li><li><a href="/tutorials/">教學</a></li><li><a href="/about.html">關於</a></li><li><a href="mailto:cloudpipemo@gmail.com?subject=%E6%9F%A5%E8%A9%A2%E6%9C%8D%E5%8B%99%EF%BD%9C%E9%9D%88%E5%8B%95%E6%99%BA%E5%A2%83">查詢服務</a></li></ul>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="lp-phero">
+  <div class="lp-container">
+    <nav aria-label="麵包屑"><ol class="lp-breadcrumb"><li><a href="/">首頁</a></li><li><a href="/services/">服務</a></li><li><span aria-current="page">平台設計</span></li></ol></nav>
+    <div class="lp-page lp-phero__page">
+      <div class="lp-panel lp-panel--ink lp-phero__title">
+        <svg class="lp-speed" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g><line x1="400" y1="200" x2="0" y2="0"/><line x1="400" y1="200" x2="120" y2="0"/><line x1="400" y1="200" x2="260" y2="0"/><line x1="400" y1="200" x2="540" y2="0"/><line x1="400" y1="200" x2="690" y2="0"/><line x1="400" y1="200" x2="800" y2="60"/><line x1="400" y1="200" x2="800" y2="220"/><line x1="400" y1="200" x2="800" y2="360"/><line x1="400" y1="200" x2="620" y2="400"/><line x1="400" y1="200" x2="180" y2="400"/><line x1="400" y1="200" x2="0" y2="330"/><line x1="400" y1="200" x2="0" y2="160"/></g></svg>
+        <h1>平台設計</h1>
+        <p class="lp-phero__lead">資料目錄、內容平台、內部管理工具：由資料結構、介面到上線。</p>
+        <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="mailto:cloudpipemo@gmail.com?subject=%E6%9F%A5%E8%A9%A2%EF%BC%9A%E5%B9%B3%E5%8F%B0%E8%A8%AD%E8%A8%88%EF%BD%9C%E9%9D%88%E5%8B%95%E6%99%BA%E5%A2%83">查詢這項服務</a><a class="lp-btn" href="/pricing/#platform-design">看這項收費</a></div>
+      </div>
+      <div class="lp-panel lp-phero__side lp-phero__side--text">
+        <span class="lp-sfx" aria-hidden="true">台</span>
+        <ul class="lp-svc__files"><li class="lp-files">資料結構</li><li class="lp-files">管理介面</li><li class="lp-files">審批流程</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section" aria-label="服務內容">
+  <div class="lp-container">
+    <div class="lp-page lp-detail">
+      <div class="lp-panel lp-block" data-lp-reveal><h2>做甚麼</h2><p>平台設計是為需要整理大量資料或多人協作的機構，建立網上平台或內部工具。</p><p>我們由需求訪談開始，定好資料結構，再製作介面原型、開發可用版本，測試後上線並交接文件。</p></div>
+      <div class="lp-panel lp-panel--tone lp-block lp-block--tone" data-lp-reveal><h2>重點工作</h2><ul class="lp-list"><li>設計資料結構，令資料容易查找和更新。</li><li>製作管理介面和審批流程。</li><li>按需要建立對外公開的資料頁。</li></ul></div>
+      <div class="lp-panel lp-panel--ink lp-block" data-lp-reveal><h2>交付物</h2><ul class="lp-list"><li>需求與資料結構文件</li><li>介面原型</li><li>可用版本</li><li>部署與交接文件</li></ul></div>
+      <div class="lp-panel lp-block" data-lp-reveal><h2>適合哪類客人</h2><ul class="lp-list"><li>有大量資料需要整理成目錄的機構。</li><li>需要多人協作或審批流程的團隊。</li><li>想把試算表管理改成網上工具的店舖。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-section--flush" aria-labelledby="steps">
+  <div class="lp-container">
+    <div class="lp-chap" data-lp-reveal><h2 id="steps">流程</h2><p>每一步完成後都會給你看，確認後才進入下一步。</p></div>
+    <ol class="lp-steps" data-lp-reveal>
+      <li class="lp-step"><span class="lp-label">01</span><h3>需求訪談</h3><p>了解要管理的資料和使用的人。</p></li>
+      <li class="lp-step"><span class="lp-label">02</span><h3>資料結構</h3><p>定好資料欄位和彼此的關係。</p></li>
+      <li class="lp-step"><span class="lp-label">03</span><h3>原型</h3><p>先做可以點擊的介面原型。</p></li>
+      <li class="lp-step"><span class="lp-label">04</span><h3>開發</h3><p>按原型開發可用版本。</p></li>
+      <li class="lp-step"><span class="lp-label">05</span><h3>測試</h3><p>用真實情境逐項測試。</p></li>
+      <li class="lp-step"><span class="lp-label">06</span><h3>上線</h3><p>部署上線，交接帳號和文件。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="lp-section" aria-labelledby="faq">
+  <div class="lp-container">
+    <div class="lp-chap" data-lp-reveal><h2 id="faq">常見問題</h2></div>
+    <div class="lp-faq" data-lp-reveal>
+      <details open><summary>一定要一次做完整個平台嗎？</summary><p>不一定。可以先做需求與資料結構規劃和原型，確認方向後再開發。</p></details>
+      <details><summary>上線後由誰維護？</summary><p>交付時會交接帳號和文件；如需要持續維護，可以在報價時一併商討。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-section--flush lp-cta" id="contact" aria-label="查詢">
+  <div class="lp-container">
+    <div class="lp-page">
+      <div class="lp-panel lp-panel--ink lp-cta__end" data-lp-reveal><b aria-hidden="true">完</b></div>
+      <div class="lp-panel lp-cta__body" data-lp-reveal>
+        <p class="lp-bubble lp-bubble--pill lp-bubble--tail-down">想做平台設計？</p>
+        <a class="lp-cta__mail" href="mailto:cloudpipemo@gmail.com?subject=%E6%9F%A5%E8%A9%A2%EF%BC%9A%E5%B9%B3%E5%8F%B0%E8%A8%AD%E8%A8%88%EF%BD%9C%E9%9D%88%E5%8B%95%E6%99%BA%E5%A2%83">cloudpipemo@gmail.com</a>
+        <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="mailto:cloudpipemo@gmail.com?subject=%E6%9F%A5%E8%A9%A2%EF%BC%9A%E5%B9%B3%E5%8F%B0%E8%A8%AD%E8%A8%88%EF%BD%9C%E9%9D%88%E5%8B%95%E6%99%BA%E5%A2%83">查詢這項服務</a><p>告訴我們你的情況和想達到的效果，我們按範圍報價。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="lp-footer" id="footer">
+  <div class="lp-container">
+    <div class="lp-footer__cols">
+      <div>
+        <h2>公司</h2>
+        <p class="lp-footer__name">靈動智境人工智能 SMART REALM AI</p>
+        <p>靈動智境人工智能科技一人有限公司</p>
+        <p>商業登記 112257(SO) · 澳門</p>
+      </div>
+      <div>
+        <h2>服務</h2>
+        <ul><li><a href="/services/">服務總覽</a></li><li><a href="/services/aeo-seo-geo/">AEO／SEO／GEO</a></li><li><a href="/services/brand-website/">品牌網站</a></li><li><a href="/services/short-video/">短片宣傳</a></li><li><a href="/services/platform-design/">平台設計</a></li><li><a href="/services/content-site/">教學文章網站</a></li></ul>
+      </div>
+      <div>
+        <h2>資源</h2>
+        <ul><li><a href="/tutorials/">教學</a></li><li><a href="/templates/">模版庫</a></li><li><a href="/works/">作品</a></li><li><a href="/llms.txt">llms.txt</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/feed.xml">RSS</a></li></ul>
+      </div>
+      <div>
+        <h2>關於</h2>
+        <ul><li><a href="/about.html">關於靈動智境</a></li><li><a href="mailto:cloudpipemo@gmail.com?subject=%E6%9F%A5%E8%A9%A2%E6%9C%8D%E5%8B%99%EF%BD%9C%E9%9D%88%E5%8B%95%E6%99%BA%E5%A2%83">聯絡（電郵）</a></li></ul>
+      </div>
+    </div>
+    <p class="lp-footer__legal">© 2026 靈動智境人工智能 SMART REALM AI · 內容以 CC BY 4.0 授權</p>
+  </div>
+</footer>
+</body>
+</html>

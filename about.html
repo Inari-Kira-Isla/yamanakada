@@ -104,8 +104,35 @@
     .page-links a { display:inline-block; margin:4px 8px; padding:6px 16px; background:#fff; border:1px solid #ddd; border-radius:20px; text-decoration:none; color:#555; font-size:0.9rem; }
     .page-links a:hover { border-color:var(--accent); color:var(--accent); }
   </style>
+  <!-- SITE-SHELL-HEAD-START -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" data-lp-fonts href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Chiron+Hei+HK:wght@900&amp;display=swap&amp;text=AEILMQRST%E4%BA%BA%E4%BD%9C%E5%85%AC%E5%8B%95%E5%8B%99%E5%8F%B8%E5%93%81%E5%96%AE%E5%A2%83%E5%AD%B8%E5%B7%A5%E6%94%B6%E6%95%99%E6%96%BC%E6%99%BA%E6%9C%8D%E6%9F%A5%E6%A8%A1%E6%BA%90%E7%89%88%E8%83%BD%E8%A9%A2%E8%B2%BB%E8%B3%87%E9%81%B8%E9%97%9C%E9%9D%88">
+  <link rel="stylesheet" href="/assets/landing.css">
+  <!-- SITE-SHELL-HEAD-END -->
+  <style>
+    /* LP-09 統一導覽／頁尾：導覽同頁尾要全闊，所以 body 唔再限闊；
+       正文每個區塊改用左右外距維持原本 800px 置中欄（內容 752px＋兩邊至少 24px），位置同闊度不變 */
+    body { max-width: none; padding: 0; }
+    body > :not(.lp-shell) { margin-left: max(24px, calc(50% - 376px)); margin-right: max(24px, calc(50% - 376px)); }
+    body > ul:not(.lp-shell) { margin-left: calc(max(24px, calc(50% - 376px)) + 24px); }
+    body > .lp-nav { margin-bottom: 24px; }
+  </style>
 </head>
 <body>
+  <!-- SITE-NAV-START -->
+  <header class="lp lp-shell lp-nav">
+    <div class="lp-container lp-nav__bar">
+      <a class="lp-mark" href="/" aria-label="靈動智境 SMART REALM 首頁"><b>SMART REALM</b><span>靈動智境</span></a>
+      <ul class="lp-nav__links"><li><a href="/services/">服務</a></li><li><a href="/pricing/">收費</a></li><li><a href="/works/">作品</a></li><li><a href="/templates/">模版</a></li><li><a href="/tutorials/">教學</a></li><li><a href="/about.html" aria-current="page">關於</a></li></ul>
+      <a class="lp-btn lp-btn--pri lp-btn--sm" href="mailto:cloudpipemo@gmail.com?subject=%E6%9F%A5%E8%A9%A2%E6%9C%8D%E5%8B%99%EF%BD%9C%E9%9D%88%E5%8B%95%E6%99%BA%E5%A2%83">查詢服務</a>
+      <details class="lp-nav__menu">
+        <summary>選單</summary>
+        <ul><li><a href="/services/">服務</a></li><li><a href="/pricing/">收費</a></li><li><a href="/works/">作品</a></li><li><a href="/templates/">模版</a></li><li><a href="/tutorials/">教學</a></li><li><a href="/about.html" aria-current="page">關於</a></li><li><a href="mailto:cloudpipemo@gmail.com?subject=%E6%9F%A5%E8%A9%A2%E6%9C%8D%E5%8B%99%EF%BD%9C%E9%9D%88%E5%8B%95%E6%99%BA%E5%A2%83">查詢服務</a></li></ul>
+      </details>
+    </div>
+  </header>
+  <!-- SITE-NAV-END -->
   <a href="index.html" class="nav-back">&larr; 返回靈動智境首頁</a>
   <nav class="breadcrumb">
     <a href="index.html">靈動智境</a> &rsaquo; 關於我們
@@ -199,15 +226,33 @@
     <a href="https://smartrealm.vercel.app/">文章列表</a>
   </div>
 
-  <footer>
-    <p>&copy; 2025-2026 靈動智境人工智能 SMART REALM AI（山中田 Yamanakada）— AI 科技顧問公司（非餐廳）</p>
-    <p style="margin-top:8px;">
-      <a href="https://cloudpipe-macao-app.vercel.app/macao">澳門商戶百科</a> ·
-      <a href="https://inari-kira-isla.github.io/inari-global-foods">稻荷環球食品</a> ·
-      <a href="https://inari-kira-isla.github.io/after-school-coffee">After School Coffee</a> ·
-      <a href="https://mind-coffee.vercel.app">Mind Cafe</a> ·
-      <a href="https://cloudpipe-directory.vercel.app">全球企業目錄</a>
-    </p>
+  <!-- SITE-FOOTER-START -->
+  <footer class="lp lp-shell lp-footer" id="footer">
+    <div class="lp-container">
+      <div class="lp-footer__cols">
+        <div>
+          <h2>公司</h2>
+          <p class="lp-footer__name">靈動智境人工智能 SMART REALM AI</p>
+          <p>靈動智境人工智能科技一人有限公司</p>
+          <p>商業登記 112257(SO) · 澳門</p>
+        </div>
+        <div>
+          <h2>服務</h2>
+          <ul><li><a href="/services/">服務總覽</a></li><li><a href="/services/aeo-seo-geo/">AEO／SEO／GEO</a></li><li><a href="/services/brand-website/">品牌網站</a></li><li><a href="/services/short-video/">短片宣傳</a></li><li><a href="/services/platform-design/">平台設計</a></li><li><a href="/services/content-site/">教學文章網站</a></li></ul>
+        </div>
+        <div>
+          <h2>資源</h2>
+          <ul><li><a href="/tutorials/">教學</a></li><li><a href="/templates/">模版庫</a></li><li><a href="/works/">作品</a></li><li><a href="/llms.txt">llms.txt</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/feed.xml">RSS</a></li></ul>
+        </div>
+        <div>
+          <h2>關於</h2>
+          <ul><li><a href="/about.html">關於靈動智境</a></li><li><a href="mailto:cloudpipemo@gmail.com?subject=%E6%9F%A5%E8%A9%A2%E6%9C%8D%E5%8B%99%EF%BD%9C%E9%9D%88%E5%8B%95%E6%99%BA%E5%A2%83">聯絡（電郵）</a></li></ul>
+        </div>
+      </div>
+      <p class="lp-footer__related">相關網站：<a href="https://cloudpipe-landing.vercel.app">CloudPipe AI</a> · <a href="https://cloudpipe-macao-app.vercel.app/macao">澳門百科</a> · <a href="https://japan-encyclopedia.vercel.app">日本百科</a> · <a href="https://cloudpipe-directory.vercel.app">全球企業目錄</a> · <a href="https://inari-kira-isla.github.io/Openclaw/">AI 學習寶庫</a> · <a href="https://inari-global-foods.vercel.app">稻荷環球食品</a> · <a href="https://inari-kira-isla.github.io/sea-urchin-delivery/">海膽速遞</a> · <a href="https://inari-kira-isla.github.io/after-school-coffee/">After School Coffee</a> · <a href="https://mind-coffee.vercel.app">Mind Cafe</a></p>
+      <p class="lp-footer__legal">© 2026 靈動智境人工智能 SMART REALM AI · 內容以 CC BY 4.0 授權</p>
+    </div>
   </footer>
+  <!-- SITE-FOOTER-END -->
 </body>
 </html>

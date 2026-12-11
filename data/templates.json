@@ -1,0 +1,565 @@
+{
+  "groups": [
+    {
+      "kind": "site",
+      "label": "網站風格"
+    },
+    {
+      "kind": "comic",
+      "label": "漫畫風格"
+    },
+    {
+      "kind": "video",
+      "label": "短片模版"
+    }
+  ],
+  "items": [
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "瑞士式網格排版",
+      "one_liner": "嚴格網格、單一無襯線字族、大字級對比加一個紅色重點色，靠排版秩序而非裝飾建立氣質。",
+      "preview": "/assets/templates/site-swiss-grid.jpg",
+      "preview_alt": "瑞士式網格排版示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-swiss-grid",
+      "query_label": "網站風格：瑞士式網格排版",
+      "suitable_for": [
+        "作品集首頁",
+        "研究報告網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "現代雜誌編排",
+      "one_liner": "大襯線標題、暖白紙底，報頭、目錄、專題三層結構；每件作品像一篇有圖說的專題。",
+      "preview": "/assets/templates/site-editorial-magazine.jpg",
+      "preview_alt": "現代雜誌編排示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-editorial-magazine",
+      "query_label": "網站風格：現代雜誌編排",
+      "suitable_for": [
+        "作品集首頁",
+        "每件作品都有故事的工作室"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "放映室暗調",
+      "one_liner": "近黑暖調底、寬銀幕畫面做主角、細字留白，黃銅金點綴，像坐進放映室。",
+      "preview": "/assets/templates/site-dark-cinematic.jpg",
+      "preview_alt": "放映室暗調示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-dark-cinematic",
+      "query_label": "網站風格：放映室暗調",
+      "suitable_for": [
+        "短片／動畫作品集",
+        "導演、剪接、調色個人網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "動態先行（片格 3D）",
+      "one_liner": "捲動帶動一條立體底片，每格是一件作品畫面；粗體大字配一個信號橙，動態本身就是展示。",
+      "preview": "/assets/templates/site-motion-3d-showcase.jpg",
+      "preview_alt": "動態先行（片格 3D）示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-motion-3d-showcase",
+      "query_label": "網站風格：動態先行（片格 3D）",
+      "suitable_for": [
+        "動態設計／短片工作室作品集",
+        "需要展示動態能力的首頁"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "孔版海報大字",
+      "one_liner": "橙藍兩個專色疊印、錯位大字、半色調網點，像手印出來的活動海報。",
+      "preview": "/assets/templates/site-riso-poster-type.jpg",
+      "preview_alt": "孔版海報大字示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-riso-poster-type",
+      "query_label": "網站風格：孔版海報大字",
+      "suitable_for": [
+        "個人工作室品牌首頁",
+        "活動、展覽、系列專頁"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "簡報式大字",
+      "one_liner": "一頁一句、方格紙底、超粗大字加螢光筆標記；作品集像一份可以翻頁的簡報。",
+      "preview": "/assets/templates/site-slide-bigtype.jpg",
+      "preview_alt": "簡報式大字示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-slide-bigtype",
+      "query_label": "網站風格：簡報式大字",
+      "suitable_for": [
+        "提案式作品集",
+        "一次介紹少量作品的個人網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "安靜極簡",
+      "one_liner": "單一窄欄、近白紙色、輕字重襯線字；作品以文字清單排列，點開才展開，幾乎沒有動畫。",
+      "preview": "/assets/templates/site-quiet-minimal.jpg",
+      "preview_alt": "安靜極簡示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-quiet-minimal",
+      "query_label": "網站風格：安靜極簡",
+      "suitable_for": [
+        "作品多、需要索引的作品集",
+        "研究者、作家、獨立開發者的個人網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "影片縮圖牆",
+      "one_liner": "縮圖就是主角：細縫拼成不規則縮圖牆，滑過才出文字，點擊開大圖預覽。",
+      "preview": "/assets/templates/site-photo-grid-gallery.jpg",
+      "preview_alt": "影片縮圖牆示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-photo-grid-gallery",
+      "query_label": "網站風格：影片縮圖牆",
+      "suitable_for": [
+        "作品數量多的短片／攝影作品集",
+        "想一眼看完全部作品的首頁"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "報紙大版面排版",
+      "one_liner": "報頭、多欄文字加欄線、頭條與要目並列；把作品當成「本期新聞」，以襯線字和網點圖建立可信感。",
+      "preview": "/assets/templates/site-newspaper-broadsheet.jpg",
+      "preview_alt": "報紙大版面排版示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-newspaper-broadsheet",
+      "query_label": "網站風格：報紙大版面排版",
+      "suitable_for": [
+        "作品日誌／製作日誌欄目",
+        "研究報告網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "製作單式粗野排版",
+      "one_liner": "粗黑框、單一硬陰影，只用紙色、墨黑和一個安全橙；版面借用片場通告單和場記板。",
+      "preview": "/assets/templates/site-neo-brutalism-callsheet.jpg",
+      "preview_alt": "製作單式粗野排版示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-neo-brutalism-callsheet",
+      "query_label": "網站風格：製作單式粗野排版",
+      "suitable_for": [
+        "影片／動態設計工作室作品集",
+        "需要清楚展示流程的服務網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "內容驅動便當格排版",
+      "one_liner": "格子大小由內容決定，影片大格、資料小格、圖表闊格；實色、細框、細圓角，不用玻璃效果和光暈。",
+      "preview": "/assets/templates/site-bento-content-driven.jpg",
+      "preview_alt": "內容驅動便當格排版示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-bento-content-driven",
+      "query_label": "網站風格：內容驅動便當格排版",
+      "suitable_for": [
+        "作品性質差異大的作品集首頁",
+        "小型工作室概覽頁"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "精品襯線型錄排版",
+      "one_liner": "高對比襯線大標、象牙紙底、拱形畫框和極細線；作品像型錄單品，留白大、節奏慢。",
+      "preview": "/assets/templates/site-boutique-luxury-serif.jpg",
+      "preview_alt": "精品襯線型錄排版示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-boutique-luxury-serif",
+      "query_label": "網站風格：精品襯線型錄排版",
+      "suitable_for": [
+        "高端／品牌導向的作品集",
+        "重視質感的品牌故事作品"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "手繪速寫本排版",
+      "one_liner": "描線加平塗的手繪插圖做主視覺：作品像貼在板上的紙，詳情像橫線筆記本，有溫度而不雜亂。",
+      "preview": "/assets/templates/site-illustrated-handdrawn.jpg",
+      "preview_alt": "手繪速寫本排版示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-illustrated-handdrawn",
+      "query_label": "網站風格：手繪速寫本排版",
+      "suitable_for": [
+        "個人品牌／一人工作室首頁",
+        "教育、親子、餐飲、社區類網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "全幅劇照主視覺",
+      "one_liner": "首屏就是一格作品劇照，不加黑色遮罩；文字放在畫面本身的空位，讓畫面先說話。",
+      "preview": "/assets/templates/site-photo-hero.jpg",
+      "preview_alt": "全幅劇照主視覺示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-photo-hero",
+      "query_label": "網站風格：全幅劇照主視覺",
+      "suitable_for": [
+        "短片／動畫作品集首頁",
+        "導演、動態設計師個人網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "製作日誌終端",
+      "one_liner": "整個網站包裝成一份製作日誌：等寬字、暖琥珀色，日誌行就是作品列表，不扮駭客綠字。",
+      "preview": "/assets/templates/site-terminal-mono.jpg",
+      "preview_alt": "製作日誌終端示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-terminal-mono",
+      "query_label": "網站風格：製作日誌終端",
+      "suitable_for": [
+        "製作日誌／技術筆記副頁",
+        "工具與研究類作品索引"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "克制的讀數介面",
+      "one_liner": "一個青色重點色、左側固定資訊欄、角括號面板和讀數排版；用資訊秩序建立科技感，不靠發光特效。",
+      "preview": "/assets/templates/site-cyberpunk-hud.jpg",
+      "preview_alt": "克制的讀數介面示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-cyberpunk-hud",
+      "query_label": "網站風格：克制的讀數介面",
+      "suitable_for": [
+        "AI／工具／資料類網站",
+        "儀表板式首頁"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "柔和貼紙繪本風",
+      "one_liner": "暖奶白底、粗棕描邊、略傾斜的貼紙卡和圓滾滾吉祥物；全部平塗粉彩，適合兒童教育系列。",
+      "preview": "/assets/templates/site-playful-pastel-kawaii.jpg",
+      "preview_alt": "柔和貼紙繪本風示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-playful-pastel-kawaii",
+      "query_label": "網站風格：柔和貼紙繪本風",
+      "suitable_for": [
+        "兒童教育短片系列",
+        "親子、學習、繪本類網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "論文式單欄履歷",
+      "one_liner": "單欄版面、襯線正文、旁註、三線表和編號章節；作品像論文發表，成果寫得清楚可核對。",
+      "preview": "/assets/templates/site-academic-paper-cv.jpg",
+      "preview_alt": "論文式單欄履歷示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-academic-paper-cv",
+      "query_label": "網站風格：論文式單欄履歷",
+      "suitable_for": [
+        "研究／報告類網站",
+        "重視可核對成果的顧問式工作室"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "純文字全作品索引表",
+      "one_liner": "一頁列出全部作品：編號、標題、類別、工具、成果排成可排序、可搜尋的索引表，點一列就地展開。",
+      "preview": "/assets/templates/site-plain-index-utilitarian.jpg",
+      "preview_alt": "純文字全作品索引表示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-plain-index-utilitarian",
+      "query_label": "網站風格：純文字全作品索引表",
+      "suitable_for": [
+        "全作品索引／檔案頁",
+        "歸檔、年表、出版清單"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "電影片頭字幕排版",
+      "one_liner": "近黑底上的開場字幕：寬銀幕畫框、逐張字幕卡揭開、點線對齊的職員表，網站讀起來像一段片頭。",
+      "preview": "/assets/templates/site-film-title-sequence.jpg",
+      "preview_alt": "電影片頭字幕排版示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-film-title-sequence",
+      "query_label": "網站風格：電影片頭字幕排版",
+      "suitable_for": [
+        "短片／動畫作品集首頁",
+        "影展或放映活動頁"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "底片接觸印樣檔案",
+      "one_liner": "光桌淺灰底上排開黑色底片：齒孔、幀號、油筆圈選和劃叉；作品列表就是一張揀過片的接觸印樣。",
+      "preview": "/assets/templates/site-contact-sheet-archive.jpg",
+      "preview_alt": "底片接觸印樣檔案示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-contact-sheet-archive",
+      "query_label": "網站風格：底片接觸印樣檔案",
+      "suitable_for": [
+        "短片／動態設計作品集",
+        "製作過程與幕後檔案頁"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "和紙直排編輯極簡",
+      "one_liner": "和紙米色底、墨黑字、直排章節標題，全頁只有一枚朱紅印章；靠留白節奏建立氣質。",
+      "preview": "/assets/templates/site-japanese-wa-minimal.jpg",
+      "preview_alt": "和紙直排編輯極簡示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-japanese-wa-minimal",
+      "query_label": "網站風格：和紙直排編輯極簡",
+      "suitable_for": [
+        "個人工作室首頁",
+        "短片或攝影專題頁"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "水墨宣紙東方編輯",
+      "one_liner": "宣紙白底、濃淡墨色山水留白、乾筆筆觸和硃砂印章；大量留空，不靠裝飾堆砌東方感。",
+      "preview": "/assets/templates/site-ink-wash-oriental.jpg",
+      "preview_alt": "水墨宣紙東方編輯示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-ink-wash-oriental",
+      "query_label": "網站風格：水墨宣紙東方編輯",
+      "suitable_for": [
+        "文化類專題首頁",
+        "短片、動畫、紀錄片作品頁"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "澳門葡式磁磚風",
+      "one_liner": "鈷藍白磁磚圖案、碎石路波浪鋪地、拱形門窗和街牌式標題；以原創幾何呈現澳門葡式氣質。",
+      "preview": "/assets/templates/site-macau-azulejo-heritage.jpg",
+      "preview_alt": "澳門葡式磁磚風示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-macau-azulejo-heritage",
+      "query_label": "網站風格：澳門葡式磁磚風",
+      "suitable_for": [
+        "澳門本地品牌或社區專題",
+        "文化、建築、飲食、導賞類網站"
+      ]
+    },
+    {
+      "caption": "示範內容為虛構",
+      "kind": "site",
+      "name": "博物館藏品圖錄",
+      "one_liner": "把每件作品當作館藏：登錄編號、標本標籤、資料表和圖版；奶白卡紙加細線，像一本藏品圖錄。",
+      "preview": "/assets/templates/site-museum-catalogue-archive.jpg",
+      "preview_alt": "博物館藏品圖錄示範頁截圖（示範內容為虛構）",
+      "preview_height": 750,
+      "preview_source": "own-demo",
+      "preview_width": 1200,
+      "public_id": "site-museum-catalogue-archive",
+      "query_label": "網站風格：博物館藏品圖錄",
+      "suitable_for": [
+        "研究型工作室首頁",
+        "需要展示資料來源的專案存檔"
+      ]
+    },
+    {
+      "caption": "AI 生成示意圖",
+      "kind": "comic",
+      "name": "黑白日漫分格",
+      "one_liner": "純黑白印刷感：粗細變化的墨線、網點灰階、集中線，分格斜切。",
+      "preview": "/assets/templates/comic-bw-manga-panels.jpg",
+      "preview_alt": "黑白日漫分格風格示意圖（AI 生成示意圖）",
+      "preview_height": 720,
+      "preview_source": "codex-generated",
+      "preview_width": 480,
+      "public_id": "comic-bw-manga-panels",
+      "query_label": "漫畫風格：黑白日漫分格",
+      "suitable_for": [
+        "動作／熱血短片",
+        "漫畫改編預告"
+      ]
+    },
+    {
+      "caption": "AI 生成示意圖",
+      "kind": "comic",
+      "name": "港式彩色動作漫",
+      "one_liner": "濃烈飽和的上色、強透視和速度線，動作帶殘影，每格都像定格劇照。",
+      "preview": "/assets/templates/comic-hk-color-action.jpg",
+      "preview_alt": "港式彩色動作漫風格示意圖（AI 生成示意圖）",
+      "preview_height": 720,
+      "preview_source": "codex-generated",
+      "preview_width": 480,
+      "public_id": "comic-hk-color-action",
+      "query_label": "漫畫風格：港式彩色動作漫",
+      "suitable_for": [
+        "動作短片",
+        "遊戲角色介紹"
+      ]
+    },
+    {
+      "caption": "AI 生成示意圖",
+      "kind": "comic",
+      "name": "少女漫畫",
+      "one_liner": "幼線大眼、花朵與閃光背景、柔和粉彩，分格自由重疊，擅長細膩情緒。",
+      "preview": "/assets/templates/comic-shoujo-sparkle.jpg",
+      "preview_alt": "少女漫畫風格示意圖（AI 生成示意圖）",
+      "preview_height": 720,
+      "preview_source": "codex-generated",
+      "preview_width": 480,
+      "public_id": "comic-shoujo-sparkle",
+      "query_label": "漫畫風格：少女漫畫",
+      "suitable_for": [
+        "戀愛／浪漫故事",
+        "美妝、生活品牌"
+      ]
+    },
+    {
+      "caption": null,
+      "kind": "video",
+      "name": "品牌故事片",
+      "one_liner": "一分鐘講清楚你是誰、做甚麼、為何選你；另可剪短版片頭。",
+      "preview": null,
+      "preview_alt": null,
+      "preview_height": null,
+      "preview_source": null,
+      "preview_width": null,
+      "public_id": "video-brand-film",
+      "query_label": "短片模版：品牌故事片",
+      "suitable_for": [
+        "新開業或轉型的小店",
+        "官網首頁和社交專頁置頂"
+      ]
+    },
+    {
+      "caption": null,
+      "kind": "video",
+      "name": "漫畫宣傳短片",
+      "one_liner": "用一款漫畫風格做產品宣傳短片，直向畫面，配粵語旁白。",
+      "preview": null,
+      "preview_alt": null,
+      "preview_height": null,
+      "preview_source": null,
+      "preview_width": null,
+      "public_id": "video-comic-promo",
+      "query_label": "短片模版：漫畫宣傳短片",
+      "suitable_for": [
+        "食品／餐飲新品推廣",
+        "社交平台直向短片"
+      ]
+    },
+    {
+      "caption": null,
+      "kind": "video",
+      "name": "漫畫音樂 MV",
+      "one_liner": "把一首歌改編成直向漫畫 MV，按段落轉換分格和風格；歌曲版權須由客戶持有。",
+      "preview": null,
+      "preview_alt": null,
+      "preview_height": null,
+      "preview_source": null,
+      "preview_width": null,
+      "public_id": "video-comic-mv",
+      "query_label": "短片模版：漫畫音樂 MV",
+      "suitable_for": [
+        "歌手、樂隊、活動主題曲",
+        "品牌主題歌"
+      ]
+    },
+    {
+      "caption": null,
+      "kind": "video",
+      "name": "解說動畫",
+      "one_liner": "用動態圖形配旁白，簡短講明一個流程或概念。",
+      "preview": null,
+      "preview_alt": null,
+      "preview_height": null,
+      "preview_source": null,
+      "preview_width": null,
+      "public_id": "video-explainer",
+      "query_label": "短片模版：解說動畫",
+      "suitable_for": [
+        "產品／服務使用教學",
+        "員工培訓、科普"
+      ]
+    }
+  ],
+  "revision": 1,
+  "schema": "smartrealm.templates/v1",
+  "updated": "2026-12-09"
+}

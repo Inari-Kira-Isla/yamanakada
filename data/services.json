@@ -1,0 +1,351 @@
+{
+  "schema": "smartrealm.services/v1",
+  "_note": "服務頁人手正本。改完跑 python3 tools/build_landing_pages.py 重新生成 services/ 同 sitemap.xml／llms.txt 嘅 LANDING 區塊。price 為 null＝未定價，唔好寫 0。",
+  "updated": "2026-12-08",
+  "currency": "MOP",
+  "pricing_mode": "quote",
+  "contact": {
+    "email": "cloudpipemo@gmail.com",
+    "subject_general": "查詢服務｜靈動智境",
+    "subject_service": "查詢：{name}｜靈動智境"
+  },
+  "overview": {
+    "title": "服務｜AEO／SEO／GEO、品牌網站、短片宣傳、平台設計｜靈動智境",
+    "description": "靈動智境五項服務：AEO／SEO／GEO 優化設計規劃、品牌網站設計、短片宣傳、平台設計和教學文章網站。每項列明交付物、流程和適合對象。",
+    "h1": "服務",
+    "lead": "由被找到開始，到被看懂、被記住。五項服務可以單做，亦可以由頭做到尾。",
+    "bubble": "想先由邊一格開始？",
+    "chain_title": "由被搜到，到被記住",
+    "chain_lead": "四項主要服務按次序串成一條線，每一格都可以單獨做。",
+    "chain": [
+      {"service": "aeo-seo-geo", "title": "被搜到", "detail": "AEO／SEO／GEO 規劃：讓搜尋引擎和 AI 助手讀得懂你的網站。"},
+      {"service": "brand-website", "title": "被看懂", "detail": "品牌網站：用一個手機優先的網站講清楚你做甚麼。"},
+      {"service": "short-video", "title": "被記住", "detail": "短片宣傳：用品牌片、漫畫片或動畫留下印象。"},
+      {"service": "platform-design", "title": "被使用", "detail": "平台設計：把資料和流程整理成可以每天用的工具。"}
+    ],
+    "list_title": "五項服務",
+    "list_lead": "每格列出主要交付物，按「了解詳情」看完整流程和常見問題。",
+    "process_title": "如何開始",
+    "process_lead": "每個項目都按以下五步進行，範圍和交付物在報價時寫清楚。"
+  },
+  "services": [
+    {
+      "slug": "aeo-seo-geo",
+      "order": 1,
+      "name": "AEO／SEO／GEO 優化設計規劃",
+      "nav_name": "AEO／SEO／GEO",
+      "sfx": "搜",
+      "panel": "tone",
+      "title": "AEO／SEO／GEO 優化設計規劃｜服務｜靈動智境",
+      "description": "協助網站被搜尋引擎和 AI 助手讀懂、引用：檢查 robots、網站地圖、canonical、結構化資料和 llms.txt，按影響排序修正，再規劃常見問題內容。",
+      "service_type": "Search engine, answer engine and generative engine optimisation",
+      "short": "讓搜尋引擎和 AI 助手讀得懂、找得到、引用得到你的網站。",
+      "summary": [
+        "AEO（Answer Engine Optimisation，答案引擎優化）是令網站內容可以被直接用來回答問題；SEO（Search Engine Optimisation，搜尋引擎優化）針對搜尋結果的排列；GEO（Generative Engine Optimisation，生成式引擎優化）針對生成式 AI 助手在回答中引用你的網站。",
+        "這項服務先檢查網站讓這三類系統讀取的基本設定，按影響大小排出修正次序並實作，再規劃能直接回答客人常見問題的內容。"
+      ],
+      "what": [
+        "檢查 robots.txt、網站地圖、canonical、結構化資料（JSON-LD）和 llms.txt 等基本設定。",
+        "按影響大小排出修正次序，先處理最影響讀取的問題。",
+        "規劃能直接回答客人常見問題的內容和 FAQ。"
+      ],
+      "deliverables": [
+        "現況檢查報告",
+        "修正清單（按影響排序）",
+        "結構化資料實作",
+        "llms.txt 與網站地圖整理",
+        "FAQ 內容規劃"
+      ],
+      "tags": ["JSON-LD", "llms.txt", "sitemap.xml"],
+      "steps": [
+        {"title": "現況檢查", "detail": "逐項檢查網站的讀取設定和現有內容。"},
+        {"title": "修正建議", "detail": "列出修正清單，按影響大小排次序。"},
+        {"title": "實作", "detail": "補上結構化資料、整理網站地圖和 llms.txt。"},
+        {"title": "複查", "detail": "修正後再檢查一次，確認設定生效。"}
+      ],
+      "for_whom": [
+        "已有網站，但在搜尋結果和 AI 助手的回答中很少被提及。",
+        "準備改版，想一併把讀取基本功做好。",
+        "內容多但分散，想整理成容易被引用的結構。"
+      ],
+      "faq": [
+        {"q": "AEO、SEO、GEO 有甚麼分別？", "a": "SEO 針對搜尋結果的排列；AEO 針對直接回答問題；GEO 針對生成式 AI 助手的引用。三者都要求網站內容清楚、結構完整。"},
+        {"q": "做完多久見效？", "a": "取決於搜尋引擎和 AI 服務重新讀取網站的時間。我們不承諾排名或引用次數。"},
+        {"q": "可以先看你們的做法嗎？", "a": "可以。本站官網的改造過程已整理成實錄，見本頁「相關教學」。"}
+      ],
+      "related_tutorials": ["/tutorials/geo-site-upgrade/"],
+      "template_kinds": [],
+      "tiers": [
+        {"id": "starter", "name": "入門", "includes": ["現況檢查報告", "修正清單"], "price": null, "unit": "每次", "price_note": null},
+        {"id": "standard", "name": "標準", "includes": ["入門全部內容", "實作修正（結構化資料、llms.txt、網站地圖、FAQ）"], "price": null, "unit": "每次", "price_note": null},
+        {"id": "full", "name": "全方位", "includes": ["標準全部內容", "內容規劃（主題清單）", "複查一次"], "price": null, "unit": "每次", "price_note": null}
+      ]
+    },
+    {
+      "slug": "brand-website",
+      "order": 2,
+      "name": "品牌網站設計",
+      "nav_name": "品牌網站",
+      "sfx": "站",
+      "panel": "plain",
+      "title": "品牌網站設計｜服務｜靈動智境",
+      "description": "用網站風格卡選定視覺方向，製作手機優先、載入快、搜尋友善的品牌網站；內建結構化資料和 AEO 基本設定，交付時交接帳號和文件。",
+      "service_type": "Brand website design and development",
+      "short": "用風格卡選定視覺方向，做出手機優先、載入快、搜尋友善的品牌網站。",
+      "summary": [
+        "品牌網站設計是為店舖或公司建立一個清楚介紹服務的網站。",
+        "我們先用網站風格卡和你一起選定視覺方向，再整理內容、設計和製作。網站以手機優先，並內建結構化資料等搜尋與 AI 讀取的基本設定。"
+      ],
+      "what": [
+        "用網站風格卡比較不同視覺方向，選定後按卡上的規則設計。",
+        "手機優先排版，控制圖片和字體大小，減少載入時間。",
+        "內建 canonical、網站地圖和結構化資料等基本設定。"
+      ],
+      "deliverables": [
+        "網站風格方向（風格卡）",
+        "頁面設計與製作",
+        "上線設定",
+        "基本 SEO／AEO 設定"
+      ],
+      "tags": ["風格卡", "手機優先", "結構化資料"],
+      "steps": [
+        {"title": "選風格", "detail": "用風格卡比較方向，選定一款。"},
+        {"title": "整理內容", "detail": "整理服務、相片和查詢方式。"},
+        {"title": "設計製作", "detail": "按風格規則設計並製作頁面。"},
+        {"title": "審閱", "detail": "你看過後提出修改，按範圍調整。"},
+        {"title": "上線", "detail": "完成上線設定，交接帳號和文件。"}
+      ],
+      "for_whom": [
+        "新開業，需要一個介紹服務的網站。",
+        "舊網站在手機上難用，需要翻新。",
+        "想用一個網站清楚講明服務和查詢方式。"
+      ],
+      "faq": [
+        {"q": "網站放在哪裏？", "a": "按需要建議主機，交付時交接帳號和相關文件。"},
+        {"q": "內容要自己準備嗎？", "a": "店舖資料、相片和服務內容由你提供；我們負責整理結構和排版，需要時可以一起補寫文案。"},
+        {"q": "可以先看風格再決定嗎？", "a": "可以。開始製作前會先用風格卡確認方向，確認後才進入設計。"}
+      ],
+      "related_tutorials": [],
+      "template_kinds": ["site"],
+      "tiers": [
+        {"id": "starter", "name": "入門", "includes": ["單頁品牌網站"], "price": null, "unit": "每個網站", "price_note": null},
+        {"id": "standard", "name": "標準", "includes": ["多頁品牌網站（頁數按需求確認）"], "price": null, "unit": "每個網站", "price_note": null},
+        {"id": "full", "name": "全方位", "includes": ["多頁品牌網站", "風格卡客製", "AEO／SEO／GEO 標準套餐"], "price": null, "unit": "每個網站", "price_note": null}
+      ]
+    },
+    {
+      "slug": "short-video",
+      "order": 3,
+      "name": "短片宣傳",
+      "nav_name": "短片宣傳",
+      "sfx": "片",
+      "panel": "cobalt",
+      "title": "短片宣傳：品牌片、漫畫片、漫畫 MV、解說動畫｜服務｜靈動智境",
+      "description": "品牌片、漫畫宣傳片、漫畫 MV 和解說動畫：由主題、腳本、分鏡、AI 輔助生圖到剪接和粵語旁白，按發佈平台輸出直向或橫向版本。",
+      "service_type": "Promotional video production",
+      "short": "品牌片、漫畫宣傳片、漫畫 MV、解說動畫：由腳本、分鏡、AI 生圖到剪接配音。",
+      "summary": [
+        "短片宣傳服務按你的推廣目的製作短片，分為品牌片、漫畫宣傳片、漫畫 MV 和解說動畫四類。",
+        "製作由定主題和寫腳本開始，經分鏡、AI 輔助生圖、剪接到粵語旁白，並按發佈平台輸出直向或橫向版本。"
+      ],
+      "what_title": "四類短片",
+      "what": [
+        "品牌片：用一條故事線介紹品牌是誰、做甚麼。",
+        "漫畫宣傳片：以漫畫分格畫面介紹產品或店舖。",
+        "漫畫 MV：把一首歌改編成漫畫畫面的音樂短片。",
+        "解說動畫：把流程、原理或操作步驟畫成動畫講解。"
+      ],
+      "deliverables": [
+        "腳本與分鏡",
+        "成片（長度和比例按需求確認）",
+        "平台版本",
+        "封面圖"
+      ],
+      "tags": ["腳本", "分鏡", "AI 生圖", "剪接", "配音"],
+      "steps": [
+        {"title": "定主題", "detail": "確定短片要講甚麼、給誰看。"},
+        {"title": "腳本分鏡", "detail": "寫腳本，畫分鏡定好每個畫面。"},
+        {"title": "試片", "detail": "先做一小段，確認畫風和節奏。"},
+        {"title": "製作", "detail": "生圖、剪接、配音和字幕。"},
+        {"title": "審閱", "detail": "你看過後提出修改，按範圍調整。"},
+        {"title": "交付", "detail": "交付成片、平台版本和封面圖。"}
+      ],
+      "for_whom": [
+        "需要社交平台內容的店舖和品牌。",
+        "推廣新產品或新服務。",
+        "需要教學或培訓短片的機構。"
+      ],
+      "faq": [
+        {"q": "片中的畫面是 AI 生成的嗎？", "a": "是。影像由 AI 輔助生成，片尾會註明，人物為虛構；如要使用真人或品牌素材，需由你提供授權。"},
+        {"q": "音樂怎樣處理？", "a": "使用有授權或自製的配樂。"},
+        {"q": "可以出不同平台的版本嗎？", "a": "可以。按各平台的規格和規則，分別輸出直向或橫向版本。"}
+      ],
+      "media": {
+        "video": "/assets/landing/media/comic-plane.mp4",
+        "poster": "/assets/landing/media/comic-plane.jpg",
+        "width": 600,
+        "height": 1066,
+        "label": "靈動智境漫畫宣傳片片段：藍色紙飛機掠過小店街",
+        "tag": "漫畫宣傳片片段 · AI 輔助生成"
+      },
+      "related_tutorials": [
+        "/tutorials/ai-brand-film/",
+        "/tutorials/macao-cartoon-5-steps/",
+        "/tutorials/uni-reel-21-versions/",
+        "/tutorials/gulang-yuki-delivery/"
+      ],
+      "template_kinds": ["comic", "video"],
+      "tiers": [
+        {"id": "starter", "name": "入門", "includes": ["短片一條（長度按需求確認）"], "price": null, "unit": "每條", "price_note": null},
+        {"id": "standard", "name": "標準", "includes": ["品牌片或漫畫宣傳片一條", "平台版本"], "price": null, "unit": "每條", "price_note": null},
+        {"id": "full", "name": "全方位", "includes": ["系列短片或漫畫 MV"], "price": null, "unit": "每個項目", "price_note": null}
+      ]
+    },
+    {
+      "slug": "platform-design",
+      "order": 4,
+      "name": "平台設計",
+      "nav_name": "平台設計",
+      "sfx": "台",
+      "panel": "plain",
+      "title": "平台設計：資料目錄、內容平台、內部管理工具｜服務｜靈動智境",
+      "description": "資料目錄、內容平台和內部管理工具的設計與開發：由需求訪談、資料結構、介面原型、開發、測試到上線，交付可用版本和交接文件。",
+      "service_type": "Web platform and internal tool design",
+      "short": "資料目錄、內容平台、內部管理工具：由資料結構、介面到上線。",
+      "summary": [
+        "平台設計是為需要整理大量資料或多人協作的機構，建立網上平台或內部工具。",
+        "我們由需求訪談開始，定好資料結構，再製作介面原型、開發可用版本，測試後上線並交接文件。"
+      ],
+      "what": [
+        "設計資料結構，令資料容易查找和更新。",
+        "製作管理介面和審批流程。",
+        "按需要建立對外公開的資料頁。"
+      ],
+      "deliverables": [
+        "需求與資料結構文件",
+        "介面原型",
+        "可用版本",
+        "部署與交接文件"
+      ],
+      "tags": ["資料結構", "管理介面", "審批流程"],
+      "steps": [
+        {"title": "需求訪談", "detail": "了解要管理的資料和使用的人。"},
+        {"title": "資料結構", "detail": "定好資料欄位和彼此的關係。"},
+        {"title": "原型", "detail": "先做可以點擊的介面原型。"},
+        {"title": "開發", "detail": "按原型開發可用版本。"},
+        {"title": "測試", "detail": "用真實情境逐項測試。"},
+        {"title": "上線", "detail": "部署上線，交接帳號和文件。"}
+      ],
+      "for_whom": [
+        "有大量資料需要整理成目錄的機構。",
+        "需要多人協作或審批流程的團隊。",
+        "想把試算表管理改成網上工具的店舖。"
+      ],
+      "faq": [
+        {"q": "一定要一次做完整個平台嗎？", "a": "不一定。可以先做需求與資料結構規劃和原型，確認方向後再開發。"},
+        {"q": "上線後由誰維護？", "a": "交付時會交接帳號和文件；如需要持續維護，可以在報價時一併商討。"}
+      ],
+      "related_tutorials": [],
+      "template_kinds": [],
+      "tiers": [
+        {"id": "starter", "name": "入門", "includes": ["需求與資料結構規劃", "介面原型"], "price": null, "unit": "每個項目", "price_note": null},
+        {"id": "standard", "name": "標準", "includes": ["可用版本（核心功能）"], "price": null, "unit": "每個項目", "price_note": null},
+        {"id": "full", "name": "全方位", "includes": ["完整版本", "管理介面", "交接文件"], "price": null, "unit": "每個項目", "price_note": null}
+      ]
+    },
+    {
+      "slug": "content-site",
+      "order": 5,
+      "name": "教學文章網站",
+      "nav_name": "教學文章網站",
+      "sfx": "教",
+      "panel": "plain",
+      "title": "教學文章網站｜服務｜靈動智境",
+      "description": "建立分類清楚、搜尋友善的教學或知識網站：分類結構、文章模板、RSS、網站地圖和結構化資料，連同發佈流程文件；本站教學區就是例子。",
+      "service_type": "Tutorial and knowledge website development",
+      "short": "建立分類清楚、搜尋友善的教學或知識網站，連同文章模板和發佈流程。",
+      "summary": [
+        "教學文章網站是讓機構或專業人士以文章分享知識的網站。",
+        "我們規劃分類結構、文章模板和發佈流程，並設定 RSS、網站地圖和結構化資料。本站的教學區就是用這個方法建立的例子。"
+      ],
+      "what": [
+        "規劃分類結構，令讀者和搜尋引擎都容易找到文章。",
+        "製作文章模板，每篇文章都帶結構化資料。",
+        "設定 RSS 和網站地圖，並整理新文章的發佈步驟。"
+      ],
+      "deliverables": [
+        "網站架構與分類",
+        "文章模板",
+        "首批文章（篇數按需求確認）",
+        "發佈流程文件"
+      ],
+      "tags": ["文章模板", "RSS", "分類頁"],
+      "steps": [
+        {"title": "定分類", "detail": "按讀者需要定好文章分類。"},
+        {"title": "模板", "detail": "製作文章和分類頁模板。"},
+        {"title": "首批文章", "detail": "整理或撰寫首批文章。"},
+        {"title": "上線", "detail": "上線並設定 RSS 和網站地圖。"},
+        {"title": "持續更新", "detail": "按發佈流程加入新文章。"}
+      ],
+      "for_whom": [
+        "想建立知識品牌的專業人士。",
+        "培訓機構和顧問。",
+        "有大量教學內容想整理上網的團隊。"
+      ],
+      "faq": [
+        {"q": "文章由誰撰寫？", "a": "可以由你提供內容，我們整理和排版；亦可以按題目一起撰寫，篇數在報價時確認。"},
+        {"q": "有現成例子可以看嗎？", "a": "有。本站的教學區就是例子，見本頁「相關教學」。"}
+      ],
+      "related_tutorials": ["/tutorials/"],
+      "template_kinds": [],
+      "tiers": [
+        {"id": "starter", "name": "入門", "includes": ["架站", "分類結構", "文章模板"], "price": null, "unit": "每個網站", "price_note": null},
+        {"id": "standard", "name": "標準", "includes": ["入門全部內容", "首批文章"], "price": null, "unit": "每個網站", "price_note": null},
+        {"id": "full", "name": "全方位", "includes": ["標準全部內容", "持續更新（按月）"], "price": null, "unit": "每月", "price_note": null}
+      ]
+    }
+  ],
+  "addons": [
+    {"id": "extra-language", "name": "額外語言版本", "desc": "網站或短片多加一個語言版本。", "price": null, "unit": "每個語言"},
+    {"id": "extra-ratio", "name": "額外短片比例版本", "desc": "同一條短片另出一個畫面比例。", "price": null, "unit": "每個比例"},
+    {"id": "cantonese-voice", "name": "粵語旁白", "desc": "為短片加入粵語旁白。", "price": null, "unit": "每條"},
+    {"id": "extra-style-card", "name": "套用另一張網站風格卡", "desc": "改用另一款風格卡重新設計。", "price": null, "unit": "每次"},
+    {"id": "extra-revision", "name": "額外修改一輪", "desc": "超出套餐修改次數時加購。", "price": null, "unit": "每輪"},
+    {"id": "cover-design", "name": "封面／海報設計", "desc": "短片封面或宣傳海報。", "price": null, "unit": "每張"},
+    {"id": "page-schema", "name": "每頁結構化資料補充", "desc": "為指定頁面補上結構化資料。", "price": null, "unit": "每頁"},
+    {"id": "monthly-care", "name": "每月維護", "desc": "網站內容更新和基本檢查。", "price": null, "unit": "每月"}
+  ],
+  "process": [
+    {"title": "查詢", "detail": "寫電郵告訴我們你想做的項目。"},
+    {"title": "了解需求", "detail": "了解目標、內容和時間。"},
+    {"title": "報價與確認範圍", "detail": "列明交付物和修改次數。"},
+    {"title": "製作與審閱", "detail": "按階段給你看並收集意見。"},
+    {"title": "交付", "detail": "交付成品和相關文件。"}
+  ],
+  "payment": {"methods_todo": true, "note": "暫以人手收款，詳情於報價時提供。"},
+  "pricing": {
+    "_note": "收費頁 /pricing/ 文案。價錢唔寫喺呢度，寫喺各服務 tiers／addons 嘅 price；pricing_mode=quote 時每格顯示 quote_label。",
+    "title": "收費方案｜靈動智境",
+    "description": "五項服務的套餐框架和單項加購，價錢按項目範圍報價；附付款方式、合作流程和常見問題。",
+    "h1": "收費方案",
+    "lead": "以下是套餐框架，實際價錢按項目範圍確認後報價。",
+    "todo_notice": "價錢整理中。",
+    "bubble": "價錢點計？睇範圍。",
+    "quote_label": "按需求報價",
+    "todo_label": "待定",
+    "tier_lead": "入門、標準、全方位三級，內容可按需要調整，報價時列明。",
+    "addons_title": "單項加購",
+    "addons_lead": "可以加在任何套餐之上，按需要選擇。",
+    "payment_title": "付款方式",
+    "payment_lines": ["暫以人手收款，確認報價後提供付款方式。", "暫不設網上付款。"],
+    "process_title": "合作流程",
+    "process_lead": "每個項目都按以下五步進行，範圍和交付物在報價時寫清楚。",
+    "faq": [
+      {"q": "為甚麼沒有直接標價？", "a": "每個項目的內容、數量和時間都不同。我們先了解需求，列明交付物和修改次數，再按範圍報價。"},
+      {"q": "套餐內容可以調整嗎？", "a": "可以。這裡列出的是套餐框架，實際內容按你的需要增減，並在報價時寫清楚。"},
+      {"q": "修改有多少輪？", "a": "修改次數會在報價時按套餐列明；超出的可以加購「額外修改一輪」。"},
+      {"q": "如何付款？", "a": "目前以人手收款，確認報價後提供付款方式；暫不設網上付款。"},
+      {"q": "甚麼時候開工？", "a": "確認報價和範圍後再安排開工時間。不同項目所需時間不同，我們不預先承諾天數。"}
+    ]
+  }
+}
