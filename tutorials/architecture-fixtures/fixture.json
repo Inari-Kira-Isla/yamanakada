@@ -1,0 +1,111 @@
+{
+  "schema": "smartrealm-architecture-learning-synthetic/1",
+  "title": "霧岬展亭",
+  "fictional": true,
+  "rights": "Original synthetic teaching exercise, no real building or third-party material",
+  "sources": [
+    {
+      "id": "S01",
+      "version": "v1",
+      "kind": "synthetic orthographic plan",
+      "unit": "mm",
+      "width": 6000,
+      "depth": 4000,
+      "door_width": 1500,
+      "door_height": null
+    },
+    {
+      "id": "S02",
+      "version": "v1",
+      "kind": "synthetic elevation",
+      "unit": "mm",
+      "eave_height": 3000,
+      "roof_rise": null
+    },
+    {
+      "id": "S03",
+      "version": "v1",
+      "kind": "synthetic perspective",
+      "scale": null,
+      "roof_claim": "about 1m conceptual sketch, unknown"
+    },
+    {
+      "id": "S04",
+      "version": "v0",
+      "kind": "synthetic old sketch",
+      "unit": "mm",
+      "width": 6200,
+      "status": "conflict HOLD"
+    }
+  ],
+  "expected": {
+    "units": "m",
+    "width": 6,
+    "depth": 4,
+    "eave_height": 3,
+    "door_width": 1.5,
+    "door_height": null,
+    "roof_rise": null,
+    "control_points": [
+      [
+        -3,
+        -2,
+        0
+      ],
+      [
+        3,
+        -2,
+        0
+      ],
+      [
+        -3,
+        2,
+        0
+      ]
+    ]
+  },
+  "edl": {
+    "fps": 24,
+    "total_frames": 288,
+    "silent": true,
+    "segments": [
+      {
+        "start": 0,
+        "end_exclusive": 96,
+        "source": [
+          "S01-v1"
+        ],
+        "model_revision": "r1",
+        "effect": "ED001",
+        "local_cut_frame": 48
+      },
+      {
+        "start": 96,
+        "end_exclusive": 192,
+        "source": [
+          "S02-v1"
+        ],
+        "model_revision": "r1",
+        "effect": "ED003",
+        "radius_px": 45
+      },
+      {
+        "start": 192,
+        "end_exclusive": 288,
+        "source": [
+          "S03-v1",
+          "S04-v0"
+        ],
+        "model_revision": "r1",
+        "effect": [
+          "ED004",
+          "ED010"
+        ],
+        "skew_px": 40,
+        "plate_opacity_pct": 80,
+        "status": "unknown, conflict HOLD"
+      }
+    ]
+  },
+  "status": "synthetic teaching data only, no rendered film or deployed page"
+}

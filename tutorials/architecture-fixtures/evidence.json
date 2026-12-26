@@ -1,0 +1,32 @@
+{
+  "schema": "synthetic-evidence/1",
+  "fictional": true,
+  "model_revision": "r1",
+  "status": "預演／未渲染",
+  "claims": [
+    {
+      "id": "SIM-01",
+      "source_id": "S01-v1",
+      "body": "6×4m",
+      "status": "給定尺寸"
+    },
+    {
+      "id": "SIM-02",
+      "source_id": "S02-v1",
+      "body": "檐高3m",
+      "status": "給定尺寸"
+    },
+    {
+      "id": "SIM-03",
+      "source_id": "S03-v1",
+      "body": "坡高未知",
+      "status": "未知"
+    },
+    {
+      "id": "SIM-04",
+      "source_id": "S04-v0",
+      "body": "6.2m衝突",
+      "status": "HOLD"
+    }
+  ]
+}

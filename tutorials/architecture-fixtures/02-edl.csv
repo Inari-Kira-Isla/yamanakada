@@ -1,0 +1,4 @@
+start,end_exclusive,source_id,version,model_revision,effect,status
+0,96,S01,v1,r1,ED001,given
+96,192,S02,v1,r1,ED003,given
+192,288,S03+S04,v1+v0,r1,ED004+ED010,unknown/conflict HOLD

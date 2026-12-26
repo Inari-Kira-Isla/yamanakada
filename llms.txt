@@ -42,5 +42,8 @@ https://smartrealm.vercel.app/tutorials/gulang-yuki-delivery/
 https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/
 https://smartrealm.vercel.app/tutorials/motion-shader-interaction-qa/
 https://smartrealm.vercel.app/tutorials/heritage-evidence-reconstruction-labels/
+https://smartrealm.vercel.app/tutorials/architecture-orthographic-white-model/
+https://smartrealm.vercel.app/tutorials/architecture-12-second-edl/
+https://smartrealm.vercel.app/tutorials/architecture-evidence-case-page/
 https://smartrealm.vercel.app/tutorials/learning-route-release-regression/
 https://smartrealm.vercel.app/tutorials/code/
