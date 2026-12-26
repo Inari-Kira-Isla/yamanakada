@@ -1370,6 +1370,45 @@
           ]
         }
       ]
+    },
+    {
+      "id": "review",
+      "name": "剪片證據實戰｜來源與時間戳",
+      "audience": "短片剪輯、審片及工具開發人員",
+      "path": [
+        {
+          "id": "SR-REVIEW-PTS-01",
+          "level": "professional",
+          "title": "剪片驗收進階｜兩個 undefined 不是同素材：同源時間與 PTS",
+          "time": "建議 45 分鐘",
+          "requires": [
+            "SR-ARCH-L02"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/video-review-source-pts-evidence/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/architecture-12-second-edl/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "新虛構紅紙與藍紙時間表：執行六例，手算2000ms與7000ms兩個時刻，記錄來源刻度、身份、版本及候選狀態；用Node測試確認反例。",
+          "checks": [
+            "來源缺失，即使兩個 undefined 相等亦標HOLD",
+            "重疊或無效/空時間不得假同源",
+            "兩組時間換算正確且ID、版本及來源刻度一致才候選對齊",
+            "最終真正播放器和實際PTS沒有證據就標待驗"
+          ],
+          "deliverable": "六例結果表、手算時間對照、缺失PTS狀態及播放器後續驗收清單。",
+          "objectives": [
+            "拒絕缺失/重疊來源冒充同素材",
+            "區分剪輯時碼與畫格PTS",
+            "建立同來源版本及解碼證據的驗收門檻"
+          ]
+        }
+      ]
     }
   ]
 }
