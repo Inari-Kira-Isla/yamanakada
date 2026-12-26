@@ -52,5 +52,6 @@ https://smartrealm.vercel.app/tutorials/canvas-interaction-parameters/
 https://smartrealm.vercel.app/tutorials/webgl-material-fallback-proof/
 https://smartrealm.vercel.app/tutorials/stable-template-id-rating-version/
 https://smartrealm.vercel.app/tutorials/video-review-source-pts-evidence/
+https://smartrealm.vercel.app/tutorials/manifest-chunks-atomic-release/
 https://smartrealm.vercel.app/tutorials/learning-route-release-regression/
 https://smartrealm.vercel.app/tutorials/code/

@@ -121,6 +121,11 @@
       "description": "用 AI 幫手寫程式、做網站同自動化工具，由零開始。",
       "tutorials": [
         {
+          "title": "資料更新實戰｜分段雜湊、清單驗收與一次切換版本",
+          "url": "/tutorials/manifest-chunks-atomic-release/",
+          "date": "2026-12-26"
+        },
+        {
           "title": "Canvas 互動入門：用拖曳和滑桿改變真實參數",
           "url": "/tutorials/canvas-interaction-parameters/",
           "date": "2026-12-26"

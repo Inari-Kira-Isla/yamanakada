@@ -1409,6 +1409,39 @@
           ]
         }
       ]
+    },
+    {
+      "id": "chunk",
+      "name": "可驗證資料更新",
+      "audience": "網頁及資料工程初中階",
+      "path": [
+        {
+          "id": "SR-CHUNK-01",
+          "level": "intermediate",
+          "title": "資料更新實戰｜分段雜湊、清單驗收與一次切換版本",
+          "time": "建議30分鐘",
+          "requires": [],
+          "study": [
+            {
+              "url": "/tutorials/manifest-chunks-atomic-release/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "逐一選六種虛構案例，記下每次狀態與active版本。下載兩個模組並執行Node測試；另設想真正並行修改與故障何時應停止。",
+          "checks": [
+            "正確三段數量、順序、UTF-8字節和SHA-256一致才切換v2",
+            "錯序、截斷、不同內容或索引不一致皆HOLD",
+            "模擬切換前故障時舊版v1完全保留",
+            "清楚分辨完整性、可信來源及實際持久原子交易"
+          ],
+          "deliverable": "六例狀態／active版本回讀表與真持久交易驗收待辦",
+          "objectives": [
+            "分辨字節及雜湊",
+            "完整校驗後才切換",
+            "故障時保留舊版"
+          ]
+        }
+      ]
     }
   ]
 }
