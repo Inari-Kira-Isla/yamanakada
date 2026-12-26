@@ -20,6 +20,39 @@
           "canonical_status": "same-origin visible route"
         },
         {
+          "title": "官網分級學習：固定課程編號、前置條件與改版回歸",
+          "href": "/tutorials/learning-route-release-regression/",
+          "description": "用獨立原創資料示範分級課程、固定 ID、前置條件、自查保存及站內原網址回歸，確保學習網站可持續更新。",
+          "kind": "原創實戰教學",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/tutorials/learning-route-release-regression/",
+          "canonical_status": "same-origin visible route"
+        },
+        {
+          "title": "建築影像製作：史料核查、復原標註與公開權利",
+          "href": "/tutorials/heritage-evidence-reconstruction-labels/",
+          "description": "用完全虛構拱門練習來源矩陣、已核／推測／未知標註、權利與發布門檻，避免把歷史復原當成紀實。",
+          "kind": "原創實戰教學",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/tutorials/heritage-evidence-reconstruction-labels/",
+          "canonical_status": "same-origin visible route"
+        },
+        {
+          "title": "WebGL 動態模板：從真實波紋到手機互動驗收",
+          "href": "/tutorials/motion-shader-interaction-qa/",
+          "description": "用獨立原創 WebGL 波紋示範拖曳、滑桿、暫停及裝置驗收，從 shader 到可重現測試，不以假互動或截圖當成功。",
+          "kind": "原創實戰教學",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/tutorials/motion-shader-interaction-qa/",
+          "canonical_status": "same-origin visible route"
+        },
+        {
           "title": "澳門卡通製作過程",
           "href": "/tutorials/macao-cartoon-5-steps/",
           "description": "街景動畫題材的腳本、分鏡、角色一致及製作步驟。",

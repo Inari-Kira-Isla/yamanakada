@@ -11,6 +11,11 @@
       "description": "用 AI 一個人做短片：拆參考、鎖角色、生成、剪接、後期，一步步跟住做。",
       "tutorials": [
         {
+          "title": "建築影像製作：史料核查、復原標註與公開權利",
+          "url": "/tutorials/heritage-evidence-reconstruction-labels/",
+          "date": "2026-12-26"
+        },
+        {
           "title": "以為佢表白，點知叫我送貨：17 秒誤會短片 4 個好睇位",
           "url": "/tutorials/gulang-yuki-delivery/",
           "date": "2026-11-21"
@@ -45,6 +50,11 @@
       "icon": "🤖",
       "description": "Claude、Codex 等 AI 工具嘅實用設定：唔使寫程式，每步有可複製提示詞。",
       "tutorials": [
+        {
+          "title": "官網分級學習：固定課程編號、前置條件與改版回歸",
+          "url": "/tutorials/learning-route-release-regression/",
+          "date": "2026-12-26"
+        },
         {
           "title": "官網 GEO 改造實錄：152 篇文章補結構化資料，下架 68 篇唔存在嘅內容",
           "url": "/tutorials/geo-site-upgrade/",
@@ -89,7 +99,13 @@
       "color_soft": "#EAF8EF",
       "icon": "💻",
       "description": "用 AI 幫手寫程式、做網站同自動化工具，由零開始。",
-      "tutorials": []
+      "tutorials": [
+        {
+          "title": "WebGL 動態模板：從真實波紋到手機互動驗收",
+          "url": "/tutorials/motion-shader-interaction-qa/",
+          "date": "2026-12-26"
+        }
+      ]
     }
   ]
 }
