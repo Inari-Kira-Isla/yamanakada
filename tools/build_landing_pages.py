@@ -1264,8 +1264,51 @@ def render_pricing(data: dict[str, Any], nav: dict[str, Any]) -> str:
 
 # ── 作品頁 ────────────────────────────────────────────────
 WORKS_TITLE: str = "作品｜靈動智境"
-WORKS_DESCRIPTION: str = ("靈動智境已完成和製作中的作品：AEO／SEO 規劃、品牌網站、短片、平台和教學網站，"
-                          "每件列明做法、相關服務和完成日期。")
+WORKS_DESCRIPTION: str = ("靈動智境公開原創互動概念示範、製作實錄及經審核可公開的作品；概念示範與客戶作品分開列示。")
+
+
+PUBLIC_DEMOS_JSON = ROOT / "data" / "public-template-demos.json"
+PUBLIC_DEMO_ROUTES = frozenset({"/templates/immersive-bookstore/", "/templates/editing-effects/"})
+# Only this exact public enquiry destination is authorised here. No parameters or private owner links.
+PUBLIC_ENQUIRY_URL = "https://smartrealm-client-enquiry.cdsj5boy.chatgpt.site/"
+
+
+def public_demo_data() -> dict[str, Any]:
+    """Separate concept registry: never count these as customer portfolio or existing template cards."""
+    d = load_json(PUBLIC_DEMOS_JSON)
+    assert d["schema"] == "smartrealm-public-template-demos/1"
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}",d["updated"])
+    urls = [x["url"] for x in d["demos"]]
+    assert len(urls) == len(set(urls)) and set(urls) == PUBLIC_DEMO_ROUTES
+    for x in d["demos"]:
+        assert x["url"] == "/templates/" + x["id"] + "/"
+        assert (ROOT / x["url"].strip("/") / "index.html").is_file()
+        for k in ("name","kind","description","scope","action","rights"):
+            assert isinstance(x[k], str) and x[k].strip()
+            assert not re.search(r"(?i)chatgpt\.site|/workspace/|/Users/|\bBNI\b|token\s*=|password\s*=",x[k])
+    return d
+
+
+def render_public_demo_section(demos: list[dict[str, Any]]) -> str:
+    cards = "\n".join(f'<article class="sr-public-demo"><span class="lp-label">{E(x["kind"])} · 原創概念</span><h3>{E(x["name"])}</h3><p>{E(x["description"])}</p><p class="sr-public-demo-scope">{E(x["scope"])}</p><a class="lp-btn" href="{E(x["url"])}">{E(x["action"])}</a><a class="sr-demo-enquiry" href="{PUBLIC_ENQUIRY_URL}">有興趣用此模板 · 網上查詢 →</a></article>' for x in demos)
+    return f"""<section class="lp-section lp-section--flush" aria-labelledby="concept-demos">
+  <div class="lp-container">
+    {render_chap("原創互動概念示範", "獨立可操作的公開模板。這兩個入口與已審核客戶作品、原有靜態風格卡數量分開。", "concept-demos")}
+    <div class="sr-public-demo-grid">{cards}</div>
+  </div>
+</section>"""
+
+
+def public_demo_schema(demos: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [{"@type":"WebPage","@id":SITE+x["url"]+"#webpage","name":x["name"],"url":SITE+x["url"],"description":x["description"]+" "+x["scope"]} for x in demos]
+
+
+def public_demo_sitemap(demo_data: dict[str, Any]) -> str:
+    rows = ["  <!-- PUBLIC-DEMO-SITEMAP-START -->"]
+    for x in demo_data["demos"]:
+        rows.append(f"  <url><loc>{E(SITE+x['url'])}</loc><lastmod>{E(demo_data['updated'])}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>")
+    rows.append("  <!-- PUBLIC-DEMO-SITEMAP-END -->")
+    return "\n".join(rows)+"\n"
 
 
 def category_label(cat: str, by_slug: dict[str, dict[str, Any]]) -> str:
@@ -1316,6 +1359,7 @@ def render_works_index(pf: dict[str, Any], data: dict[str, Any], nav: dict[str, 
     services = sorted(data["services"], key=lambda s: s["order"])
     by_slug = {s["slug"]: s for s in services}
     works = sorted_works(pf)
+    demos = public_demo_data()["demos"]
     url = f"{SITE}/works/"
     mail_general = E(mailto(contact, contact["subject_general"]))
     cat_tags = "".join(f'<li class="lp-files">{E(category_label(c, by_slug))}</li>' for c in WORK_CATEGORIES)
@@ -1347,15 +1391,15 @@ def render_works_index(pf: dict[str, Any], data: dict[str, Any], nav: dict[str, 
   </div>
 </section>"""
     else:
-        bubble = "逐件上架中。"
+        bubble = "看原創概念示範。"
         tut = "".join(f'<li><a href="{E(u)}">{E(page_title_of(u))}</a></li>' for u in WORKS_TUTORIALS)
         main_html = f"""<section class="lp-section" aria-labelledby="empty">
   <div class="lp-container">
     <div class="lp-page lp-wempty">
       <div class="lp-panel lp-panel--tone lp-wempty__main" data-lp-reveal>
         <span class="lp-wempty__no lp-label" aria-hidden="true">EP.00</span>
-        <h2 id="empty">作品整理中</h2>
-        <p>我們正逐件整理可公開的作品。想先了解做法，可以看製作實錄：</p>
+        <h2 id="empty">經授權公開的客戶作品整理中</h2>
+        <p>我們正逐件整理經確認公開權利的客戶作品。現有原創概念示範可直接操作；想了解做法，也可看製作實錄：</p>
         <ul class="lp-list">{tut}</ul>
         <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="{mail_general}">查詢服務</a><a class="lp-btn" href="/services/">看五項服務</a></div>
       </div>
@@ -1379,7 +1423,7 @@ def render_works_index(pf: dict[str, Any], data: dict[str, Any], nav: dict[str, 
       <div class="lp-panel lp-panel--ink lp-phero__title">
         {SPEED_LINES}
         <h1>作品</h1>
-        <p class="lp-phero__lead">AEO／SEO 規劃、品牌網站、短片、平台和教學網站：已完成和製作中的項目都放在這裏。</p>
+        <p class="lp-phero__lead">公開原創互動概念、製作實錄及經權利審核的作品分開列示。</p>
         <div class="lp-actions"><a class="lp-btn lp-btn--pri" href="{mail_general}">查詢服務</a><a class="lp-btn" href="/services/">看五項服務</a></div>
       </div>
       <div class="lp-panel lp-panel--tone lp-phero__side lp-phero__side--text">
@@ -1390,6 +1434,8 @@ def render_works_index(pf: dict[str, Any], data: dict[str, Any], nav: dict[str, 
     </div>
   </div>
 </section>
+
+{render_public_demo_section(demos)}
 
 {main_html}
 
@@ -1408,6 +1454,7 @@ def render_works_index(pf: dict[str, Any], data: dict[str, Any], nav: dict[str, 
             "description": WORKS_DESCRIPTION,
             "inLanguage": "zh-Hant",
             "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": f"{SITE}/"},
+            "hasPart": public_demo_schema(demos),
             "mainEntity": {
                 "@type": "ItemList",
                 "numberOfItems": len(works),
@@ -1430,7 +1477,7 @@ def render_works_index(pf: dict[str, Any], data: dict[str, Any], nav: dict[str, 
         breadcrumb_ld([("首頁", f"{SITE}/"), ("作品", url)]),
     ]
     meta = {"title": WORKS_TITLE, "description": WORKS_DESCRIPTION, "canonical": url}
-    if not works:
+    if not works and not demos:
         meta["robots"] = "noindex, follow"  # 空狀態唔畀搜尋引擎收錄；有第一件作品自動轉 index
     return page_document(meta, body, graph)
 
@@ -1544,8 +1591,8 @@ def render_work_detail(w: dict[str, Any], works: list[dict[str, Any]], data: dic
 # ── 模版庫（data/templates.json，schema smartrealm.templates/v1）──────────
 # 規則同私人 repo 嘅 index/export_templates.py 一致；呢度再驗一次（防禦第二層，fail-closed）
 TEMPLATES_SCHEMA: str = "smartrealm.templates/v1"
-TEMPLATES_TITLE: str = "模版庫｜網站風格、漫畫風格、短片模版｜靈動智境"
-TEMPLATES_DESCRIPTION: str = "揀一款風格開始：網站風格卡、漫畫風格卡同短片模版，每款附預覽同適合用途。"
+TEMPLATES_TITLE: str = "模版庫｜網站風格、漫畫、短片與互動概念示範｜靈動智境"
+TEMPLATES_DESCRIPTION: str = "瀏覽網站風格卡、漫畫風格卡、短片模版及獨立原創互動概念示範，選擇可操作入口或適合用途。"
 # 三類：顯示名、預覽來源、預覽尺寸、標註字眼、對應服務頁、分區導言
 TEMPLATE_KINDS: dict[str, dict[str, Any]] = {
     "site": {"label": "網站風格", "source": "own-demo", "size": (1200, 750), "caption": "示範內容為虛構",
@@ -1696,9 +1743,11 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
     url = f"{SITE}/templates/"
     mail_general = E(mailto(contact, contact["subject_general"]))
     items: list[dict[str, Any]] = tf["items"]
+    demos = public_demo_data()["demos"]
     counts = {k: sum(i["kind"] == k for i in items) for k in TEMPLATE_KINDS}
     jumps = "".join(f'<li class="lp-files"><a href="#{k}">{E(v["label"])}</a></li>'
                     for k, v in TEMPLATE_KINDS.items() if counts[k])
+    jumps += '<li class="lp-files"><a href="#concept-demos">原創互動概念示範</a></li>'
 
     sections: list[str] = []
     for k, spec in TEMPLATE_KINDS.items():
@@ -1753,6 +1802,8 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
   </div>
 </section>
 
+{render_public_demo_section(demos)}
+
 {(chr(10) + chr(10)).join(sections)}
 
 {render_cta(contact, contact["subject_general"], "揀好風格未？", "告訴我們你喜歡哪一款、想做網站還是短片，我們按範圍報價。", "查詢服務")}
@@ -1778,6 +1829,7 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
             "description": TEMPLATES_DESCRIPTION,
             "inLanguage": "zh-Hant",
             "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": f"{SITE}/"},
+            "hasPart": public_demo_schema(demos),
             "mainEntity": {
                 "@type": "ItemList",
                 "numberOfItems": len(items),
@@ -1788,7 +1840,7 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
         breadcrumb_ld([("首頁", f"{SITE}/"), ("模版庫", url)]),
     ]
     meta = {"title": TEMPLATES_TITLE, "description": TEMPLATES_DESCRIPTION, "canonical": url}
-    if not items:
+    if not items and not demos:
         meta["robots"] = "noindex, follow"
     return page_document(meta, body, graph)
 
@@ -1801,6 +1853,7 @@ HOME_MARKERS: dict[str, tuple[str, str]] = {
     "services": ("<!-- SERVICES-ENTRY-START -->", "<!-- SERVICES-ENTRY-END -->"),
     "works": ("<!-- WORKS-FEATURED-START -->", "<!-- WORKS-FEATURED-END -->"),
     "templates": ("<!-- TEMPLATES-ENTRY-START -->", "<!-- TEMPLATES-ENTRY-END -->"),
+    "public_demos": ("<!-- PUBLIC-IMMERSIVE-DEMO-START -->", "<!-- PUBLIC-IMMERSIVE-DEMO-END -->"),
 }
 HOME_INDENT: str = "    "  # marker 行縮排（喺 <div class="lp-container"> 入面）
 HOME_WORKS_MAX: int = 6  # 首頁精選作品最多幾件
@@ -1929,6 +1982,18 @@ def render_home_templates(tf: dict[str, Any]) -> str:
     return home_block("templates", f'{i2}<ul class="lp-tentry">\n{"".join(cells)}{i2}</ul>')
 
 
+def render_home_public_demos() -> str:
+    demos = public_demo_data()["demos"]
+    rows = []
+    for x in demos:
+        anchor = "immersive-business-web" if x["id"] == "immersive-bookstore" else "editing-effects-case"
+        rows.append(f"""    <article class="sr-case-path" id="{anchor}">
+      <div><p class="sr-kicker">{E(x["kind"])} · 原創概念</p><h3>{E(x["name"])}</h3><p>{E(x["description"])}</p></div>
+      <div><span class="sr-status">可操作公開示範</span><p class="sr-portal-note">{E(x["scope"])}</p><a class="lp-more" href="{E(x["url"])}">{E(x["action"])} →</a><a class="lp-more" href="/templates/#concept-demos">看全部概念模板 →</a><a class="lp-more" href="{PUBLIC_ENQUIRY_URL}">有興趣用此模板 · 網上查詢 →</a></div>
+    </article>""")
+    return home_block("public_demos","\n".join(rows))
+
+
 def home_font_href(text: str, data: dict[str, Any]) -> str:
     """首頁字體子集連結：按首頁顯示字計，但精選作品區一律用「空狀態」版本計。
 
@@ -1964,7 +2029,7 @@ def update_home(text: str, data: dict[str, Any], nav: dict[str, Any], works: lis
     if missing:
         return None, [f"首頁 marker 唔齊：{'、'.join(missing)}"]
     blocks = {"services": render_home_services(data, nav), "works": render_home_works(works, data),
-              "templates": render_home_templates(tf)}
+              "templates": render_home_templates(tf), "public_demos": render_home_public_demos()}
     new = text
     for key, block in blocks.items():
         new, _ = replace_block(new, *HOME_MARKERS[key], block, None)
@@ -2159,23 +2224,26 @@ def build(check: bool, portfolio_path: Path = PORTFOLIO_JSON, out_root: Path = R
         (f"{SITE}/services/{s['slug']}/", f"{s['name']}服務說明") for s in services] + [
         (f"{SITE}/pricing/", "收費方案（五項服務套餐框架同單項加購，按需求報價；付款方式、合作流程、常見問題）")]
     # 作品：llms 一律列 /works/；sitemap 要有第一件作品先加（空狀態 noindex，唔入 sitemap）
-    llms_entries.append((f"{SITE}/works/", "作品列表（已完成和製作中的項目，按服務分類）"
-                         + ("" if works else "；目前整理中，未有公開作品")))
+    demo_data = public_demo_data()
+    demos = demo_data["demos"]
+    llms_entries.append((f"{SITE}/works/", "公開原創互動概念示範、製作實錄及經審核作品（概念示範與客戶作品分開）"))
     llms_entries += [(f"{SITE}/works/{w['slug']}/", f"作品：{w['title']}") for w in works]
-    if works:
-        sm_entries.append((f"{SITE}/works/", pf["updated"], "0.7"))
+    if works or demos:
+        sm_entries.append((f"{SITE}/works/", max(pf["updated"] or "", demo_data["updated"]), "0.7"))
         sm_entries += [(f"{SITE}/works/{w['slug']}/", w["date"], "0.6") for w in works]
     # 模版庫：有模版先入 sitemap（lastmod＝資料嘅 updated，唔用今日）
     llms_entries.append((f"{SITE}/templates/", "模版庫（網站風格、漫畫風格、短片模版；每款附預覽或文字說明同適合用途）"
                          + ("" if tf["items"] else "；目前整理中")))
-    if tf["items"]:
-        sm_entries.append((f"{SITE}/templates/", tf["updated"], "0.6"))
+    if tf["items"] or demos:
+        sm_entries.append((f"{SITE}/templates/", max(tf["updated"] or "", demo_data["updated"]), "0.6"))
+    llms_entries += [(SITE+x["url"], x["name"]+"（原創概念示範，非客戶成果）") for x in demos]
 
     warnings: list[str] = []
     new_sitemap, healed = replace_block(sitemap_text, "<!-- LANDING-START -->", "<!-- LANDING-END -->",
                                         sitemap_block(sm_entries), "</urlset>")
     if healed:
         warnings.append("sitemap.xml 冇 LANDING marker，已喺 </urlset> 前補返")
+    new_sitemap, _ = replace_block(new_sitemap, "<!-- PUBLIC-DEMO-SITEMAP-START -->", "<!-- PUBLIC-DEMO-SITEMAP-END -->", public_demo_sitemap(demo_data), "</urlset>")
     new_llms, healed = replace_block(llms_text, "# LANDING-START", "# LANDING-END", llms_block(llms_entries), None)
     if healed:
         warnings.append("llms.txt 冇 LANDING marker，已喺檔尾補返")

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "ED001",
+    "title": "節點硬切",
+    "group": "節奏與轉場",
+    "level": "初級",
+    "use": "開場吸引注意、示範兩個動作之間的明確切點",
+    "parameter": "切點百分比",
+    "range": [
+      20,
+      80,
+      50
+    ],
+    "tech": "Hard cut / beat-driven edit",
+    "recipe": "0—切點顯示畫面A，切點後即時顯示B；先把動作最高點或語意轉折標為節點，逐幀檢查沒有漏幀；本示例4秒，50%＝2秒。"
+  },
+  {
+    "id": "ED002",
+    "title": "高速橫移甩鏡",
+    "group": "節奏與轉場",
+    "level": "中級",
+    "use": "跨場景、產品輪替或動作連接",
+    "parameter": "橫移距離(px)",
+    "range": [
+      80,
+      380,
+      240
+    ],
+    "tech": "Whip-pan translation / motion trails",
+    "recipe": "2秒附近以0.6秒橫移完成A離場與B進場；多重位移描出運動殘影，末端歸零；先確認方向與下一鏡相同。"
+  },
+  {
+    "id": "ED003",
+    "title": "同形匹配切",
+    "group": "節奏與轉場",
+    "level": "中級",
+    "use": "由物件特寫轉入另一畫面，保留視線錨點",
+    "parameter": "形狀半徑(px)",
+    "range": [
+      24,
+      70,
+      45
+    ],
+    "tech": "Match cut / geometric continuity",
+    "recipe": "A與B使用相同圓心與半徑，在2秒硬切，只改周邊構圖與色彩；停格前後逐幀核對中心。"
+  },
+  {
+    "id": "ED004",
+    "title": "斜向遮片揭示",
+    "group": "節奏與轉場",
+    "level": "中級",
+    "use": "標題開場、前後對照或場景揭示",
+    "parameter": "遮片斜角偏移(px)",
+    "range": [
+      -100,
+      100,
+      40
+    ],
+    "tech": "Polygon matte reveal / clipping",
+    "recipe": "1.2秒至2.8秒對B畫面用斜四邊形遮罩，由左至右展開；A保留作底；勿只改透明度冒充遮罩。"
+  },
+  {
+    "id": "ED005",
+    "title": "雙層景深推拉",
+    "group": "運鏡與構圖",
+    "level": "中級",
+    "use": "由全景過渡到細節、讓平面素材具有視差",
+    "parameter": "前景放大百分比",
+    "range": [
+      10,
+      80,
+      45
+    ],
+    "tech": "2.5D parallax / scale transform",
+    "recipe": "使用前景、背景兩層原創圖形；前景縮放1→1+參數/100，背景只移動部分距離；這是平面視差，不是真3D掃描。"
+  },
+  {
+    "id": "ED006",
+    "title": "分割畫面對照",
+    "group": "運鏡與構圖",
+    "level": "初級",
+    "use": "改版前後、兩種畫質、兩組構圖比較",
+    "parameter": "分隔位置百分比",
+    "range": [
+      15,
+      85,
+      50
+    ],
+    "tech": "Split-screen matte / before-after comparison",
+    "recipe": "左右展示不同原創圖形場景，使用直線遮罩與可調分隔位置；兩側尺寸、比例與比較條件預先固定。",
+    "previewMode": "static"
+  },
+  {
+    "id": "ED007",
+    "title": "節奏式片段拼貼",
+    "group": "節奏與轉場",
+    "level": "初級",
+    "use": "8–15秒短片的精彩片段開場",
+    "parameter": "每拍節點(ms)",
+    "range": [
+      250,
+      900,
+      500
+    ],
+    "tech": "Silent beat grid / stepped cuts",
+    "recipe": "以自訂無聲節點網格切換三種中性構圖，每拍參數控制切點；不使用或重製音樂，正式配樂若需要須另取得授權。"
+  },
+  {
+    "id": "ED008",
+    "title": "逐詞標題節拍",
+    "group": "文字字幕",
+    "level": "中級",
+    "use": "短片開場主題、關鍵訊息快速出現",
+    "parameter": "逐詞間距(ms)",
+    "range": [
+      80,
+      600,
+      240
+    ],
+    "tech": "Kinetic typography / stagger",
+    "recipe": "以原創3詞逐次延遲顯示，y位移由26px回零，透明度由0到1；各詞必須完整可讀，結尾留至少0.6秒。"
+  },
+  {
+    "id": "ED009",
+    "title": "同步詞組高亮字幕",
+    "group": "文字字幕",
+    "level": "初級",
+    "use": "口白或對話重點，保持句子上下文",
+    "parameter": "詞組停留(ms)",
+    "range": [
+      300,
+      900,
+      600
+    ],
+    "tech": "Caption timing / word highlight",
+    "recipe": "全句固定位置，僅高亮目前詞組；實例為無聲時間軸，正式影片須依實際口白時間戳重排，避免猜讀音或加速塞字。"
+  },
+  {
+    "id": "ED010",
+    "title": "高反差字幕安全區",
+    "group": "文字字幕",
+    "level": "初級",
+    "use": "變化背景或直幅平台，避免字幕看不清",
+    "parameter": "字幕底板不透明度(%)",
+    "range": [
+      0,
+      100,
+      80
+    ],
+    "tech": "Safe-area caption plate / contrast",
+    "recipe": "用動態明暗背景檢驗白字幕，調整深色底板透明度；字幕固定在預覽的安全區，正式發佈前依裝置和平台介面實測。"
+  },
+  {
+    "id": "ED011",
+    "title": "構圖落點下三分之一標籤",
+    "group": "文字字幕",
+    "level": "初級",
+    "use": "地點、人物職能或短說明，不遮擋主畫面",
+    "parameter": "標籤進場距離(px)",
+    "range": [
+      10,
+      100,
+      48
+    ],
+    "tech": "Lower third / easing",
+    "recipe": "片段開始後0.35—0.9秒由左進場，使用平滑曲線在下方安全區停留；文字簡短並確認與平台介面不重疊。"
+  },
+  {
+    "id": "ED012",
+    "title": "留白與畫面主次構圖",
+    "group": "運鏡與構圖",
+    "level": "初級",
+    "use": "封面、照片選擇、旁白下的畫面焦點",
+    "parameter": "主体橫向位置百分比",
+    "range": [
+      25,
+      75,
+      38
+    ],
+    "tech": "Subject placement / negative space / grid",
+    "recipe": "以原創主體和資訊文字做構圖，控制主體位置，讓另一側保留文字空間；截取首、中、尾幀檢查主體、焦點及字幕相互不遮擋。",
+    "previewMode": "static"
+  }
+]
