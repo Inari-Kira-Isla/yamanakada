@@ -690,4 +690,13 @@
   <url><loc>https://smartrealm.vercel.app/templates/immersive-bookstore/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://smartrealm.vercel.app/templates/editing-effects/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <!-- PUBLIC-DEMO-SITEMAP-END -->
+  <!-- PUBLIC-ARCHITECTURE-SITEMAP-START -->
+  <url><loc>https://smartrealm.vercel.app/works/macau-architecture/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://smartrealm.vercel.app/works/macau-architecture/ruins-of-st-pauls/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://smartrealm.vercel.app/works/macau-architecture/guia-lighthouse/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://smartrealm.vercel.app/works/macau-architecture/dom-pedro-v-theatre/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://smartrealm.vercel.app/works/macau-architecture/ka-ho-church/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://smartrealm.vercel.app/works/macau-architecture/st-anthony-church/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://smartrealm.vercel.app/works/macau-architecture/lou-kau-mansion/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- PUBLIC-ARCHITECTURE-SITEMAP-END -->
 </urlset>
