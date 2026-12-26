@@ -1442,6 +1442,50 @@
           ]
         }
       ]
+    },
+    {
+      "id": "redub",
+      "name": "剪片實戰｜保畫面、重新配音",
+      "audience": "影片初學者、剪輯人員與工具開發者",
+      "path": [
+        {
+          "id": "SR-REDUB-01",
+          "level": "intermediate",
+          "title": "剪片實戰｜只換旁白、不重壓畫面",
+          "time": "建議 35 分鐘",
+          "requires": [
+            "SR-ARCH-L02"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/video-redub-streamcopy-audit/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/architecture-12-second-edl/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/video-review-source-pts-evidence/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "以完全虛構五秒時槽，試自然合格、稍長、過長、缺背景來源、模型估計無耳檢與影像封包雜湊不符；手算可用毫秒與速度，調整數值並讀回其模擬門檻。",
+          "checks": [
+            "先保留原影像正本並算各幕可用時間",
+            "超出練習速度門檻先改稿，實測讀回不溢出",
+            "原始混音、估計分離、獨立音軌三種證據不得混稱",
+            "影像封包與畫格時間獨立核對，缺失明確HOLD",
+            "ASR與VAD輔助，人耳品質未確認不假稱正式驗收"
+          ],
+          "deliverable": "五項證據表、八項合成測試結果、可逆配音計畫及未驗項目清單。",
+          "objectives": [
+            "學會不重壓畫面的容器重封裝概念",
+            "對齊分段旁白時槽及讀回",
+            "區分背景來源與音量、峰值及語音殘留證據"
+          ]
+        }
+      ]
     }
   ]
 }
