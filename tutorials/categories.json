@@ -116,6 +116,21 @@
       "description": "用 AI 幫手寫程式、做網站同自動化工具，由零開始。",
       "tutorials": [
         {
+          "title": "Canvas 互動入門：用拖曳和滑桿改變真實參數",
+          "url": "/tutorials/canvas-interaction-parameters/",
+          "date": "2026-12-26"
+        },
+        {
+          "title": "WebGL 材質實戰：真 shader 折射與明示降級",
+          "url": "/tutorials/webgl-material-fallback-proof/",
+          "date": "2026-12-26"
+        },
+        {
+          "title": "素材庫版本實戰：固定 ID、評分持久化與追加版本",
+          "url": "/tutorials/stable-template-id-rating-version/",
+          "date": "2026-12-26"
+        },
+        {
           "title": "初階｜商品草稿與銷售頁發布：價格何時生效？",
           "url": "/tutorials/erp-product-draft-publish/",
           "date": "2026-12-26"
