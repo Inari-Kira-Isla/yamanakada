@@ -45,5 +45,8 @@ https://smartrealm.vercel.app/tutorials/heritage-evidence-reconstruction-labels/
 https://smartrealm.vercel.app/tutorials/architecture-orthographic-white-model/
 https://smartrealm.vercel.app/tutorials/architecture-12-second-edl/
 https://smartrealm.vercel.app/tutorials/architecture-evidence-case-page/
+https://smartrealm.vercel.app/tutorials/erp-product-draft-publish/
+https://smartrealm.vercel.app/tutorials/erp-csv-version-conflict/
+https://smartrealm.vercel.app/tutorials/erp-tenant-access-audit/
 https://smartrealm.vercel.app/tutorials/learning-route-release-regression/
 https://smartrealm.vercel.app/tutorials/code/
