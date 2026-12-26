@@ -5,8 +5,29 @@
     <link>https://smartrealm.vercel.app</link>
     <description>澳門本地 AI 落地應用資訊平台</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Thu, 03 Dec 2026 18:10:57 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 10:29:00 +0800</lastBuildDate>
     <atom:link href="https://smartrealm.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>WebGL 動態模板：從真實波紋到手機互動驗收</title>
+      <link>https://smartrealm.vercel.app/tutorials/motion-shader-interaction-qa/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/motion-shader-interaction-qa/</guid>
+      <description>用獨立原創 WebGL 波紋示範拖曳、滑桿、暫停及裝置驗收，從 shader 到可重現測試，不以假互動或截圖當成功。</description>
+      <pubDate>Sat, 26 Dec 2026 10:29:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>建築影像製作：史料核查、復原標註與公開權利</title>
+      <link>https://smartrealm.vercel.app/tutorials/heritage-evidence-reconstruction-labels/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/heritage-evidence-reconstruction-labels/</guid>
+      <description>用完全虛構拱門練習來源矩陣、已核／推測／未知標註、權利與發布門檻，避免把歷史復原當成紀實。</description>
+      <pubDate>Sat, 26 Dec 2026 10:29:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>官網分級學習：固定課程編號、前置條件與改版回歸</title>
+      <link>https://smartrealm.vercel.app/tutorials/learning-route-release-regression/</link>
+      <guid isPermaLink="true">https://smartrealm.vercel.app/tutorials/learning-route-release-regression/</guid>
+      <description>用獨立原創資料示範分級課程、固定 ID、前置條件、自查保存及站內原網址回歸，確保學習網站可持續更新。</description>
+      <pubDate>Sat, 26 Dec 2026 10:29:00 +0800</pubDate>
+    </item>
     <item>
       <title>官網 GEO 改造實錄：152 篇文章補結構化資料，下架 68 篇唔存在嘅內容</title>
       <link>https://smartrealm.vercel.app/tutorials/geo-site-upgrade/</link>

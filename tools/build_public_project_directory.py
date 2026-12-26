@@ -53,6 +53,9 @@ PUBLIC_URLS = frozenset({
     'https://aeo-demo-finance.vercel.app/',
 })
 LOCAL_URLS = frozenset({
+    '/tutorials/motion-shader-interaction-qa/',
+    '/tutorials/heritage-evidence-reconstruction-labels/',
+    '/tutorials/learning-route-release-regression/',
     '#sr-case-title',
     '/tutorials/macao-cartoon-5-steps/',
     '/tutorials/pocket-gp-fpv/',

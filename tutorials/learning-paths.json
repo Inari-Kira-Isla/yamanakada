@@ -435,6 +435,10 @@
             {
               "url": "/tutorials/geo-site-upgrade/",
               "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/learning-route-release-regression/",
+              "kind": "tutorial"
             }
           ],
           "exercise": "為虛構知識網站撰寫1個公開教學頁，含原創正文、原始來源、更新日期、可檢查標題及canonical；另列權限矩陣與回退步驟。",
@@ -718,7 +722,12 @@
           "requires": [
             "CR-B02"
           ],
-          "study": [],
+          "study": [
+            {
+              "url": "/tutorials/motion-shader-interaction-qa/",
+              "kind": "tutorial"
+            }
+          ],
           "exercise": "用自製或合法開源 shader 實驗比較鏡面反射、玻璃折射、水面波動；用滑桿及拖曳調節原創流體或觸控效果，記錄參數；把其中一個效果整理成可重現的原創 HTML 程式與 motion.md",
           "steps": [
             {
@@ -836,6 +845,10 @@
             {
               "url": "/tutorials/uni-reel-21-versions/",
               "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/heritage-evidence-reconstruction-labels/",
+              "kind": "tutorial"
             }
           ],
           "exercise": "自擬原創品牌故事或一條有來源的客觀產品知識，製作角色規格與四格；用自製遮罩、物理或光影效果製作低成本短預演；驗收草稿，後製原創或授權音效與字幕，提交母版及交接包",
@@ -875,7 +888,12 @@
             "CR-I05",
             "CR-I06"
           ],
-          "study": [],
+          "study": [
+            {
+              "url": "/tutorials/heritage-evidence-reconstruction-labels/",
+              "kind": "tutorial"
+            }
+          ],
           "exercise": "從依法可用的官方歷史文獻選取一段已核事件，建立證據鏈；從空景建簡單歷史建築白模，標出尺寸依據、控制點、未知部分；製作15–45秒分鏡或預演，加上鏡頭和原創效果但不改建築幾何；核對母版、權利及審核狀態；未知不得宣稱歷史事實",
           "steps": [
             {
@@ -982,6 +1000,10 @@
             {
               "url": "/services/content-site/",
               "kind": "service"
+            },
+            {
+              "url": "/tutorials/learning-route-release-regression/",
+              "kind": "tutorial"
             }
           ],
           "exercise": "為虛構教學網站建立標題、摘要、canonical、來源、網站地圖、結構化資料及改版回退清單；只作候選，不改現有網站。",
@@ -1033,6 +1055,10 @@
             {
               "url": "/tutorials/claude-codex/",
               "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/motion-shader-interaction-qa/",
+              "kind": "tutorial"
             }
           ],
           "exercise": "用一個原創互動卡或簡易遊戲展示三種不同狀態；先在離線或隔離環境試，再查手機與鍵盤控制。",
@@ -1052,11 +1078,11 @@
           ],
           "study": [
             {
-              "url": "/tutorials/code/",
-              "kind": "preparing"
+              "url": "/tutorials/motion-shader-interaction-qa/",
+              "kind": "tutorial"
             }
           ],
-          "exercise": "專業路線目前先做實戰檢查表：原始碼、版本、依賴、重現步驟、測試、資安及回退；完整程式設計系列仍待上架。",
+          "exercise": "專業路線先完成可交接工程包：原始碼、版本、依賴、重現步驟、測試、安全及回退；程式設計教學已有 WebGL 原創範例，可依實際運作驗收。",
           "checks": [
             "原型能從獨立環境重現，不依賴秘密或私人憑證",
             "主要互動可測並列明未測限制",
