@@ -1,0 +1,1069 @@
+{
+  "schema": "smartrealm-learning-paths/1",
+  "headline": "由入門到專業，按目標練習",
+  "description": "以本站已有教學及公開模版，配合全新原創實戰練習，組成初級、中級、專業路線。學習進度只是自查，不代表正式認證或已交付作品。",
+  "levels": [
+    {
+      "id": "beginner",
+      "name": "初級",
+      "goal": "理解方法，完成一個小練習"
+    },
+    {
+      "id": "intermediate",
+      "name": "中級",
+      "goal": "結合技巧，交出可重做的作品"
+    },
+    {
+      "id": "professional",
+      "name": "專業",
+      "goal": "建立可驗收的製作流程與交付規格"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "ai",
+      "name": "AI 工具與工作流程",
+      "audience": "行政、企業營運、社群及知識研究",
+      "path": [
+        {
+          "id": "SR-AI-01",
+          "level": "beginner",
+          "title": "AI 入門：知道能做甚麼、不能做甚麼",
+          "time": "建議 25 分鐘",
+          "requires": [],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/",
+              "kind": "reference",
+              "title": "AI 學習寶庫",
+              "note": "實際開啟首頁，原網站文章未逐篇覆核。"
+            },
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/tutorials/",
+              "kind": "reference",
+              "title": "教學課程",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+              "kind": "reference",
+              "title": "OpenAI 提示詞實務",
+              "note": ""
+            },
+            {
+              "url": "/tutorials/ai-assistant/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "將一段虛構活動通知改寫成3行摘要；要求AI標出未知日期；對照通知逐項核對。",
+          "checks": [
+            "未補出未知資料",
+            "格式符合要求",
+            "能指出至少一個模型限制"
+          ],
+          "deliverable": "一份原文、一份摘要、三項核對。",
+          "objectives": [
+            "分辨事實、推論及未知",
+            "明確提出目標和輸出格式"
+          ]
+        },
+        {
+          "id": "SR-AI-02",
+          "level": "beginner",
+          "title": "提示詞：目標、背景、限制與驗收",
+          "time": "建議 35 分鐘",
+          "requires": [
+            "SR-AI-01"
+          ],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/prompts/",
+              "kind": "reference",
+              "title": "提示詞",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+              "kind": "reference",
+              "title": "OpenAI 提示詞實務",
+              "note": ""
+            }
+          ],
+          "exercise": "以同一份虛構產品介紹做模糊提示與具體提示 A/B，輸出後只改一個變數再跑一輪。",
+          "checks": [
+            "任務與格式明確",
+            "未新增未提供產品資料",
+            "兩個版本差異可查"
+          ],
+          "deliverable": "兩個提示詞、兩個輸出、單變數改動表。",
+          "objectives": [
+            "設計可重複使用的指令",
+            "懂得用測試反饋修正"
+          ]
+        },
+        {
+          "id": "SR-AI-03",
+          "level": "beginner",
+          "title": "模型選擇：成本、資料與任務分配",
+          "time": "建議 35 分鐘",
+          "requires": [
+            "SR-AI-02"
+          ],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/",
+              "kind": "reference",
+              "title": "AI 學習寶庫",
+              "note": "實際開啟首頁，原網站文章未逐篇覆核。"
+            },
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/tutorials/",
+              "kind": "reference",
+              "title": "教學課程",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+              "kind": "reference",
+              "title": "OpenAI 提示詞實務",
+              "note": ""
+            }
+          ],
+          "exercise": "用兩個已可使用工具處理同一段合成文字；若無工具就用兩份示範輸出。記錄準確、時間、成本未知值。",
+          "checks": [
+            "標記實測或示範",
+            "成本無證據就寫未知",
+            "沒有上傳個資或開通費用"
+          ],
+          "deliverable": "工具選型矩陣。",
+          "objectives": [
+            "建立選型表而不追逐型號",
+            "掌握私隱與費用邊界"
+          ]
+        },
+        {
+          "id": "SR-AI-04",
+          "level": "beginner",
+          "title": "查證能力：新聞與網路搜尋不是事實本身",
+          "time": "建議 40 分鐘",
+          "requires": [
+            "SR-AI-03"
+          ],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/",
+              "kind": "reference",
+              "title": "AI 學習寶庫",
+              "note": "實際開啟首頁，原網站文章未逐篇覆核。"
+            },
+            {
+              "url": "https://docs.grok.com/developers/tools/web-search",
+              "kind": "reference",
+              "title": "Grok Web Search 官方文件",
+              "note": "docs.x.ai 重導到 docs.grok.com 並傳回文件；不承諾任何帳戶具工具或額度。"
+            }
+          ],
+          "exercise": "挑一則公開AI新聞，使用來源鏈核對三個主張；最少兩項原始材料，如無則記待核。",
+          "checks": [
+            "每項來源可開啟",
+            "區分發布日期和事件日期",
+            "未知項不寫成已驗證"
+          ],
+          "deliverable": "3行主張—來源—可信狀態表。",
+          "objectives": [
+            "找到原始來源、日期和支持範圍",
+            "辨認宣傳與證據"
+          ]
+        },
+        {
+          "id": "SR-AI-05",
+          "level": "intermediate",
+          "title": "Grok：搜尋與反向驗證",
+          "time": "建議 45 分鐘",
+          "requires": [
+            "SR-AI-04"
+          ],
+          "study": [
+            {
+              "url": "https://docs.grok.com/developers/tools/web-search",
+              "kind": "reference",
+              "title": "Grok Web Search 官方文件",
+              "note": "docs.x.ai 重導到 docs.grok.com 並傳回文件；不承諾任何帳戶具工具或額度。"
+            },
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/tutorials/",
+              "kind": "reference",
+              "title": "教學課程",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            }
+          ],
+          "exercise": "以官方公開文件為題；如已有 Grok 搜尋權限，取得三個引用後逐一開原文；無權限使用預備案例。做一次反查。",
+          "checks": [
+            "三引用逐一核對",
+            "至少一次反查",
+            "不把工具輸出當來源"
+          ],
+          "deliverable": "原始URL、主張、證據摘述、接受／拒絕理由。",
+          "objectives": [
+            "讀懂搜尋引用和原文",
+            "學會排除錯引"
+          ]
+        },
+        {
+          "id": "SR-AI-06",
+          "level": "intermediate",
+          "title": "研究代理：從搜集到交接（Muse 型角色）",
+          "time": "建議 50 分鐘",
+          "requires": [
+            "SR-AI-05"
+          ],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/workflows/",
+              "kind": "reference",
+              "title": "工作流",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/",
+              "kind": "reference",
+              "title": "AI 學習寶庫",
+              "note": "實際開啟首頁，原網站文章未逐篇覆核。"
+            },
+            {
+              "url": "https://docs.grok.com/developers/tools/web-search",
+              "kind": "reference",
+              "title": "Grok Web Search 官方文件",
+              "note": "docs.x.ai 重導到 docs.grok.com 並傳回文件；不承諾任何帳戶具工具或額度。"
+            },
+            {
+              "url": "/tutorials/social-scheduler/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "以假日活動新聞為例，兩個虛擬研究角色各找三個公開來源，第三角色核對去重；以模擬資料即可，不必登入代理。",
+          "checks": [
+            "每筆有日期與來源",
+            "重複不當成新發現",
+            "未核實內容停在候選、不發布"
+          ],
+          "deliverable": "含 stable_id、source_url、source_date、claim、status、duplicate_of 的6筆交接JSON。",
+          "objectives": [
+            "建立搜集、核對、去重的流水線",
+            "懂得把交接資料交給下一個角色"
+          ]
+        },
+        {
+          "id": "SR-AI-07",
+          "level": "intermediate",
+          "title": "AI 創作：由故事板、角色到動態",
+          "time": "建議 60 分鐘",
+          "requires": [
+            "SR-AI-06"
+          ],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/tutorials/",
+              "kind": "reference",
+              "title": "教學課程",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/prompts/",
+              "kind": "reference",
+              "title": "提示詞",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            }
+          ],
+          "exercise": "用原創紙船角色做6格故事板；指定角色錨點、鏡頭、光線、轉場。只做分鏡及動效參數，不需要生圖點數。",
+          "checks": [
+            "前後角色一致",
+            "畫面運動與鏡頭運動分離",
+            "來源權利及使用限制有記錄"
+          ],
+          "deliverable": "6格分鏡、3個一致性驗收、一次單參數動態比較。",
+          "objectives": [
+            "學會用原創角色及畫面驗收",
+            "畫面指令與運鏡分開"
+          ]
+        },
+        {
+          "id": "SR-AI-08",
+          "level": "intermediate",
+          "title": "網站與教學：做一張真正可玩的互動教學卡",
+          "time": "建議 70 分鐘",
+          "requires": [
+            "SR-AI-07"
+          ],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/tutorials/",
+              "kind": "reference",
+              "title": "教學課程",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+              "kind": "reference",
+              "title": "W3C 觸控目標最小尺寸",
+              "note": "24 CSS px 最低標準及例外；課程以44px高為易用性建議。"
+            }
+          ],
+          "exercise": "使用自主HTML/CSS/JS，製作可按的選擇題、即時回饋及重做。390px、鍵盤和重載實測，若缺瀏覽器就標未驗。",
+          "checks": [
+            "互動真的作答並回饋",
+            "沒有橫捲或焦點困陷（真瀏覽器驗證）",
+            "明示儲存是當次或持久"
+          ],
+          "deliverable": "HTML／JS原始碼、功能錄影或實測表、手機檢查。",
+          "objectives": [
+            "以行為與數據設計教學卡",
+            "懂得手機、鍵盤與語意HTML驗收"
+          ]
+        },
+        {
+          "id": "SR-AI-09",
+          "level": "professional",
+          "title": "OpenClaw 與工具整合：最小權限和安全配置",
+          "time": "建議 60 分鐘",
+          "requires": [
+            "SR-AI-08"
+          ],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/configs/",
+              "kind": "reference",
+              "title": "系統配置",
+              "note": "公開分類頁實際開啟；照做前核對官方文件。"
+            },
+            {
+              "url": "https://docs.openclaw.ai/start/quickstart",
+              "kind": "reference",
+              "title": "OpenClaw 官方入門",
+              "note": "第三方 OpenClaw 工具文件，與本站同名 GitHub Pages 知識庫不同。"
+            },
+            {
+              "url": "https://docs.openclaw.ai/security",
+              "kind": "reference",
+              "title": "OpenClaw 官方安全",
+              "note": ""
+            }
+          ],
+          "exercise": "閱讀 OpenClaw 官方入門及安全文檔，畫出隔離環境、唯讀工具、授權/停止條件；以虛構配置練習審計，無須執行安裝、連接正式帳戶。",
+          "checks": [
+            "分清本站 AI 寶庫與第三方工具",
+            "不暴露 Gateway／憑據",
+            "危險權限須明確批准"
+          ],
+          "deliverable": "代理架構圖、最小權限表及3項風險處置。",
+          "objectives": [
+            "理解模型、Gateway及工具邊界",
+            "知道如何限制資料與代理行為"
+          ]
+        },
+        {
+          "id": "SR-AI-10",
+          "level": "professional",
+          "title": "MCP 與多代理協作：契約、回退及審計",
+          "time": "建議 75 分鐘",
+          "requires": [
+            "SR-AI-09"
+          ],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/workflows/",
+              "kind": "reference",
+              "title": "工作流",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+              "kind": "reference",
+              "title": "MCP 官方介紹",
+              "note": ""
+            },
+            {
+              "url": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "kind": "reference",
+              "title": "MCP 安全實務",
+              "note": ""
+            },
+            {
+              "url": "/tutorials/claude-codex/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "以假資料勾選任務流：研究→查證→編輯→審核。定義 JSON 契約、冪等鍵、失敗重試上限；測一次重複、一個故障及權限不足。",
+          "checks": [
+            "重複事件不多寫",
+            "失敗不擴大權限",
+            "外部寫入須有審核，無自動發佈"
+          ],
+          "deliverable": "資料契約、三個測試及審計紀錄。",
+          "objectives": [
+            "理解工具、資料流及授權",
+            "驗收可重試、去重與回退"
+          ]
+        },
+        {
+          "id": "SR-AI-11",
+          "level": "professional",
+          "title": "知識網站：SEO、可查證內容與發布 QA",
+          "time": "建議 70 分鐘",
+          "requires": [
+            "SR-AI-10"
+          ],
+          "study": [
+            {
+              "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+              "kind": "reference",
+              "title": "Google SEO 入門官方文件",
+              "note": "官方 SEO 文件，不宣稱 AEO/GEO 排名保證。"
+            },
+            {
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+              "kind": "reference",
+              "title": "W3C 觸控目標最小尺寸",
+              "note": "24 CSS px 最低標準及例外；課程以44px高為易用性建議。"
+            },
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/workflows/",
+              "kind": "reference",
+              "title": "工作流",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "/tutorials/geo-site-upgrade/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "為虛構知識網站撰寫1個公開教學頁，含原創正文、原始來源、更新日期、可檢查標題及canonical；另列權限矩陣與回退步驟。",
+          "checks": [
+            "公開頁沒有私密資料或私站URL",
+            "無重複 canonical，連結可核查",
+            "不把索引或 AEO/GEO 能見度說成保證"
+          ],
+          "deliverable": "頁面檔、3項SEO/可讀性測試、權限矩陣。",
+          "objectives": [
+            "掌握 canonical、標題與可讀結構",
+            "建立公開和私密資源邊界"
+          ]
+        },
+        {
+          "id": "SR-AI-12",
+          "level": "professional",
+          "title": "畢業實戰：從問題到可交付的AI工作流",
+          "time": "建議 100 分鐘",
+          "requires": [
+            "SR-AI-11"
+          ],
+          "study": [
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/",
+              "kind": "reference",
+              "title": "AI 學習寶庫",
+              "note": "實際開啟首頁，原網站文章未逐篇覆核。"
+            },
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/tutorials/",
+              "kind": "reference",
+              "title": "教學課程",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "https://inari-kira-isla.github.io/Openclaw/workflows/",
+              "kind": "reference",
+              "title": "工作流",
+              "note": "公開分類頁實際開啟，不代表其內每篇已核。"
+            },
+            {
+              "url": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "kind": "reference",
+              "title": "MCP 安全實務",
+              "note": ""
+            },
+            {
+              "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+              "kind": "reference",
+              "title": "Google SEO 入門官方文件",
+              "note": "官方 SEO 文件，不宣稱 AEO/GEO 排名保證。"
+            }
+          ],
+          "exercise": "選一個非敏感實際問題，製作可操作原型、3個證據、至少三種測試與一次回退演練；可用純本地假資料，不開通付費服務。",
+          "checks": [
+            "可依README重做",
+            "測試有證據且不混淆未驗",
+            "資料權利、費用與發佈邊界清楚"
+          ],
+          "deliverable": "完整小型作品包、版本、README、測試及未驗清單。",
+          "objectives": [
+            "整合AI指令、查證、創作、UX與審計",
+            "交付可重現而非只展示結果"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": "創意影像與動態設計",
+      "audience": "從一張圖、一個角色、一個物理特效，到可驗收的品牌及文化影片",
+      "path": [
+        {
+          "id": "CR-B01",
+          "level": "beginner",
+          "title": "一張會說故事的電影海報",
+          "time": "建議 45 分鐘",
+          "requires": [],
+          "study": [
+            {
+              "url": "/tutorials/ai-brand-film/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "自擬一句話故事，決定主角、目標及唯一視覺焦點；固定同一底圖，製作三層標題及清楚/雜亂兩版；輸出原尺寸與手機縮圖，列素材權利與實際尺寸",
+          "steps": [
+            {
+              "step": 1,
+              "task": "自擬一句話故事，決定主角、目標及唯一視覺焦點",
+              "checkpoint": "能向另一人用一句話講出畫面主題，列出1個主焦點",
+              "artifact": "故事簡報"
+            },
+            {
+              "step": 2,
+              "task": "固定同一底圖，製作三層標題及清楚/雜亂兩版",
+              "checkpoint": "同一內容 A/B；120px 縮圖片名可讀，字體留白不壓重要物件",
+              "artifact": "A/B PNG"
+            },
+            {
+              "step": 3,
+              "task": "輸出原尺寸與手機縮圖，列素材權利與實際尺寸",
+              "checkpoint": "兩種尺寸可開啟；來源/授權欄位完整；不得把概念海報稱上映海報",
+              "artifact": "作品＋驗收紀錄"
+            }
+          ],
+          "checks": [
+            "能向另一人用一句話講出畫面主題，列出1個主焦點",
+            "同一內容 A/B；120px 縮圖片名可讀，字體留白不壓重要物件",
+            "兩種尺寸可開啟；來源/授權欄位完整；不得把概念海報稱上映海報"
+          ],
+          "deliverable": "一張 1080×1350 原創海報＋120px 縮圖對照＋提示詞"
+        },
+        {
+          "id": "CR-B02",
+          "level": "beginner",
+          "title": "三種電影光線與色彩",
+          "time": "建議 50 分鐘",
+          "requires": [
+            "CR-B01"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/ai-video-toolkit/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "自行研究高調、低調、霓虹三種光線，固定角色、場景和鏡位；用原創靜幀調光三版，對比陰影方向與色溫；並排記錄光色選擇與局限，保留原參考權利",
+          "steps": [
+            {
+              "step": 1,
+              "task": "自行研究高調、低調、霓虹三種光線，固定角色、場景和鏡位",
+              "checkpoint": "鎖定角色、構圖、道具3項不可變條件",
+              "artifact": "比較規格"
+            },
+            {
+              "step": 2,
+              "task": "用原創靜幀調光三版，對比陰影方向與色溫",
+              "checkpoint": "三張圖中至少3個構圖錨點重合，三种光影可肉眼分辨",
+              "artifact": "3張PNG"
+            },
+            {
+              "step": 3,
+              "task": "並排記錄光色選擇與局限，保留原參考權利",
+              "checkpoint": "說明三版各1項特色和1項限制，無把模擬當現場實拍",
+              "artifact": "對照表"
+            }
+          ],
+          "checks": [
+            "鎖定角色、構圖、道具3項不可變條件",
+            "三張圖中至少3個構圖錨點重合，三种光影可肉眼分辨",
+            "說明三版各1項特色和1項限制，無把模擬當現場實拍"
+          ],
+          "deliverable": "同構圖高調、低調、霓虹三張靜幀＋光比對照表"
+        },
+        {
+          "id": "CR-B03",
+          "level": "beginner",
+          "title": "一個可重複使用的原創角色",
+          "time": "建議 65 分鐘",
+          "requires": [],
+          "study": [
+            {
+              "url": "/tutorials/macao-cartoon-5-steps/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "設計原創虛構角色，建立比例與五個不可變錨點；繪製正、側、背及六表情，用疊線檢查；記錄角色ID、版本、原圖來源及待補欄位",
+          "steps": [
+            {
+              "step": 1,
+              "task": "設計原創虛構角色，建立比例與五個不可變錨點",
+              "checkpoint": "明確同一角色5個特徵與自身左右",
+              "artifact": "角色規格"
+            },
+            {
+              "step": 2,
+              "task": "繪製正、側、背及六表情，用疊線檢查",
+              "checkpoint": "3視圖頭腳同高；6種表情辨識；不更換臉型",
+              "artifact": "角色板"
+            },
+            {
+              "step": 3,
+              "task": "記錄角色ID、版本、原圖來源及待補欄位",
+              "checkpoint": "缺資料有待補標記，所有權利獨立，不使用未授權人物",
+              "artifact": "角色卡＋來源表"
+            }
+          ],
+          "checks": [
+            "明確同一角色5個特徵與自身左右",
+            "3視圖頭腳同高；6種表情辨識；不更換臉型",
+            "缺資料有待補標記，所有權利獨立，不使用未授權人物"
+          ],
+          "deliverable": "正側背三視圖、6表情、角色ID與特徵表"
+        },
+        {
+          "id": "CR-B04",
+          "level": "beginner",
+          "title": "由四格漫畫開始說故事",
+          "time": "建議 55 分鐘",
+          "requires": [
+            "CR-B03"
+          ],
+          "study": [],
+          "exercise": "用自製空白四格和直條模板比較兩種閱讀節奏；用同一原創角色畫四格，保留短句對白與停頓；在390px手機寬度檢閱，請一位讀者指出反轉位置",
+          "steps": [
+            {
+              "step": 1,
+              "task": "用自製空白四格和直條模板比較兩種閱讀節奏",
+              "checkpoint": "四格分別承擔場景/預期/停頓/反轉",
+              "artifact": "分鏡草圖"
+            },
+            {
+              "step": 2,
+              "task": "用同一原創角色畫四格，保留短句對白與停頓",
+              "checkpoint": "人物髮型衣著一致，每格只傳遞一事，第四格前不洩底",
+              "artifact": "漫畫 PNG"
+            },
+            {
+              "step": 3,
+              "task": "在390px手機寬度檢閱，請一位讀者指出反轉位置",
+              "checkpoint": "不橫捲；表情可辨；反轉讀者能指出；原創來源列明",
+              "artifact": "閱讀測試"
+            }
+          ],
+          "checks": [
+            "四格分別承擔場景/預期/停頓/反轉",
+            "人物髮型衣著一致，每格只傳遞一事，第四格前不洩底",
+            "不橫捲；表情可辨；反轉讀者能指出；原創來源列明"
+          ],
+          "deliverable": "原創四格漫畫＋手機390px閱讀紀錄"
+        },
+        {
+          "id": "CR-I05",
+          "level": "intermediate",
+          "title": "分鏡、視差與真三維鏡頭",
+          "time": "建議 80 分鐘",
+          "requires": [
+            "CR-B02",
+            "CR-B04"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/gulang-yuki-delivery/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "選遠中近三鏡，標示機位、軸線及景深；用自製三層剪紙模擬視差，再以簡單三維物件做環繞，比較兩者運動；用三張原創背景製作短預演，檢查前後景與接動作",
+          "steps": [
+            {
+              "step": 1,
+              "task": "選遠中近三鏡，標示機位、軸線及景深",
+              "checkpoint": "畫俯視鏡位，三鏡各有信息差異",
+              "artifact": "鏡位圖"
+            },
+            {
+              "step": 2,
+              "task": "用自製三層剪紙模擬視差，再以簡單三維物件做環繞，比較兩者運動",
+              "checkpoint": "完整操作兩個自製演示，記錄參數，說明視差不是實景3D",
+              "artifact": "實驗編號＋參數表"
+            },
+            {
+              "step": 3,
+              "task": "用三張原創背景製作短預演，檢查前後景與接動作",
+              "checkpoint": "總時長6–8秒；每0.5秒檢查；主體尺寸符合所選運鏡",
+              "artifact": "預演影片＋時碼表"
+            }
+          ],
+          "checks": [
+            "畫俯視鏡位，三鏡各有信息差異",
+            "完整操作兩個自製演示，記錄參數，說明視差不是實景3D",
+            "總時長6–8秒；每0.5秒檢查；主體尺寸符合所選運鏡"
+          ],
+          "deliverable": "6–8秒三鏡預演＋鏡頭表與逐幀比較"
+        },
+        {
+          "id": "CR-I06",
+          "level": "intermediate",
+          "title": "真材質、物理光影與觸控",
+          "time": "建議 90 分鐘",
+          "requires": [
+            "CR-B02"
+          ],
+          "study": [],
+          "exercise": "用自製或合法開源 shader 實驗比較鏡面反射、玻璃折射、水面波動；用滑桿及拖曳調節原創流體或觸控效果，記錄參數；把其中一個效果整理成可重現的原創 HTML 程式與 motion.md",
+          "steps": [
+            {
+              "step": 1,
+              "task": "用自製或合法開源 shader 實驗比較鏡面反射、玻璃折射、水面波動",
+              "checkpoint": "至少比較3種物理特性，記錄原始與修改參數",
+              "artifact": "材質實驗表"
+            },
+            {
+              "step": 2,
+              "task": "用滑桿及拖曳調節原創流體或觸控效果，記錄參數",
+              "checkpoint": "至少兩種互動能改變預覽，描述與實際一致",
+              "artifact": "手機截錄＋參數"
+            },
+            {
+              "step": 3,
+              "task": "把其中一個效果整理成可重現的原創 HTML 程式與 motion.md",
+              "checkpoint": "可離線重現1個效果，390px無橫捲；拖曳/滑桿/點按至少一項實測",
+              "artifact": "程式碼＋motion.md"
+            }
+          ],
+          "checks": [
+            "至少比較3種物理特性，記錄原始與修改參數",
+            "至少兩種互動能改變預覽，描述與實際一致",
+            "可離線重現1個效果，390px無橫捲；拖曳/滑桿/點按至少一項實測"
+          ],
+          "deliverable": "3個互動 shader 實驗＋1份可重現 motion.md＋手機測試"
+        },
+        {
+          "id": "CR-I07",
+          "level": "intermediate",
+          "title": "文字、遮罩、節奏與剪接",
+          "time": "建議 90 分鐘",
+          "requires": [
+            "CR-I05"
+          ],
+          "study": [],
+          "exercise": "同一幾何遮罩比較線性與緩動；設計逐字字幕、節奏板與運動配接，用原創事件音或靜音；在390px、觸控裝置驗證首尾和參數，保留原創代碼",
+          "steps": [
+            {
+              "step": 1,
+              "task": "同一幾何遮罩比較線性與緩動",
+              "checkpoint": "25/50/75%時間節點輪廓不同且可解釋",
+              "artifact": "節點截圖"
+            },
+            {
+              "step": 2,
+              "task": "設計逐字字幕、節奏板與運動配接，用原創事件音或靜音",
+              "checkpoint": "至少3個拍點標時碼；8秒整；文字安全區不被裁",
+              "artifact": "短預演"
+            },
+            {
+              "step": 3,
+              "task": "在390px、觸控裝置驗證首尾和參數，保留原創代碼",
+              "checkpoint": "無閃爍/失焦；文字可讀；一張卡代碼可獨立復現；音訊權利有紀錄",
+              "artifact": "HTML/影片＋motion.md"
+            }
+          ],
+          "checks": [
+            "25/50/75%時間節點輪廓不同且可解釋",
+            "至少3個拍點標時碼；8秒整；文字安全區不被裁",
+            "無閃爍/失焦；文字可讀；一張卡代碼可獨立復現；音訊權利有紀錄"
+          ],
+          "deliverable": "8秒原創文字動態及帶遮罩轉場的可重現 demo"
+        },
+        {
+          "id": "CR-I08",
+          "level": "intermediate",
+          "title": "虛擬人攝影、身份及口型",
+          "time": "建議 110 分鐘",
+          "requires": [
+            "CR-B03",
+            "CR-I05"
+          ],
+          "study": [],
+          "exercise": "創作一個虛構角色ID和服裝規格，核對正側背與權利；自行使用本地圖像工具，固定角色場景做光線或鏡位單變量比較；以自製三格動畫預演8秒鏡頭；檢查接觸、授權聲音及口型",
+          "steps": [
+            {
+              "step": 1,
+              "task": "創作一個虛構角色ID和服裝規格，核對正側背與權利",
+              "checkpoint": "角色ID不因鏡頭變更；兩角色自身左右及身高比清晰",
+              "artifact": "角色項目規格"
+            },
+            {
+              "step": 2,
+              "task": "自行使用本地圖像工具，固定角色場景做光線或鏡位單變量比較",
+              "checkpoint": "九項欄位完整；A/B只改一項；三個不移動場景錨點",
+              "artifact": "攝影規劃＋兩張圖"
+            },
+            {
+              "step": 3,
+              "task": "以自製三格動畫預演8秒鏡頭；檢查接觸、授權聲音及口型",
+              "checkpoint": "三鏡時長合計8s；同一角色及接觸點；音畫/字幕時間戳匹配；未生成清楚標規劃",
+              "artifact": "分鏡＋音畫QC"
+            }
+          ],
+          "checks": [
+            "角色ID不因鏡頭變更；兩角色自身左右及身高比清晰",
+            "九項欄位完整；A/B只改一項；三個不移動場景錨點",
+            "三鏡時長合計8s；同一角色及接觸點；音畫/字幕時間戳匹配；未生成清楚標規劃"
+          ],
+          "deliverable": "一個虛擬人專案規劃、2張對比图、8秒三鏡及口型檢查"
+        },
+        {
+          "id": "CR-P09",
+          "level": "professional",
+          "title": "品牌短片：角色、漫畫、特效整合",
+          "time": "建議 180 分鐘",
+          "requires": [
+            "CR-I06",
+            "CR-I07",
+            "CR-I08"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/uni-reel-21-versions/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "自擬原創品牌故事或一條有來源的客觀產品知識，製作角色規格與四格；用自製遮罩、物理或光影效果製作低成本短預演；驗收草稿，後製原創或授權音效與字幕，提交母版及交接包",
+          "steps": [
+            {
+              "step": 1,
+              "task": "自擬原創品牌故事或一條有來源的客觀產品知識，製作角色規格與四格",
+              "checkpoint": "只含一個主張且有來源，故事時長預算，角色正本可追溯",
+              "artifact": "故事板＋台詞"
+            },
+            {
+              "step": 2,
+              "task": "用自製遮罩、物理或光影效果製作低成本短預演",
+              "checkpoint": "特效只承擔一個敘事用途，兩組可復現參數；前後場與運鏡一致",
+              "artifact": "低成本預演"
+            },
+            {
+              "step": 3,
+              "task": "驗收草稿，後製原創或授權音效與字幕，提交母版及交接包",
+              "checkpoint": "8–15秒，1080×1920母版；來源解析度/編碼明示；權利齊備；未驗不發",
+              "artifact": "母版＋手機版＋QA＋源檔"
+            }
+          ],
+          "checks": [
+            "只含一個主張且有來源，故事時長預算，角色正本可追溯",
+            "特效只承擔一個敘事用途，兩組可復現參數；前後場與運鏡一致",
+            "8–15秒，1080×1920母版；來源解析度/編碼明示；權利齊備；未驗不發"
+          ],
+          "deliverable": "一條8–15秒原創品牌故事短片＋母版＋交接包"
+        },
+        {
+          "id": "CR-P10",
+          "level": "professional",
+          "title": "歷史影像：證據、Blender、電影敘事",
+          "time": "建議 240 分鐘",
+          "requires": [
+            "CR-I05",
+            "CR-I06"
+          ],
+          "study": [],
+          "exercise": "從依法可用的官方歷史文獻選取一段已核事件，建立證據鏈；從空景建簡單歷史建築白模，標出尺寸依據、控制點、未知部分；製作15–45秒分鏡或預演，加上鏡頭和原創效果但不改建築幾何；核對母版、權利及審核狀態；未知不得宣稱歷史事實",
+          "steps": [
+            {
+              "step": 1,
+              "task": "從依法可用的官方歷史文獻選取一段已核事件，建立證據鏈",
+              "checkpoint": "每條主張有原文/頁碼/版本/事件識別碼；未知與 attributed/queued 分列 HOLD",
+              "artifact": "史料表"
+            },
+            {
+              "step": 2,
+              "task": "從空景建簡單歷史建築白模，標出尺寸依據、控制點、未知部分",
+              "checkpoint": "3個控制點；正/側/俯；真實建模證據；未證推測集合可切換",
+              "artifact": "白模.blend＋錄影＋證據"
+            },
+            {
+              "step": 3,
+              "task": "製作15–45秒分鏡或預演，加上鏡頭和原創效果但不改建築幾何",
+              "checkpoint": "時碼對事件與模型版本；每0.5秒抽查；粵語讀音真聽；圖示區分原相與復原",
+              "artifact": "預演/影片＋時碼"
+            },
+            {
+              "step": 4,
+              "task": "核對母版、權利及審核狀態；未知不得宣稱歷史事實",
+              "checkpoint": "完片與預演分開；來源解析度與輸出分開；HOLD 不公開；未觸發正式地圖寫入",
+              "artifact": "版本化交接包"
+            }
+          ],
+          "checks": [
+            "每條主張有原文/頁碼/版本/事件識別碼；未知與 attributed/queued 分列 HOLD",
+            "3個控制點；正/側/俯；真實建模證據；未證推測集合可切換",
+            "時碼對事件與模型版本；每0.5秒抽查；粵語讀音真聽；圖示區分原相與復原",
+            "完片與預演分開；來源解析度與輸出分開；HOLD 不公開；未觸發正式地圖寫入"
+          ],
+          "deliverable": "15–45秒歷史影像預演或影片＋史料/模型/權利追溯包"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "name": "網站與內容設計",
+      "audience": "網站設計、品牌經營、內容資料庫",
+      "path": [
+        {
+          "id": "web-01",
+          "level": "beginner",
+          "title": "先選用途，再選版式",
+          "time": "建議 30–45 分鐘",
+          "requires": [],
+          "study": [
+            {
+              "url": "/templates/#site",
+              "kind": "template"
+            },
+            {
+              "url": "/services/brand-website/",
+              "kind": "service"
+            }
+          ],
+          "exercise": "用同一虛構品牌題目，選兩款現有網站風格，比較導覽、標題、主要入口與手機閱讀；設計一頁草稿。",
+          "checks": [
+            "能說明兩款風格分別適合何種使用情境",
+            "主要入口可從手機首屏辨識",
+            "使用虛構內容與自有素材"
+          ]
+        },
+        {
+          "id": "web-02",
+          "level": "intermediate",
+          "title": "建立可搜尋的教學網站",
+          "time": "建議 60–90 分鐘",
+          "requires": [
+            "web-01"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/geo-site-upgrade/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/templates/",
+              "kind": "template"
+            }
+          ],
+          "exercise": "寫十條虛構教學資料，固定編號、名稱、類別、來源；提供搜尋和空狀態，桌面與390px各驗一次。",
+          "checks": [
+            "搜尋編號、名稱與分類都有正確結果",
+            "空結果與缺資料有明確提示，不以舊結果冒充新結果",
+            "手機寬度無橫向捲動，鍵盤能選取入口"
+          ]
+        },
+        {
+          "id": "web-03",
+          "level": "professional",
+          "title": "部署前的 SEO、可讀性與資料驗收",
+          "time": "建議 90–150 分鐘",
+          "requires": [
+            "web-02"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/geo-site-upgrade/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/services/content-site/",
+              "kind": "service"
+            }
+          ],
+          "exercise": "為虛構教學網站建立標題、摘要、canonical、來源、網站地圖、結構化資料及改版回退清單；只作候選，不改現有網站。",
+          "checks": [
+            "可見內容與結構化資料一致，原網址與來源保留",
+            "390px和桌面可操作，焦點可見，無假互動",
+            "私有資料、帳號權限及正式發布需另行驗收"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "name": "互動與程式原型",
+      "audience": "想自行製作遊戲或互動工具的人",
+      "path": [
+        {
+          "id": "dev-01",
+          "level": "beginner",
+          "title": "認識互動流程與遊戲原型",
+          "time": "建議 30–45 分鐘",
+          "requires": [],
+          "study": [
+            {
+              "url": "/tutorials/pocket-gp-fpv/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "畫出一個虛構小遊戲的開始畫面、操控規則與結束條件；使用自製方塊或文字，不需要安裝工具。 再用三個 HTML 按鈕或連結做可點試作品，核對三種狀態。",
+          "checks": [
+            "三個狀態及切換條件都有定義",
+            "點按、拖動或鍵盤至少一種真正可操作",
+            "音效、角色或圖像有合法來源或自製"
+          ]
+        },
+        {
+          "id": "dev-02",
+          "level": "intermediate",
+          "title": "組合可驗收的互動行為",
+          "time": "建議 45–90 分鐘",
+          "requires": [
+            "dev-01"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/pocket-gp-fpv/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/claude-codex/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "用一個原創互動卡或簡易遊戲展示三種不同狀態；先在離線或隔離環境試，再查手機與鍵盤控制。",
+          "checks": [
+            "每個輸入對應一個可測量的畫面改變",
+            "異常、重置、空狀態清楚",
+            "不同裝置的互動結果另記，不把模擬當正式驗收"
+          ]
+        },
+        {
+          "id": "dev-03",
+          "level": "professional",
+          "title": "把原型整理成可交接的工程包",
+          "time": "建議 90–150 分鐘",
+          "requires": [
+            "dev-02"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/code/",
+              "kind": "preparing"
+            }
+          ],
+          "exercise": "專業路線目前先做實戰檢查表：原始碼、版本、依賴、重現步驟、測試、資安及回退；完整程式設計系列仍待上架。",
+          "checks": [
+            "原型能從獨立環境重現，不依賴秘密或私人憑證",
+            "主要互動可測並列明未測限制",
+            "正式發布前有安全、相容性及回退驗收"
+          ]
+        }
+      ]
+    }
+  ]
+}
