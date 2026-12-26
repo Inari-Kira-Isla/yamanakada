@@ -848,3 +848,11 @@ html.lp-static .lp [data-lp-reveal] { opacity: 1 !important; transform: none !im
 /* 教學 hub「返回教學分類」一行（導覽列下面） */
 .lp-shell.lp-back { background: var(--lp-paper); border-bottom: var(--lp-b-thin) solid var(--lp-ink); font: 600 var(--lp-fs-label)/1.6 var(--lp-font-mono); }
 .lp-shell.lp-back a { color: var(--lp-ink) !important; display: inline-block; padding: 12px 0; } /* 觸控目標 ≥44px */
+
+/* Progressive learning entry; generated inside the existing tutorials marker. */
+.lp-cats .cat-card--learningpath { grid-column: 1/-1; --cat: #4338CA; gap: 12px; }
+.lp-cats .cat-card--learningpath .sr-home-kicker { color:#4338ca; font:700 var(--lp-fs-label)/1.4 var(--lp-font-mono); letter-spacing:.07em; }
+.lp-cats .cat-card--learningpath .sr-home-levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; }
+.lp-cats .cat-card--learningpath .sr-home-levels span { background:#eef0ff; border:1px solid #7678a8; padding:8px 11px; color:#2e276d; font-size:.94rem; min-width:0; }
+.lp-cats .cat-card--learningpath .sr-home-levels strong { display:block; font-size:1.12rem; }
+@media(max-width:600px){ .lp-cats .cat-card--learningpath .sr-home-levels {grid-template-columns:minmax(0,1fr);} }

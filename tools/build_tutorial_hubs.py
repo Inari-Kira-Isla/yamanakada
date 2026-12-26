@@ -71,8 +71,8 @@ INDEX_EXTRA_CSS: str = """    .hero { background: #1e293b; }
     .sec .more { display: inline-block; margin-top: 14px; font-size: 0.95rem; }
 """
 
-INDEX_TITLE: str = "全部教學"
-INDEX_DESC: str = "靈動智境全部 AI 教學總覽：短片製作、AI 工具、遊戲設計、程式設計四個分類，每篇附日期同連結。"
+INDEX_TITLE: str = "AI 實戰學院｜全部教學"
+INDEX_DESC: str = "靈動智境 AI 實戰學院：初級、中級、專業分級學習，涵蓋 AI 工具、創意影像、網站設計及互動原型；保留全部教學分類與文章。"
 
 
 def cat_css() -> str:
@@ -107,7 +107,7 @@ def cards(c: dict[str, Any], ts: list[dict[str, Any]]) -> str:
 
 
 def page(*, title: str, desc: str, url: str, robots: str, jsonld: dict[str, Any], css: str,
-         kicker: str, h1: str, lead: str, main: str, pixel_path: str, sh: dict[str, str]) -> str:
+         kicker: str, h1: str, lead: str, main: str, pixel_path: str, sh: dict[str, str], extra_head: str = "") -> str:
     """組成一頁 hub HTML。
 
     Args:
@@ -152,7 +152,7 @@ def page(*, title: str, desc: str, url: str, robots: str, jsonld: dict[str, Any]
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 {indent(sh["head"])}
-  <style>
+{extra_head}  <style>
 {css}
   </style>
 </head>
@@ -208,6 +208,71 @@ def hub(c: dict[str, Any], sh: dict[str, str]) -> str:
                 pixel_path=f'/tutorials/{c["slug"]}/', sh=sh)
 
 
+PATHS = json.loads((ROOT / "tutorials" / "learning-paths.json").read_text(encoding="utf-8"))
+LABELS = {"tutorial":"站內教學","template":"公開模版","service":"服務案例／參考","preparing":"教學準備中","reference":"公開參考資料"}
+EXTERNAL_HOSTS = {"inari-kira-isla.github.io","help.openai.com","docs.grok.com","modelcontextprotocol.io","docs.openclaw.ai","developers.google.com","www.w3.org"}
+
+def learning_paths() -> str:
+    """Generate static, indexable role/level curriculum; local JS only enhances self-checks."""
+    from urllib.parse import urlsplit
+    levels = {l["id"]:l["name"] for l in PATHS["levels"]}
+    titles = {x["id"]:x["title"] for t in PATHS["tracks"] for x in t["path"]}
+    tutorial_titles = {x["url"]:x["title"] for cat in DATA["categories"] for x in cat["tutorials"]}
+    local_titles = {"/templates/#site":"網站設計模版","/templates/":"模版總覽","/services/brand-website/":"品牌網站服務介紹","/services/content-site/":"內容網站服務介紹","/services/short-video/":"短片服務介紹","/tutorials/code/":"程式設計教學（準備中）"}
+    seen = set()
+    sections = []
+    for t in PATHS["tracks"]:
+        milestones = []
+        for x in t["path"]:
+            xid = x["id"]
+            assert re.fullmatch(r"[A-Za-z0-9-]+",xid) and xid not in seen
+            assert all(r in seen for r in x["requires"]) and x["level"] in levels and x["checks"]
+            seen.add(xid)
+            refs = []
+            for ref in x["study"]:
+                u=ref["url"]
+                k=ref["kind"]
+                if k=="reference":
+                    parsed=urlsplit(u)
+                    assert parsed.scheme=="https" and parsed.hostname in EXTERNAL_HOSTS and not parsed.username
+                    title=ref["title"]
+                else:
+                    assert u in tutorial_titles or u in local_titles
+                    title=tutorial_titles.get(u,local_titles.get(u))
+                label = ("公開歷史資料索引（內容待核）" if k=="reference" and "inari-kira-isla.github.io" in u else "官方參考文件（實作需另驗）" if k=="reference" else LABELS[k])
+                note=f'<small>{E(ref["note"])}</small>' if ref.get("note") else ''
+                refs.append(f'<li><small>{E(label)}</small><a href="{E(u,quote=True)}">{E(title)}</a>{note}</li>')
+            study='<ul class="sr-study">'+''.join(refs)+'</ul>' if refs else ''
+            req='、'.join(titles[r] for r in x["requires"]) or '無'
+            checks=''.join(f'<label><input type="checkbox" data-check="{j}" disabled><span>{E(v)}</span></label>' for j,v in enumerate(x["checks"]))
+            deliver=f'<p><strong>交付物：</strong>{E(x["deliverable"])}</p>' if x.get("deliverable") else ''
+            objectives=f'<p><strong>目標：</strong>{E("；".join(x["objectives"]))}</p>' if x.get("objectives") else ''
+            milestones.append(f'<article class="sr-milestone" id="{xid}" data-track="{t["id"]}" data-level="{x["level"]}" data-requires="{",".join(x["requires"])}"><span class="sr-difficulty">{levels[x["level"]]}</span><h4>{E(x["title"])}</h4><p class="sr-micro">{xid} · {E(x["time"])}<br>前置練習：{E(req)}</p>{objectives}{study}<p class="sr-practice"><strong>實作：</strong>{E(x["exercise"])}</p>{deliver}<details class="sr-checks"><summary>作品驗收清單（{len(x["checks"])} 項）</summary>{checks}</details><p class="sr-stage">自查尚未載入</p></article>')
+        sections.append(f'<section class="sr-path-track" id="track-{t["id"]}" data-track="{t["id"]}"><h3>{E(t["name"])}</h3><p class="sr-audience">{E(t["audience"])}</p><div class="sr-path-grid">'+"\n".join(milestones)+'</div></section>')
+    level_list=''.join(f'<li><b>{E(l["name"])}</b><span>{E(l["goal"])}</span></li>' for l in PATHS["levels"])
+    nav=''.join(f'<a href="#track-{t["id"]}" data-role-link="{t["id"]}">{E(t["name"])}</a>' for t in PATHS["tracks"])
+    filters=''.join(f'<option value="{l["id"]}">{E(l["name"])}</option>' for l in PATHS["levels"])
+    return f"""<section class="sr-paths" id="learning-paths" aria-labelledby="sr-heading">
+<div class="sr-path-intro"><div class="sr-path-eyebrow">SMART REALM AI · LEARNING</div><h2 id="sr-heading">{E(PATHS["headline"])}</h2><p>{E(PATHS["description"])}</p><ol class="sr-level-overview">{level_list}</ol></div>
+<details class="sr-assess" id="sr-assessment" hidden>
+  <summary>不知從哪個程度開始？3 題自我評估（選填）</summary>
+  <p>按自己目前能獨立做到的事回答，不是考試或認證，不會自動完成任何練習。</p>
+  <form id="sr-assess-form">
+    <fieldset><legend>1. 我能清楚定義要做的作品、輸入、限制與驗收要求。</legend><div class="sr-answer"><label><input type="radio" name="sr-q1" value="yes"> 能獨立做到</label><label><input type="radio" name="sr-q1" value="no"> 尚需指引</label></div></fieldset>
+    <fieldset><legend>2. 我能核對第一手來源，並對自己的草稿或互動作品做實際測試及修正。</legend><div class="sr-answer"><label><input type="radio" name="sr-q2" value="yes"> 能獨立做到</label><label><input type="radio" name="sr-q2" value="no"> 尚需指引</label></div></fieldset>
+    <fieldset><legend>3. 我能由需求到交付，整理來源、版本、權限、品質驗收及回退方式，使他人可以重現。</legend><div class="sr-answer"><label><input type="radio" name="sr-q3" value="yes"> 能獨立做到</label><label><input type="radio" name="sr-q3" value="no"> 尚需指引</label></div></fieldset>
+    <div class="sr-assess-actions"><button type="submit" class="sr-path-secondary">查看建議程度</button><button type="reset" class="sr-path-secondary">清除答案／重選</button></div>
+    <p id="sr-assess-result" aria-live="polite"></p><button type="button" class="sr-path-secondary" id="sr-assess-apply" disabled>套用建議難度</button>
+  </form>
+  <p class="sr-micro">答案不會儲存或發送。可隨時改選下面的難度，之前的練習自查不受影響。</p>
+</details>
+<h3>你想先做成甚麼？</h3><nav class="sr-role-nav" aria-label="學習方向">{nav}</nav>
+<div class="sr-progress"><label>難度 <select id="sr-level"><option value="all">全部</option>{filters}</select></label><output id="sr-path-progress" aria-live="polite">學習自查載入中</output><button type="button" class="sr-path-secondary" id="sr-show-all" hidden>全部方向</button><a id="sr-next" href="#learning-paths" hidden>繼續練習</a></div>
+<noscript><p>你仍可閱讀全部練習及教材；開啟 JavaScript 方可使用篩選及本機自查。</p></noscript>
+{"".join(sections)}
+<p class="sr-path-notice">自查只儲存在目前瀏覽器，並不會發送至伺服器；正式發布、工具使用權及素材許可需自行核對。下方保留原有教學分類。</p><a class="sr-path-secondary" href="#all-tutorials">查看全部教學文章</a></section><h2 id="all-tutorials">全部原有教學</h2>"""
+
+
 def index_page(sh: dict[str, str]) -> str:
     """tutorials/index.html：全部分類同教學總覽（資料全部嚟自 categories.json）。"""
     secs: list[str] = []
@@ -230,13 +295,18 @@ def index_page(sh: dict[str, str]) -> str:
           "mainEntity": {"@type": "ItemList", "itemListElement": items}}
     css = BASE_CSS.format(color="#1e293b", soft="#f1f5f9", cat_css=cat_css()) + "\n" + INDEX_EXTRA_CSS.rstrip("\n")
     return page(title=INDEX_TITLE, desc=INDEX_DESC, url=url, robots="index, follow", jsonld=ld, css=css,
-                kicker="教學總覽", h1=INDEX_TITLE, lead=INDEX_DESC, main="\n".join(secs),
-                pixel_path="/tutorials/", sh=sh)
+                kicker="教學總覽", h1=INDEX_TITLE, lead=INDEX_DESC, main=learning_paths() + "\n" + "\n".join(secs),
+                pixel_path="/tutorials/", sh=sh, extra_head='  <link rel="stylesheet" href="/assets/learning-paths.css">\n  <script src="/assets/learning-paths.js" defer></script>\n')
 
 
 def home_cards() -> str:
     """首頁教學分類卡（marker 內容）：冇 emoji、冇 inline style，色由 landing.css .cat-card--<slug> 提供。"""
-    out = []
+    out = ["""      <a class="cat-card cat-card--learningpath" href="/tutorials/#learning-paths">
+        <h3>AI 實戰學院｜分級學習路線</h3>
+        <p>按你的工作目標，由基礎練習走到完整作品與品質驗收。</p>
+        <div class="sr-home-levels"><span>初級 · 先做一個練習</span><span>中級 · 組合實戰技巧</span><span>專業 · 建立交付規格</span></div>
+        <span class="cat-count">選擇角色，開始學習 &rarr;</span>
+      </a>"""]
     for c in DATA["categories"]:
         n = len(c["tutorials"])
         status = f"{n} 篇教學" if n else "準備中，陸續上架"
