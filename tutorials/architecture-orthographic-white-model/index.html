@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-Hant"><head><script>/* smartrealm-move */if(/github\.io$/.test(location.hostname)){location.replace('https://smartrealm.vercel.app'+location.pathname.replace(/^\/yamanakada/,'')+location.search+location.hash)}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正投影到可靠白模：未知尺寸不靠外觀補齊 | 靈動智境</title><meta name="description" content="用虛構霧岬展亭練習正投影、米／毫米換算、控制點及未知尺寸。"><meta name="robots" content="index, follow, max-snippet:-1"><link rel="canonical" href="https://smartrealm.vercel.app/tutorials/architecture-orthographic-white-model/"><link rel="llms-txt" href="https://smartrealm.vercel.app/llms.txt"><meta property="og:title" content="正投影到可靠白模：未知尺寸不靠外觀補齊"><meta property="og:description" content="用虛構霧岬展亭練習正投影、米／毫米換算、控制點及未知尺寸。"><meta property="og:type" content="article"><meta property="og:url" content="https://smartrealm.vercel.app/tutorials/architecture-orthographic-white-model/"><meta property="og:image" content="https://smartrealm.vercel.app/images/og-image.jpg"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI"><meta property="article:published_time" content="2026-12-26"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://smartrealm.vercel.app/tutorials/architecture-orthographic-white-model/#article",
+      "headline": "正投影到可靠白模：未知尺寸不靠外觀補齊",
+      "description": "用虛構霧岬展亭練習正投影、米／毫米換算、控制點及未知尺寸。",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "zh-Hant",
+      "author": {
+        "@type": "Organization",
+        "name": "靈動智境人工智能 SMART REALM AI",
+        "url": "https://smartrealm.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "靈動智境人工智能 SMART REALM AI",
+        "url": "https://smartrealm.vercel.app/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://smartrealm.vercel.app/tutorials/architecture-orthographic-white-model/"
+      },
+      "image": "https://smartrealm.vercel.app/images/og-image.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://smartrealm.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "教學",
+          "item": "https://smartrealm.vercel.app/tutorials/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "短片製作",
+          "item": "https://smartrealm.vercel.app/tutorials/film/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "正投影到可靠白模：未知尺寸不靠外觀補齊",
+          "item": "https://smartrealm.vercel.app/tutorials/architecture-orthographic-white-model/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "未知道屋坡高度，可以猜1米嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不可以。把它保留為未知或概念線框，並標明無尺標。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一定要安裝Blender嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要；紙筆三視圖及計算表也可以提交，但不得稱已建真3D。"
+          }
+        }
+      ]
+    }
+  ]
+}</script><link rel="stylesheet" href="/assets/tutorial-practice.css"><link rel="stylesheet" href="/assets/architecture-lessons.css"><script src="/assets/architecture-lessons.js" defer></script></head><body><header class="tp-top"><a href="/">SMART REALM AI 靈動智境</a><nav aria-label="導覽"><a href="/tutorials/">教學</a> · <a href="/tutorials/#track-architecture">建築影像學習路線</a></nav></header><main class="tp-wrap" id="main"><article><nav class="tp-breadcrumb" aria-label="麵包屑"><a href="/">首頁</a> / <a href="/tutorials/">教學</a> / <a href="/tutorials/film/">短片製作</a></nav><p class="tp-meta">SR-ARCH-L01 · 初級 · 45–60分鐘 · <time datetime="2026-12-26">2026-12-26</time> · 版本 r1</p><h1>正投影到可靠白模：未知尺寸不靠外觀補齊</h1><p class="tp-lead">用虛構霧岬展亭練習正投影、米／毫米換算、控制點及未知尺寸。</p><div class="tp-note"><strong>原創虛構教材：</strong>霧岬展亭不是澳門真實建築、客戶或歷史復原；所有練習均為原創合成資料，沒有第三方素材、音樂、實際成片、額度或付款。</div><h2>立即練習：確認尺度</h2><form id="sa-dimension" class="tp-card"><div class="tp-grid"><label>外長（m）<input required type="number" step="0.01" id="sa-width"></label><label>外深（m）<input required type="number" step="0.01" id="sa-depth"></label><label>檐口高（m）<input required type="number" step="0.01" id="sa-height"></label><label>入口寬（m）<input required type="number" step="0.01" id="sa-door"></label></div><label class="sa-check"><input type="checkbox" id="sa-unknown"> 門高及坡高未知、舊6.2m保留HOLD</label><button>驗算</button><output id="sa-result" aria-live="polite">尚未驗算</output></form><svg class="tp-figure" viewBox="0 0 360 240" role="img" aria-label="合成平面圖6米乘4米，南入口1.5米"><rect x="60" y="44" width="240" height="160" fill="#edf6ff" stroke="#174bb1" stroke-width="2"/><path d="M150 204h60" stroke="#fff" stroke-width="5"/><path d="M150 204h60" stroke="#a9691d" stroke-dasharray="5 5" stroke-width="3"/><g font-size="13" fill="#17223a"><text x="160" y="30">6 m</text><text x="16" y="128">4 m</text><text x="147" y="223">1.5 m 入口</text><text x="147" y="120">合成平面</text><text x="310" y="55">北 ↑</text></g></svg><p>此圖是正投影比例示意，不是3D模型。</p><p><a download href="/tutorials/architecture-fixtures/01-dimensions.csv">下載合成尺寸表</a></p><h2>完整實作步驟</h2><p>初級 45–60分鐘；先讀<a href="/tutorials/heritage-evidence-reconstruction-labels/">已有史料核查及復原標籤</a>，本課不重做其虛構拱門證據矩陣。</p><p><strong>目標：</strong> 對比m/mm、正投影、相機視角；學會為模型留下可重做尺寸和控制點紀錄。</p><p>練習資料（全虛構）：S01-v1平面外長6000mm、深4000mm、南面入口寬1500mm，門高未知；S02-v1檐口高3000mm，屋坡高度未知；S03-v1斜視草圖「屋頂約1米」無尺標，只是概念；S04-v0舊草圖外長6200mm，版本衝突待核。詳細原創合成起始資料見 fixture.json。</p><p class="sa-step">1. 單位Metric，1 unit=1m；原點地面中心，x東西、y南北、z高。將S01/S02換算6×4×3m。Blender如已安裝：立方體尺寸面板6/4/3、中心(0,0,1.5)。方盒只代表白模包絡，並非真實牆厚與室內。</p><p class="sa-step">2. 南面入口用線標 x=-0.75至+0.75m、y=-2m；門高未知不開任意高度洞。坡高未知，保持空白或以另一透明概念線框圖層示警；保留未知可切換，不當實測。</p><p class="sa-step">3. 三視圖同尺標控制點C1(-3,-2,0)、C2(3,-2,0)、C3(-3,2,0)，校驗C1→C2=6m、C1→C3=4m、檐3m。把6.2m舊草圖記衝突，不用它覆蓋v1。</p><p class="sa-step">4. 打開<a href="/templates/editing-effects/">ED總頁</a>，搜尋ED006（靜態分割）分隔50%，並列自己的正投影/概念圖，比例固定且標清兩種證據；再搜尋ED012（靜態留白）38%→62%主體位置，比較如何留標籤空間。</p><p class="sa-step">5. 輸出來源ID、版本、單位、已知/未知、模型revision；若沒Blender，就交原創等比例三視圖及計算表，不能寫成已建真3D。</p><p><strong>提交：</strong> 01-dimensions.csv、三視圖、mini README（來源、單位、未知、版本）；實做者另交 pavilion-r1.blend 和實際建模畫面。</p><p><strong>驗收：</strong> 6/4/3m尺度與1.5m入口寬皆正確；控制點及方向正確；門高/屋坡未證不補造；舊v0留為HOLD；ED006/012同尺標、清楚可讀。標準答案6m、4m、3m、1.5m，門高與屋坡未知，6.2m待核。任一誤認真景點或未知當實測即不通過。</p><h2>評分門檻</h2><p>證據、可重做、準確、操作、權利各4分；16/20且無阻斷才進下一階段。未知當事實、未授權素材、假成片或假測試一律HOLD。</p><h2>常見問題</h2><details><summary>未知道屋坡高度，可以猜1米嗎？</summary><p>不可以。把它保留為未知或概念線框，並標明無尺標。</p></details><details><summary>一定要安裝Blender嗎？</summary><p>不需要；紙筆三視圖及計算表也可以提交，但不得稱已建真3D。</p></details><div class="tp-links"><a href="/tutorials/#SR-ARCH-L01">返回學習自查</a><a href="/tutorials/architecture-fixtures/fixture.json">原創合成資料 v1</a><a href="/tutorials/architecture-12-second-edl/">下一課</a></div></article></main><footer class="tp-footer"><a href="/tutorials/">返回靈動智境教學</a> · 原創虛構練習，不是正式認證。</footer></body></html>

@@ -1,0 +1,8 @@
+source_id,version,dimension,raw_mm,expected_m,status
+S01,v1,width,6000,6,given
+S01,v1,depth,4000,4,given
+S01,v1,door_width,1500,1.5,given
+S02,v1,eave_height,3000,3,given
+S01,v1,door_height,,,unknown
+S02,v1,roof_rise,,,unknown
+S04,v0,width,6200,,conflict HOLD

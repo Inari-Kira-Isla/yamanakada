@@ -1,0 +1,40 @@
+{
+  "schema": "synthetic-artifact-manifest/1",
+  "asset_version": "r1",
+  "rights": "original synthetic exercise",
+  "public_candidate": true,
+  "artifacts": [
+    {
+      "path": "fixture.json",
+      "bytes": 2206,
+      "sha256": "4d642d8e7cb62f9a4a68549ba7056f64b0f0d0d2a2a1dd2d154f7d4f5c67755a",
+      "mime": "application/json",
+      "asset_version": "r1",
+      "rights": "original synthetic exercise"
+    },
+    {
+      "path": "01-dimensions.csv",
+      "bytes": 259,
+      "sha256": "d3675bc5a11824465a5467fec977221eb2453e1e6a7f2b8d88a0d1f4db7ab0ad",
+      "mime": "text/csv",
+      "asset_version": "r1",
+      "rights": "original synthetic exercise"
+    },
+    {
+      "path": "02-edl.csv",
+      "bytes": 182,
+      "sha256": "9cdc6a72c5812708adbe133d6bc21f8d44f867a5e6ab4ac10d965a727aeda6af",
+      "mime": "text/csv",
+      "asset_version": "r1",
+      "rights": "original synthetic exercise"
+    },
+    {
+      "path": "evidence.json",
+      "bytes": 611,
+      "sha256": "32f5fa665035dccc5cafca943640472bda69da95c44f47b5045a3ce291744fd3",
+      "mime": "application/json",
+      "asset_version": "r1",
+      "rights": "original synthetic exercise"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-Hant"><head><script>/* smartrealm-move */if(/github\.io$/.test(location.hostname)){location.replace('https://smartrealm.vercel.app'+location.pathname.replace(/^\/yamanakada/,'')+location.search+location.hash)}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12秒無聲短片：逐幀時碼、切點與證據對齊 | 靈動智境</title><meta name="description" content="練習24fps、288幀無聲EDL、切點、來源標籤及逐格驗收。"><meta name="robots" content="index, follow, max-snippet:-1"><link rel="canonical" href="https://smartrealm.vercel.app/tutorials/architecture-12-second-edl/"><link rel="llms-txt" href="https://smartrealm.vercel.app/llms.txt"><meta property="og:title" content="12秒無聲短片：逐幀時碼、切點與證據對齊"><meta property="og:description" content="練習24fps、288幀無聲EDL、切點、來源標籤及逐格驗收。"><meta property="og:type" content="article"><meta property="og:url" content="https://smartrealm.vercel.app/tutorials/architecture-12-second-edl/"><meta property="og:image" content="https://smartrealm.vercel.app/images/og-image.jpg"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI"><meta property="article:published_time" content="2026-12-26"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://smartrealm.vercel.app/tutorials/architecture-12-second-edl/#article",
+      "headline": "12秒無聲短片：逐幀時碼、切點與證據對齊",
+      "description": "練習24fps、288幀無聲EDL、切點、來源標籤及逐格驗收。",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "zh-Hant",
+      "author": {
+        "@type": "Organization",
+        "name": "靈動智境人工智能 SMART REALM AI",
+        "url": "https://smartrealm.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "靈動智境人工智能 SMART REALM AI",
+        "url": "https://smartrealm.vercel.app/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://smartrealm.vercel.app/tutorials/architecture-12-second-edl/"
+      },
+      "image": "https://smartrealm.vercel.app/images/og-image.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://smartrealm.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "教學",
+          "item": "https://smartrealm.vercel.app/tutorials/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "短片製作",
+          "item": "https://smartrealm.vercel.app/tutorials/film/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "12秒無聲短片：逐幀時碼、切點與證據對齊",
+          "item": "https://smartrealm.vercel.app/tutorials/architecture-12-second-edl/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "12秒24fps的末幀是多少？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "總數288幀，從0計算末幀287，end-exclusive為288。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "沒有影片能完成這課嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可交時間碼預演表及手繪關鍵格，必須明示未渲染。"
+          }
+        }
+      ]
+    }
+  ]
+}</script><link rel="stylesheet" href="/assets/tutorial-practice.css"><link rel="stylesheet" href="/assets/architecture-lessons.css"><script src="/assets/architecture-lessons.js" defer></script></head><body><header class="tp-top"><a href="/">SMART REALM AI 靈動智境</a><nav aria-label="導覽"><a href="/tutorials/">教學</a> · <a href="/tutorials/#track-architecture">建築影像學習路線</a></nav></header><main class="tp-wrap" id="main"><article><nav class="tp-breadcrumb" aria-label="麵包屑"><a href="/">首頁</a> / <a href="/tutorials/">教學</a> / <a href="/tutorials/film/">短片製作</a></nav><p class="tp-meta">SR-ARCH-L02 · 中級 · 60–75分鐘 · <time datetime="2026-12-26">2026-12-26</time> · 版本 r1</p><h1>12秒無聲短片：逐幀時碼、切點與證據對齊</h1><p class="tp-lead">練習24fps、288幀無聲EDL、切點、來源標籤及逐格驗收。</p><div class="tp-note"><strong>原創虛構教材：</strong>霧岬展亭不是澳門真實建築、客戶或歷史復原；所有練習均為原創合成資料，沒有第三方素材、音樂、實際成片、額度或付款。</div><h2>立即練習：逐格預演</h2><div class="tp-stage"><label for="sa-frame">幀數 0–287（24fps）</label><input id="sa-frame" type="range" min="0" max="287" value="0" step="1"><output id="sa-frame-out" aria-live="polite">幀 0 · 0.000s · S01-v1</output><div id="sa-edl-card" class="sa-timeline-card">給定尺寸：6×4m｜ED001</div><p>拖動滑桿只切換逐幀來源標籤。本示例不是已渲染短片。</p></div><p><a download href="/tutorials/architecture-fixtures/02-edl.csv">下載原創EDL練習表</a></p><h2>完整實作步驟</h2><p>中級 60–75分鐘；前置L01，或使用合成fixture。參考<a href="/works/macau-architecture/dom-pedro-v-theatre/">崗頂劇院案例</a>的「影片狀態」和「來源」分開，勿使用其圖影。已有CR-I07講8秒文字動效，本課專做逐幀EDL及來源、輸出版本QC。</p><p><strong>目標：</strong> 從原創白模/紙形生成一個12秒靜音預演，以幀數和證據ID比較、重做及驗收。</p><p>使用自畫白矩形、藍色虛線、普通文字及自己的三視圖。24fps，12秒=288幀，選1920×1080或1080×1920（不可混稱），末幀287，end-exclusive 288。</p><div class="tp-table"><div class="sa-row"><b>幀範圍（含首不含尾）</b><span>時碼 · 原創來源與訊息 · ED</span></div><div class="sa-row"><b>[0,96)</b><span>0–4s · S01正投影、6×4m，模型r1 · ED001切點50%=局部2s/48幀，標尺字卡硬切</span></div><div class="sa-row"><b>[96,192)</b><span>4–8s · S02正視檐3m · ED003半徑45px，同形視線錨點；相鄰構圖同圓心</span></div><div class="sa-row"><b>[192,288)</b><span>8–12s · S03概念/屋坡未知，S04舊圖6.2m待核 · ED004斜片在局部1.2–2.8秒（24fps用29→67幀），斜角40px；ED010字幕底板80%起步</span></div></div><p class="sa-step">1. 到<a href="/templates/editing-effects/">ED總頁</a>依ID搜尋：ED001 40%與50% A/B，ED003 試45→55px但前後相同，ED004斜角40px與另一參數，ED010底板80→90%。每次只改一項，記錄結果；沒有實測明示。不把px當建築實測m。</p><p class="sa-step">2. EDL填 source_id、model_revision、start/end_frame、transition_id、visible_label、status；三段保持連續，首尾都有「教學虛構」「給定尺寸」「未知/待核」等標籤。</p><p class="sa-step">3. 每0.5秒抽查0,12…276幀，再抽查47/48、95/96、191/192、287幀。不漏格、不重疊、不遮標籤。相同尺寸、FPS、靜音比較A/B。先保留母版，再匯出預演。</p><p class="sa-step">4. 如已有ffprobe，用本機自製檔案驗：ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames -of json pavilion-r1.mp4 。預期24fps、288幀，實際輸出另存，不能把預期冒充已測；用工具另檢查無音軌。沒有影片就交時間碼預演表，明示未渲染。</p><p><strong>提交：</strong> 02-edl.csv、8張關鍵邊界格截圖或手繪格、02-qc.md（預期/實測分開）；真正渲染者加預演檔及SHA。</p><p><strong>驗收：</strong> 0–288連續無漏重；ED001局部48幀；同形錨點不跳、遮片是真的遮罩；字幕390px可讀且未知標籤保留；母版、來源、版本、測試狀態一致。只有預演表不能標完片。</p><h2>評分門檻</h2><p>證據、可重做、準確、操作、權利各4分；16/20且無阻斷才進下一階段。未知當事實、未授權素材、假成片或假測試一律HOLD。</p><h2>常見問題</h2><details><summary>12秒24fps的末幀是多少？</summary><p>總數288幀，從0計算末幀287，end-exclusive為288。</p></details><details><summary>沒有影片能完成這課嗎？</summary><p>可交時間碼預演表及手繪關鍵格，必須明示未渲染。</p></details><div class="tp-links"><a href="/tutorials/#SR-ARCH-L02">返回學習自查</a><a href="/tutorials/architecture-fixtures/fixture.json">原創合成資料 v1</a><a href="/tutorials/architecture-orthographic-white-model/">上一課</a><a href="/tutorials/architecture-evidence-case-page/">下一課</a></div></article></main><footer class="tp-footer"><a href="/tutorials/">返回靈動智境教學</a> · 原創虛構練習，不是正式認證。</footer></body></html>

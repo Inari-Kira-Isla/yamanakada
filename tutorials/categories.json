@@ -11,6 +11,21 @@
       "description": "用 AI 一個人做短片：拆參考、鎖角色、生成、剪接、後期，一步步跟住做。",
       "tutorials": [
         {
+          "title": "正投影到可靠白模：未知尺寸不靠外觀補齊",
+          "url": "/tutorials/architecture-orthographic-white-model/",
+          "date": "2026-12-26"
+        },
+        {
+          "title": "12秒無聲短片：逐幀時碼、切點與證據對齊",
+          "url": "/tutorials/architecture-12-second-edl/",
+          "date": "2026-12-26"
+        },
+        {
+          "title": "可查證網站案例頁：影片、主張、版本與權利一起交付",
+          "url": "/tutorials/architecture-evidence-case-page/",
+          "date": "2026-12-26"
+        },
+        {
           "title": "建築影像製作：史料核查、復原標註與公開權利",
           "url": "/tutorials/heritage-evidence-reconstruction-labels/",
           "date": "2026-12-26"

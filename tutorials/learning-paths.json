@@ -1090,6 +1090,108 @@
           ]
         }
       ]
+    },
+    {
+      "id": "architecture",
+      "name": "建築影像實戰｜由白模到網站",
+      "audience": "建築、3D、影像與可查證案例製作；全程虛構素材",
+      "path": [
+        {
+          "id": "SR-ARCH-L01",
+          "level": "beginner",
+          "title": "正投影到可靠白模：未知尺寸不靠外觀補齊",
+          "time": "建議 45–60分鐘",
+          "requires": [],
+          "study": [
+            {
+              "url": "/tutorials/architecture-orthographic-white-model/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/heritage-evidence-reconstruction-labels/",
+              "kind": "tutorial",
+              "note": "原有史料核查方法，非本課重做。"
+            }
+          ],
+          "exercise": "用虛構霧岬展亭練習正投影、米／毫米換算、控制點及未知尺寸。",
+          "checks": [
+            "將6000/4000/3000mm換算成6/4/3m",
+            "固定控制點及南面入口位置",
+            "門高與屋脊未知不補造",
+            "保留衝突舊版和來源"
+          ],
+          "deliverable": "一份尺寸表、等比例三視圖、來源/版本README；有工具才另交白模。",
+          "objectives": [
+            "分辨正投影及概念視角",
+            "留下可重做尺度及控制點"
+          ]
+        },
+        {
+          "id": "SR-ARCH-L02",
+          "level": "intermediate",
+          "title": "12秒無聲短片：逐幀時碼、切點與證據對齊",
+          "time": "建議 60–75分鐘",
+          "requires": [
+            "SR-ARCH-L01"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/architecture-12-second-edl/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/heritage-evidence-reconstruction-labels/",
+              "kind": "tutorial",
+              "note": "原有史料核查方法，非本課重做。"
+            }
+          ],
+          "exercise": "練習24fps、288幀無聲EDL、切點、來源標籤及逐格驗收。",
+          "checks": [
+            "0–288幀連續無重疊",
+            "切點及來源、模型版本一致",
+            "未知與虛構標籤保留",
+            "實際輸出及預期分開"
+          ],
+          "deliverable": "EDL.csv、8個關鍵邊界格、QC表；只有真正渲染者交影片及SHA。",
+          "objectives": [
+            "建立可重做的逐幀EDL",
+            "分辨未渲染預演和完成影片"
+          ]
+        },
+        {
+          "id": "SR-ARCH-L03",
+          "level": "professional",
+          "title": "可查證網站案例頁：影片、主張、版本與權利一起交付",
+          "time": "建議 75–90分鐘",
+          "requires": [
+            "SR-ARCH-L01",
+            "SR-ARCH-L02"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/architecture-evidence-case-page/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/heritage-evidence-reconstruction-labels/",
+              "kind": "tutorial",
+              "note": "原有史料核查方法，非本課重做。"
+            }
+          ],
+          "exercise": "核對合成證據、時碼、來源版本及檔案SHA；故障保持HOLD。",
+          "checks": [
+            "每段時間碼對應來源及版本",
+            "無影片明示未渲染",
+            "缺素材/版本錯/hash漂移拒驗",
+            "手機及鍵盤可用、權利無誤"
+          ],
+          "deliverable": "03-index.html、evidence.json、artifact-manifest.json、實際截圖與4例回歸。",
+          "objectives": [
+            "建立可查證的案例頁",
+            "以失敗門檻阻止偽造交付"
+          ]
+        }
+      ]
     }
   ]
 }
