@@ -1,0 +1,26 @@
+{
+  "schema": "smartrealm-public-template-demos/1",
+  "updated": "2026-12-26",
+  "demos": [
+    {
+      "id": "immersive-bookstore",
+      "name": "藍天浮書之境｜沉浸式書店概念模板",
+      "kind": "網站互動示範",
+      "url": "/templates/immersive-bookstore/",
+      "description": "原創沉浸式商業網站概念，展示 12 本虛構書、432 個展示書本實例，可拖曳探索、搜尋、選書與翻頁；提供裝置相容的 Canvas 替代呈現。",
+      "scope": "原創概念示範；不是實際客戶網站、真實館藏或購買服務。",
+      "action": "探索書店概念模板",
+      "rights": "公開原創示例；未授權素材與客戶資料不在本示範內。"
+    },
+    {
+      "id": "editing-effects",
+      "name": "剪片動態特效參考模板",
+      "kind": "剪片特效示範",
+      "url": "/templates/editing-effects/",
+      "description": "ED001–ED012 共12款原創剪片參考：10款無聲時間軸動畫、2款靜態構圖調整；支援篩選、播放、移動時間軸、參數調整及複製方法。",
+      "scope": "原創幾何參考；無原影片、音樂、客戶或內部資料；不是已交付影片成品。",
+      "action": "選擇剪片參考模板",
+      "rights": "公開原創示例；不包含第三方影片、音樂、商標或私人素材。"
+    }
+  ]
+}

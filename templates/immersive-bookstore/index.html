@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=yes">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#d5efff">
+<title>藍天浮書之境｜沉浸式書店概念模板｜靈動智境 SMART REALM AI</title>
+
+<link rel="preload" href="covers.webp" as="image"><link rel="preload" href="day-sky.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<meta name="description" content="原創沉浸式商業網站概念，展示 12 本虛構書、432 個展示書本實例，可拖曳探索、搜尋、選書與翻頁；提供裝置相容的 Canvas 替代呈現。 原創概念示範；不是實際客戶網站、真實館藏或購買服務。"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://smartrealm.vercel.app/templates/immersive-bookstore/"><link rel="llms-txt" href="https://smartrealm.vercel.app/llms.txt">
+<meta property="og:title" content="藍天浮書之境｜沉浸式書店概念模板｜靈動智境 SMART REALM AI"><meta property="og:description" content="原創沉浸式商業網站概念，展示 12 本虛構書、432 個展示書本實例，可拖曳探索、搜尋、選書與翻頁；提供裝置相容的 Canvas 替代呈現。 原創概念示範；不是實際客戶網站、真實館藏或購買服務。"><meta property="og:type" content="website"><meta property="og:url" content="https://smartrealm.vercel.app/templates/immersive-bookstore/"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="靈動智境人工智能 SMART REALM AI"><meta property="og:image" content="https://smartrealm.vercel.app/images/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://smartrealm.vercel.app/templates/immersive-bookstore/#webpage","name":"藍天浮書之境｜沉浸式書店概念模板","description":"原創沉浸式商業網站概念，展示 12 本虛構書、432 個展示書本實例，可拖曳探索、搜尋、選書與翻頁；提供裝置相容的 Canvas 替代呈現。 原創概念示範；不是實際客戶網站、真實館藏或購買服務。","url":"https://smartrealm.vercel.app/templates/immersive-bookstore/","inLanguage":"zh-Hant","isPartOf":{"@type":"WebSite","name":"靈動智境人工智能 SMART REALM AI","url":"https://smartrealm.vercel.app/"},"publisher":{"@type":"Organization","name":"靈動智境人工智能 SMART REALM AI","url":"https://smartrealm.vercel.app/"},"dateModified":"2026-12-26","genre":"網站互動示範"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://smartrealm.vercel.app/"},{"@type":"ListItem","position":2,"name":"模版庫","item":"https://smartrealm.vercel.app/templates/"},{"@type":"ListItem","position":3,"name":"藍天浮書之境｜沉浸式書店概念模板","item":"https://smartrealm.vercel.app/templates/immersive-bookstore/"}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="mark" viewBox="0 0 56 48"><g stroke-width="1.65"><path d="M28 40C23 32 14 29 5 30L2 12Q17 11 28 22Q39 11 54 12L51 30C42 29 33 32 28 40Z"/><path d="M28 40C22 36 16 34 3 35M28 40C34 36 40 34 53 35M28 22V39M10 15L12 25Q22 27 28 36M46 15L44 25Q34 27 28 36"/></g><path d="M28 0L30 7L36 9L30 11L28 18L26 11L20 9L26 7Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16L21.5 21.5"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5.5 4.4Q5.5 2.8 7.2 2.8H16.8Q18.5 2.8 18.5 4.4V21L12 16.8L5.5 21Z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 9a8.4 8.4 0 1 1 .5 7M4 3v6h6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5.8" y="4" width="4.2" height="16" rx="1"/><rect x="14" y="4" width="4.2" height="16" rx="1"/></g></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4V20L20 12Z" fill="currentColor"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol><symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M7 12.5V5a1.65 1.65 0 1 1 3.3 0v6-8a1.65 1.65 0 1 1 3.3 0v8-6a1.65 1.65 0 1 1 3.3 0v7-4.5a1.65 1.65 0 1 1 3.3 0v6c0 5.7-2.7 8-7.1 8-3 0-4.6-.6-6.4-3L2.5 13a1.8 1.8 0 0 1 2.7-2.3L7 12.5Z"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</defs></svg>
+<main id="world">
+<div id="heavens"><div id="sky"></div><canvas id="dust"></canvas><canvas id="frozen"></canvas><div class="shade"></div></div>
+<canvas id="scene" aria-label="立體書海。拖曳旋轉，滾動或雙指縮放，點選書本翻閱。鍵盤可用方向鍵移動，按 Enter 選書。" tabindex="0"></canvas>
+<div id="tint"></div>
+<section id="explore">
+<header>
+<div class="identity"><svg class="brandicon"><use href="#mark"/></svg><div><h1>藍天浮書之境</h1><span><a href="/templates/#concept-demos" aria-label="返回靈動智境模版庫" style="color:inherit;text-decoration:underline;text-underline-offset:2px">靈動智境 · 返回模板庫</a></span></div></div>
+<nav aria-label="書籍分類"><button data-cat="全部" aria-pressed="true">全部示例</button><button data-cat="文學">文學</button><button data-cat="藝術">藝術設計</button><button data-cat="哲學">哲學思考</button><button data-cat="生活">生活探索</button></nav>
+<div class="top-right"><button id="find" aria-label="搜尋示例" title="搜尋示例" aria-expanded="false"><svg><use href="#search"/></svg></button><button id="saves" aria-label="本次示例收藏" title="本次示例收藏" aria-expanded="false"><svg><use href="#bookmark"/></svg></button></div>
+</header>
+<div id="demo-notice" role="note"><span>12 本虛構示例 · 432 個展示書本實例 · 非正式出版或真實館藏</span><span id="renderer-mode">載入渲染器</span></div>
+<footer>
+<div class="tip"><svg><use href="#hand"/></svg><span class="mouse">拖曳旋轉<i>·</i>滾動推拉<i>·</i>點書翻閱</span><span class="touch">拖曳旋轉<i>·</i>雙指縮放<i>·</i>點書翻閱</span></div>
+<div class="dock">
+<button id="out" title="拉遠" aria-label="拉遠"><svg><use href="#minus"/></svg></button>
+<button id="auto" title="暫停漫遊" aria-pressed="true"><svg><use href="#pause"/></svg><span>自動漫遊</span></button>
+<button id="in" title="推近" aria-label="推近"><svg><use href="#plus"/></svg></button>
+</div>
+<div class="tools"><button id="resetView" title="重設視角" aria-label="重設視角"><svg><use href="#reset"/></svg></button><button id="full" title="全螢幕" aria-label="全螢幕"><svg><use href="#expand"/></svg></button></div>
+</footer></section>
+<aside id="shelf" aria-label="書籍清單" hidden>
+<div class="row"><h2></h2><button id="closeShelf" aria-label="關閉清單"><svg><use href="#cross"/></svg></button></div>
+<label id="look"><svg><use href="#search"/></svg><input type="search" id="query" placeholder="搜尋示例書名或分類" aria-label="搜尋示例書名或分類" autocomplete="off"></label>
+<div id="result" aria-live="polite"></div><div id="rows"></div></aside>
+<section id="reader" role="dialog" aria-modal="true" aria-label="翻閱虛構示例" hidden>
+<div class="readhead"><div><h2 id="title"></h2><p id="byline"></p></div><div class="tools"><button id="markBook" aria-label="加入本次示例收藏"><svg><use href="#bookmark"/></svg></button><button id="dismiss" aria-label="合上書本" title="合上書本"><svg><use href="#cross"/></svg></button></div></div>
+<div class="readnav"><button id="prevPage" aria-label="上一頁"><svg><use href="#prev"/></svg></button><span id="position" aria-live="polite"></span><button id="nextPage" aria-label="下一頁"><svg><use href="#next"/></svg></button></div>
+<div id="accessible" class="sr" aria-live="polite"></div>
+</section>
+<output id="flash" role="status"></output>
+</main>
+<script src="catalog.js"></script><script src="readings.js"></script><script src="art.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>
