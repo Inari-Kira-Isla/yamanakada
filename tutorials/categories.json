@@ -11,6 +11,11 @@
       "description": "用 AI 一個人做短片：拆參考、鎖角色、生成、剪接、後期，一步步跟住做。",
       "tutorials": [
         {
+          "title": "剪片實戰｜只換旁白、不重壓畫面",
+          "url": "/tutorials/video-redub-streamcopy-audit/",
+          "date": "2026-12-26"
+        },
+        {
           "title": "剪片驗收進階｜兩個 undefined 不是同素材：同源時間與 PTS",
           "url": "/tutorials/video-review-source-pts-evidence/",
           "date": "2026-12-26"
