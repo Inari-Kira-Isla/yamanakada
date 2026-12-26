@@ -1281,6 +1281,95 @@
           ]
         }
       ]
+    },
+    {
+      "id": "motion",
+      "name": "動態素材實戰｜互動、材質與版本",
+      "audience": "網頁設計、影片創意及互動開發",
+      "path": [
+        {
+          "id": "SR-MOTION-L01",
+          "level": "beginner",
+          "title": "Canvas 互動入門：用拖曳和滑桿改變真實參數",
+          "time": "建議 25–35 分鐘",
+          "requires": [],
+          "exercise": "記錄三組中心、密度、相位；本頁的波圈是數學示意而非真流體。另下載 model.mjs 及 model.test.mjs，跑 Node 單元測試。",
+          "checks": [
+            "拖曳與方向按鈕確實改中心",
+            "密度及相位控制改波圈明暗節奏",
+            "reset還原預期值",
+            "離開畫布／取消後無殘留拖曳，390px無橫捲"
+          ],
+          "deliverable": "三組參數與前後畫面、實際390px檢查紀錄。",
+          "objectives": [
+            "將 CSS 顯示座標換算為0至1",
+            "使用 pointer capture 與取消事件",
+            "從同一狀態重畫 Canvas"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/canvas-interaction-parameters/",
+              "kind": "tutorial"
+            }
+          ]
+        },
+        {
+          "id": "SR-MOTION-L02",
+          "level": "intermediate",
+          "title": "WebGL 材質實戰：真 shader 折射與明示降級",
+          "time": "建議 40–50 分鐘",
+          "requires": [
+            "SR-MOTION-L01"
+          ],
+          "exercise": "分別記錄折射率1.15/1.75，保存真WebGL狀態及手動降級截圖。實機GPU/context loss 未驗須標明。",
+          "checks": [
+            "畫面確由 WebGL fragment shader 繪出",
+            "折射率兩個值畫面有可辨改變",
+            "降級線框明標非玻璃且禁用折射滑桿",
+            "實機context lost/restore及390px皆以證據記錄"
+          ],
+          "deliverable": "兩張WebGL參數對比、降級圖、實機context測試狀態。",
+          "objectives": [
+            "能分辨 shader 與2D假材質",
+            "用折射率參數影響折射與Fresnel",
+            "驗證Context loss及降級標記"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/webgl-material-fallback-proof/",
+              "kind": "tutorial"
+            }
+          ]
+        },
+        {
+          "id": "SR-MOTION-L03",
+          "level": "professional",
+          "title": "素材庫版本實戰：固定 ID、評分持久化與追加版本",
+          "time": "建議 45 分鐘",
+          "requires": [
+            "SR-MOTION-L02"
+          ],
+          "exercise": "為 LAB-101 與102評不同分，排序、追加、reload、清除單卡。執行原創Node 12測，設計伺服器跨裝置驗收矩陣。",
+          "checks": [
+            "排序不改固定ID與評分",
+            "rev追加保留舊版，不容許同版或跳版",
+            "reload只在儲存成功且同來源時保留評分",
+            "壞資料／不可用不冒充全空，另列跨裝置未驗"
+          ],
+          "deliverable": "兩卡排序和版本表、reload及錯誤狀態證據、跨裝置驗收計劃。",
+          "objectives": [
+            "評分以穩定ID而非陣列位置為鍵",
+            "新增 revision 而非覆蓋舊版本",
+            "分辨本機儲存與跨裝置資料庫"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/stable-template-id-rating-version/",
+              "kind": "tutorial"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
