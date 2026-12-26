@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {scenario,fixture,release,digest} from "./model.mjs";
+for(const [name,want] of [["valid","SWITCHED"],["swap","HOLD_HASH"],["truncate","HOLD_COUNT"],["tamper","HOLD_HASH"],["order","HOLD_ORDER"],["fault","HOLD_PRE_SWITCH"]])test(name,async()=>{const x=await scenario(name);assert.equal(x.status,want);assert.equal(x.active.version,name==="valid"?2:1);assert.deepEqual(x.active.chunks,name==="valid"?["虛構藍紙","虛構紅紙","虛構白紙"]:["舊版合成紙"])});
+test("bytes use UTF-8 not JS code unit length",async()=>{const {manifest}=await fixture();assert.equal(manifest.entries[0].bytes,12);assert.equal((await digest("虛構藍紙")).length,64)});
+test("single staged release doesn't accept version mismatch",async()=>{const f=await fixture();const x=await release({version:3},f.manifest,f.chunks);assert.equal(x.status,"HOLD_VERSION")});
