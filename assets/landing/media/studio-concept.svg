@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 610" role="img" aria-labelledby="title desc">
+  <title id="title">創意、空間與數碼體驗概念示意</title>
+  <desc id="desc">原創抽象建築線框、立體空間、分鏡及互動介面的設計示意，不是實際建築模型、客戶案例或產品截圖</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#7388a4" stroke-opacity=".18" stroke-width="1"/></pattern>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#82a8ff" stop-opacity=".26"/><stop offset="1" stop-color="#2045a5" stop-opacity=".16"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17325e"/><stop offset="1" stop-color="#091323"/></linearGradient>
+  </defs>
+  <rect width="760" height="610" fill="#101d31"/>
+  <rect width="760" height="610" fill="url(#grid)"/>
+  <path d="M20 40h120M20 40v90M740 40H620M740 40v90M20 570h120M20 570v-90M740 570H620M740 570v-90" stroke="#6486c8" stroke-width="2" fill="none"/>
+  <!-- architectural conceptual axonometric ground plane -->
+  <g fill="none" stroke="#547fb6" stroke-width="1" opacity=".75">
+    <path d="M63 383 376 210 695 384 381 558Z"/>
+    <path d="M105 407 419 234M150 431 462 259M195 455 505 282M240 479 548 306M285 503 593 330M330 528 640 354M106 359 423 534M151 335 466 509M196 310 510 485M241 286 555 461M285 261 600 436M330 236 646 411"/>
+  </g>
+  <!-- Original non-site-specific massing -->
+  <g stroke="#b3c9ff" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M150 350 150 184 330 84 330 251Z" fill="url(#face)"/>
+    <path d="M330 84 520 188 520 355 330 251Z" fill="#132d57" fill-opacity=".91"/>
+    <path d="M150 184 330 84 520 188 339 288Z" fill="#345a9a" fill-opacity=".7"/>
+    <path d="M150 350 339 454 520 355" fill="none"/>
+    <path d="M339 288v166M150 225 339 329 520 229M150 267 339 371 520 271M150 308 339 412 520 313" fill="none"/>
+    <path d="M195 159 384 263v166M240 134 429 238v165M285 109 474 213v165M195 209v166M242 234v166M290 261v166" fill="none" stroke="#7095dc"/>
+    <path d="M246 325v77l49 27v-78ZM391 340v76l82-45v-76Z" fill="#68a8f4" fill-opacity=".32"/>
+  </g>
+  <!-- orbit, sight line, design reference markers -->
+  <ellipse cx="338" cy="344" rx="270" ry="134" fill="none" stroke="#5f92ff" stroke-width="2" stroke-dasharray="8 10" opacity=".7"/>
+  <g fill="#a8d8ff"><circle cx="150" cy="184" r="5"/><circle cx="330" cy="84" r="5"/><circle cx="520" cy="355" r="5"/><circle cx="339" cy="454" r="5"/></g>
+  <!-- concept UI viewport -->
+  <g transform="translate(478 39)">
+    <rect width="244" height="180" rx="3" fill="#081626" stroke="#779ced" stroke-width="1.5"/>
+    <rect x="12" y="12" width="220" height="20" fill="#1d3d73"/>
+    <circle cx="22" cy="22" r="3" fill="#9bbdff"/><circle cx="34" cy="22" r="3" fill="#6687c3"/>
+    <path d="M50 22h56" stroke="#b6cdfd"/>
+    <rect x="12" y="40" width="142" height="104" fill="url(#sky)"/>
+    <path d="M23 129 83 58 140 115v15H23Z" fill="#4272a2"/>
+    <path d="M23 129 83 58 83 129Z" fill="#7bb2e2" opacity=".45"/>
+    <rect x="162" y="40" width="70" height="22" fill="#557fd3"/>
+    <path d="M162 76h67m-67 11h51m-51 11h67m-67 11h40m-40 11h63" stroke="#a1b8df" stroke-width="4"/>
+    <rect x="12" y="151" width="220" height="17" fill="#172e51"/>
+    <path d="M19 159h112" stroke="#6994ff" stroke-width="5"/><circle cx="91" cy="159" r="5" fill="#d7e5ff"/>
+  </g>
+  <!-- concept frames, not screenshot -->
+  <g transform="translate(38 442)" stroke="#7195d4">
+    <rect width="278" height="116" rx="3" fill="#101d31"/>
+    <path d="M12 15h112m-112 7h62" stroke="#c8d9fa" stroke-width="2"/>
+    <g fill="#1b3c69">
+      <rect x="12" y="36" width="78" height="54"/><rect x="100" y="36" width="78" height="54"/><rect x="188" y="36" width="78" height="54"/>
+    </g>
+    <g stroke="#a4c5fc" fill="none"><path d="M16 85 45 45 77 83M105 84h67m-49 0v-35h30v35M192 83l31-37 36 37M199 83v-20m54 20v-20"/></g>
+    <path d="M12 102h254" stroke-width="2" stroke="#486da5"/><path d="M12 102h98" stroke-width="2" stroke="#dbe6ff"/>
+  </g>
+</svg>
