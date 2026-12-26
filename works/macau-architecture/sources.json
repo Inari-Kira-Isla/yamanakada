@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.0",
+  "sourceType": "public reference metadata only",
+  "reviewedAt": "2026-12-26",
+  "hubCanonical": "https://smartrealm.vercel.app/works/macau-architecture/",
+  "articles": [
+    {
+      "slug": "ruins-of-st-pauls",
+      "canonical": "https://smartrealm.vercel.app/works/macau-architecture/ruins-of-st-pauls/",
+      "title": "大三巴｜一座教堂的遺址",
+      "reviewedAt": "2026-12-26",
+      "facts": [
+        {
+          "text": "聖保祿教堂於1602年展開修建，現存的正面前壁為工程最後完成的部分。",
+          "sourceUrls": [
+            "https://www.wh.mo/cn/site/detail/18"
+          ]
+        },
+        {
+          "text": "1835年火災後尚存前壁、大部分地基及外側梯級。",
+          "sourceUrls": [
+            "https://www.wh.mo/cn/site/detail/18"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "澳門文化局・大三巴牌坊與遺址",
+          "url": "https://www.wh.mo/cn/site/detail/18"
+        }
+      ],
+      "videoStatus": "史實及素材權利審核中",
+      "videoUrl": null
+    },
+    {
+      "slug": "guia-lighthouse",
+      "canonical": "https://smartrealm.vercel.app/works/macau-architecture/guia-lighthouse/",
+      "title": "東望洋｜從引航到風訊",
+      "reviewedAt": "2026-12-26",
+      "facts": [
+        {
+          "text": "東望洋燈塔1865年開始服務；1874年因風暴受損，經修復後1910年重啟。",
+          "sourceUrls": [
+            "https://www.wh.mo/sc/site/detail/25",
+            "https://www.marine.gov.mo/subpage.aspx?a_id=1760115577"
+          ]
+        },
+        {
+          "text": "熱帶氣旋信號由燈塔旁專用風訊桿展示，與航行照明不同。",
+          "sourceUrls": [
+            "https://www.gov.mo/zh-hant/news/249573/"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "澳門文化局・東望洋炮台、聖堂及燈塔",
+          "url": "https://www.wh.mo/sc/site/detail/25"
+        },
+        {
+          "title": "海事及水務局・東望洋百年展",
+          "url": "https://www.marine.gov.mo/subpage.aspx?a_id=1760115577"
+        },
+        {
+          "title": "澳門政府・風訊桿",
+          "url": "https://www.gov.mo/zh-hant/news/249573/"
+        }
+      ],
+      "videoStatus": "史實及素材權利審核中",
+      "videoUrl": null
+    },
+    {
+      "slug": "dom-pedro-v-theatre",
+      "canonical": "https://smartrealm.vercel.app/works/macau-architecture/dom-pedro-v-theatre/",
+      "title": "崗頂劇院｜建築與舞台",
+      "reviewedAt": "2026-12-26",
+      "facts": [
+        {
+          "text": "劇院始建於1860年，見證澳門葡人社群曾有的文化活動。",
+          "sourceUrls": [
+            "https://www.wh.mo/sc/site/detail/8"
+          ]
+        },
+        {
+          "text": "正面採圓拱構圖，劇院空間沿縱向排列。",
+          "sourceUrls": [
+            "https://www.wh.mo/sc/site/detail/8"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "澳門文化局・崗頂劇院",
+          "url": "https://www.wh.mo/sc/site/detail/8"
+        }
+      ],
+      "videoStatus": "史實及素材權利審核中",
+      "videoUrl": null
+    },
+    {
+      "slug": "ka-ho-church",
+      "canonical": "https://smartrealm.vercel.app/works/macau-architecture/ka-ho-church/",
+      "title": "九澳七苦聖母小堂｜山崖上的建築",
+      "reviewedAt": "2026-12-26",
+      "facts": [
+        {
+          "text": "現有小堂建於1966年，服務九澳居民。",
+          "sourceUrls": [
+            "https://www.macaotourism.gov.mo/zh-hant/sightseeing/churches/our-lady-of-sorrows-church"
+          ]
+        },
+        {
+          "text": "八組傾斜樑令室內形成七段空間，既承托屋面亦表達宗教寓意。",
+          "sourceUrls": [
+            "https://www.gcs.gov.mo/news/detail/zh-hant/M20GAVlmSP"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "澳門旅遊局・九澳七苦聖母小堂",
+          "url": "https://www.macaotourism.gov.mo/zh-hant/sightseeing/churches/our-lady-of-sorrows-church"
+        },
+        {
+          "title": "政府新聞局・九澳七苦聖母小教堂",
+          "url": "https://www.gcs.gov.mo/news/detail/zh-hant/M20GAVlmSP"
+        }
+      ],
+      "videoStatus": "史實及素材權利審核中",
+      "videoUrl": null
+    },
+    {
+      "slug": "st-anthony-church",
+      "canonical": "https://smartrealm.vercel.app/works/macau-architecture/st-anthony-church/",
+      "title": "聖安多尼堂（花王堂）｜建築的修復記憶",
+      "reviewedAt": "2026-12-26",
+      "facts": [
+        {
+          "text": "官方資料將創建年代置於1558至1560年間。",
+          "sourceUrls": [
+            "https://www.wh.mo/cn/site/detail/22"
+          ]
+        },
+        {
+          "text": "1638年曾改建成石造教堂；1930年改建塑造今日外觀。",
+          "sourceUrls": [
+            "https://www.wh.mo/cn/site/detail/22",
+            "https://www.wh.mo/en/site/detail/22"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "澳門文化局・聖安多尼教堂",
+          "url": "https://www.wh.mo/cn/site/detail/22"
+        },
+        {
+          "title": "澳門文化局・St. Anthony's Church",
+          "url": "https://www.wh.mo/en/site/detail/22"
+        }
+      ],
+      "videoStatus": "史實及素材權利審核中",
+      "videoUrl": null
+    },
+    {
+      "slug": "lou-kau-mansion",
+      "canonical": "https://smartrealm.vercel.app/works/macau-architecture/lou-kau-mansion/",
+      "title": "盧家大屋｜天井裡的中西建築",
+      "reviewedAt": "2026-12-26",
+      "facts": [
+        {
+          "text": "天井檐口題詩支持約1889年落成的年代，而非確切開工日期。",
+          "sourceUrls": [
+            "https://www.wh.mo/tc/site/detail/16"
+          ]
+        },
+        {
+          "text": "住宅的主軸由相連廳堂及內院構成，百葉、彩色玻璃和本地雕飾並存。",
+          "sourceUrls": [
+            "https://www.wh.mo/tc/site/detail/16",
+            "https://www.culturalheritage.mo/plans/21010/32059"
+          ]
+        },
+        {
+          "text": "文化局資料記載2005年完成修復並向市民開放。",
+          "sourceUrls": [
+            "https://www.culturalheritage.mo/plans/21010/32059"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "澳門文化局・盧家大屋",
+          "url": "https://www.wh.mo/tc/site/detail/16"
+        },
+        {
+          "title": "文化遺產網・盧家大屋",
+          "url": "https://www.culturalheritage.mo/plans/21010/32059"
+        }
+      ],
+      "videoStatus": "原80.9秒歷史母版仍在史實、聲音及素材權利審核中（HOLD）",
+      "videoUrl": null,
+      "photoEssay": {
+        "status": "獨立已核授權的現代相片圖解替代，非原歷史母版",
+        "mediaUrl": "https://smartrealm.vercel.app/works/macau-architecture/lou-kau-mansion/architecture-photo-essay.mp4",
+        "durationSeconds": 32,
+        "width": 1080,
+        "height": 1920,
+        "audio": false,
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modifications": "八張原作者的相片以等比縮放獨立文字版框排列；整個相片圖解編排依 CC BY-SA 4.0 提供，無額外限制。",
+        "attribution": [
+          {
+            "title": "盧家大屋正門.jpg",
+            "creator": "K.Y.K.Z.K.",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:%E7%9B%A7%E5%AE%B6%E5%A4%A7%E5%B1%8B%E6%AD%A3%E9%96%80.jpg",
+            "display_seconds": [
+              0,
+              4
+            ],
+            "modifications": "等比縮放置於獨立文字版框；未裁切、未改色。來源包含既有 JPEG 重壓縮。"
+          },
+          {
+            "title": "Lou Kau Mansion 08-07-2023(11).jpg",
+            "creator": "LN9267",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lou_Kau_Mansion_08-07-2023(11).jpg",
+            "display_seconds": [
+              4,
+              8
+            ],
+            "modifications": "等比縮放置於獨立文字版框；未裁切、未改色。來源包含既有 JPEG 重壓縮。"
+          },
+          {
+            "title": "Lou Kau Mansion 08-07-2023(20).jpg",
+            "creator": "LN9267",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lou_Kau_Mansion_08-07-2023(20).jpg",
+            "display_seconds": [
+              8,
+              12
+            ],
+            "modifications": "等比縮放置於獨立文字版框；未裁切、未改色。來源包含既有 JPEG 重壓縮。"
+          },
+          {
+            "title": "Lou Kau Mansion 08-07-2023(15).jpg",
+            "creator": "LN9267",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lou_Kau_Mansion_08-07-2023(15).jpg",
+            "display_seconds": [
+              12,
+              16
+            ],
+            "modifications": "等比縮放置於獨立文字版框；未裁切、未改色。來源包含既有 JPEG 重壓縮。"
+          },
+          {
+            "title": "Lou Kau Mansion 08-07-2023(13).jpg",
+            "creator": "LN9267",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lou_Kau_Mansion_08-07-2023(13).jpg",
+            "display_seconds": [
+              16,
+              20
+            ],
+            "modifications": "等比縮放置於獨立文字版框；未裁切、未改色。來源包含既有 JPEG 重壓縮。"
+          },
+          {
+            "title": "Lou Kau Mansion 08-07-2023(23).jpg",
+            "creator": "LN9267",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lou_Kau_Mansion_08-07-2023(23).jpg",
+            "display_seconds": [
+              20,
+              24
+            ],
+            "modifications": "等比縮放置於獨立文字版框；未裁切、未改色。來源包含既有 JPEG 重壓縮。"
+          },
+          {
+            "title": "Lou Kau Mansion 08-07-2023(10).jpg",
+            "creator": "LN9267",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lou_Kau_Mansion_08-07-2023(10).jpg",
+            "display_seconds": [
+              24,
+              28
+            ],
+            "modifications": "等比縮放置於獨立文字版框；未裁切、未改色。來源包含既有 JPEG 重壓縮。"
+          },
+          {
+            "title": "盧家大屋正廳.jpg",
+            "creator": "K.Y.K.Z.K.",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:%E7%9B%A7%E5%AE%B6%E5%A4%A7%E5%B1%8B%E6%AD%A3%E5%BB%B3.jpg",
+            "display_seconds": [
+              28,
+              32
+            ],
+            "modifications": "等比縮放置於獨立文字版框；未裁切、未改色。來源包含既有 JPEG 重壓縮。"
+          }
+        ]
+      }
+    }
+  ]
+}

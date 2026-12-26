@@ -17,6 +17,13 @@ https://smartrealm.vercel.app/
 - https://smartrealm.vercel.app/templates/ ：模版庫（網站風格、漫畫風格、短片模版；每款附預覽或文字說明同適合用途）
 - https://smartrealm.vercel.app/templates/immersive-bookstore/ ：藍天浮書之境｜沉浸式書店概念模板（原創概念示範，非客戶成果）
 - https://smartrealm.vercel.app/templates/editing-effects/ ：剪片動態特效參考模板（原創概念示範，非客戶成果）
+- https://smartrealm.vercel.app/works/macau-architecture/ ：澳門建築影像誌：六篇原創史料文字與公共來源；盧家大屋另有已核授權無聲相片圖解，原片仍審核
+- https://smartrealm.vercel.app/works/macau-architecture/ruins-of-st-pauls/ ：大三巴｜一座教堂的遺址（公開文字與來源）；原影片未公開
+- https://smartrealm.vercel.app/works/macau-architecture/guia-lighthouse/ ：東望洋｜從引航到風訊（公開文字與來源）；原影片未公開
+- https://smartrealm.vercel.app/works/macau-architecture/dom-pedro-v-theatre/ ：崗頂劇院｜建築與舞台（公開文字與來源）；原影片未公開
+- https://smartrealm.vercel.app/works/macau-architecture/ka-ho-church/ ：九澳七苦聖母小堂｜山崖上的建築（公開文字與來源）；原影片未公開
+- https://smartrealm.vercel.app/works/macau-architecture/st-anthony-church/ ：聖安多尼堂（花王堂）｜建築的修復記憶（公開文字與來源）；原影片未公開
+- https://smartrealm.vercel.app/works/macau-architecture/lou-kau-mansion/ ：盧家大屋｜天井裡的中西建築（公開文字與來源）；獨立32秒無聲現代相片圖解
 # LANDING-END
 https://smartrealm.vercel.app/tutorials/
 https://smartrealm.vercel.app/tutorials/film/
