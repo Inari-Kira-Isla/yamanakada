@@ -1486,6 +1486,46 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cantonese-voice",
+      "name": "粵語配音｜詞組、時槽與讀音證據",
+      "audience": "短片創作者、配音及剪輯人員",
+      "path": [
+        {
+          "id": "SR-CANT-01",
+          "level": "intermediate",
+          "title": "粵語配音實戰｜詞組讀音與聲畫驗收",
+          "time": "建議 30 分鐘",
+          "requires": [
+            "SR-REDUB-01"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/cantonese-phrase-voice-qa/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/video-redub-streamcopy-audit/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "操作六個原創例句：詞組最長優先、銀行與行路分義、未知行程、字庫缺失、ASR疑點、超長時槽。",
+          "checks": [
+            "用詞組與版本確認避免全域改音",
+            "獨立保存字幕和合成註記",
+            "量度實際聲音時間而非只看速度設定",
+            "辨識文字不可替代母語聽校",
+            "建立待審證據和回退，未審不得放行"
+          ],
+          "deliverable": "含詞組、讀音來源、原字幕、音稿標記、時間窗、ASR及聽校待辦的可逆驗收表。",
+          "objectives": [
+            "辨識同一漢字的不同詞義讀音",
+            "按實際時間窗控制配音",
+            "採用失敗關閉與證據分級"
+          ]
+        }
+      ]
     }
   ]
 }

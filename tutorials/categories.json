@@ -11,6 +11,11 @@
       "description": "用 AI 一個人做短片：拆參考、鎖角色、生成、剪接、後期，一步步跟住做。",
       "tutorials": [
         {
+          "title": "粵語配音實戰｜詞組讀音與聲畫驗收",
+          "url": "/tutorials/cantonese-phrase-voice-qa/",
+          "date": "2026-12-26"
+        },
+        {
           "title": "剪片實戰｜只換旁白、不重壓畫面",
           "url": "/tutorials/video-redub-streamcopy-audit/",
           "date": "2026-12-26"
