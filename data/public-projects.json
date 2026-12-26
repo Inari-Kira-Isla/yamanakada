@@ -1,0 +1,599 @@
+{
+  "schema": "smartrealm-public-directory/1",
+  "date": "2026-12-26",
+  "groups": [
+    {
+      "id": "project-practice",
+      "title": "項目實戰 → 教學",
+      "description": "從已公開製作記錄到可以自己練習的內容。成果屬單一作品；模版與實作路線不計作新文章。",
+      "open": true,
+      "entries": [
+        {
+          "title": "大三巴牌坊｜從建造到今天",
+          "href": "#sr-case-title",
+          "description": "已核實單一作品的 Facebook 平台數據及讀數限制。",
+          "kind": "作品成果紀錄",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/#sr-case-title",
+          "canonical_status": "same-origin visible route"
+        },
+        {
+          "title": "澳門卡通製作過程",
+          "href": "/tutorials/macao-cartoon-5-steps/",
+          "description": "街景動畫題材的腳本、分鏡、角色一致及製作步驟。",
+          "kind": "公開製作教學",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/tutorials/macao-cartoon-5-steps/",
+          "canonical_status": "same-origin visible route"
+        },
+        {
+          "title": "第一身視角與三維車模",
+          "href": "/tutorials/pocket-gp-fpv/",
+          "description": "澳門街景遊戲原型的公開技術教學；非實地量測。",
+          "kind": "公開技術教學",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/tutorials/pocket-gp-fpv/",
+          "canonical_status": "same-origin visible route"
+        },
+        {
+          "title": "Macau Pocket GP 公開原型",
+          "href": "https://macau-pocket-gp.pages.dev/",
+          "description": "教學原頁指向的公開遊戲原型入口；已核首頁可開啟，未驗全部功能與裝置。",
+          "kind": "公開原型 · 功能待驗",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://macau-pocket-gp.pages.dev/",
+          "canonical_status": "declared",
+          "catalog_id": "pocket-gp"
+        },
+        {
+          "title": "網站 GEO 改造實錄",
+          "href": "/tutorials/geo-site-upgrade/",
+          "description": "網站內容整理、結構化資料與改造流程。",
+          "kind": "公開製作教學",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/tutorials/geo-site-upgrade/",
+          "canonical_status": "same-origin visible route"
+        },
+        {
+          "title": "品牌片製作過程",
+          "href": "/tutorials/ai-brand-film/",
+          "description": "從需求、分鏡、生成到成片交付的公開實例記錄。",
+          "kind": "公開製作教學",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/tutorials/ai-brand-film/",
+          "canonical_status": "same-origin visible route"
+        },
+        {
+          "title": "AI 實戰學院",
+          "href": "/tutorials/#learning-paths",
+          "description": "初級、中級、專業分級練習；按方向選擇後逐項自查。",
+          "kind": "免費學習路線",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/tutorials/#learning-paths",
+          "canonical_status": "same-origin visible route"
+        },
+        {
+          "title": "網站與影像模版",
+          "href": "/templates/",
+          "description": "公開示範版面及模版說明，示範品牌與案例不當作客戶成果。",
+          "kind": "公開模版",
+          "scope": "same-origin public content",
+          "rights": "link-only; no re-hosted media",
+          "access": "public-known-route",
+          "canonical": "https://smartrealm.vercel.app/templates/",
+          "canonical_status": "same-origin visible route"
+        }
+      ]
+    },
+    {
+      "id": "macau-knowledge",
+      "title": "澳門百科與知識網絡",
+      "description": "CloudPipe 網絡公開資源。用於查閱澳門地區與企業資料；不聲稱所有資料已逐篇核實或由本公司獨家營運。",
+      "open": false,
+      "entries": [
+        {
+          "title": "澳門百科",
+          "href": "https://cloudpipemo.com/macao",
+          "description": "澳門景點、美食、購物及商業知識圖譜入口。",
+          "kind": "網絡 · 澳門百科",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://cloudpipemo.com/macao",
+          "canonical_status": "declared",
+          "catalog_id": "macao-encyclopedia"
+        },
+        {
+          "title": "澳門新聞",
+          "href": "https://news.cloudpipemo.com/",
+          "description": "澳門新聞公開資訊索引；原頁內容與來源請按日期核對。",
+          "kind": "網絡 · 澳門新聞",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": null,
+          "canonical_status": "not_declared",
+          "catalog_id": "macao-news"
+        },
+        {
+          "title": "靈動智境公司百科條目",
+          "href": "https://cloudpipemo.com/macao/tech/tech/yamanakada",
+          "description": "CloudPipe 商戶百科中的山中田／靈動智境條目；最新服務以本官網為準。",
+          "kind": "網絡 · 公司條目",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://cloudpipemo.com/macao/tech/tech/yamanakada",
+          "canonical_status": "declared",
+          "catalog_id": "company-encyclopedia-entry"
+        },
+        {
+          "title": "CloudPipe AI",
+          "href": "https://cloudpipe-landing.vercel.app/",
+          "description": "澳門 AI 可見度服務及知識網絡入口。",
+          "kind": "網絡 · 技術平台",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://cloudpipe-landing.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "cloudpipe"
+        },
+        {
+          "title": "全球企業目錄",
+          "href": "https://cloudpipe-directory.vercel.app/",
+          "description": "公開企業目錄入口；資料及內容權利依原頁。",
+          "kind": "網絡 · 企業目錄",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://cloudpipe-directory.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "directory"
+        },
+        {
+          "title": "AI 學習寶庫",
+          "href": "https://inari-kira-isla.github.io/Openclaw/",
+          "description": "AI 新聞、提示詞、教學及工作流公開索引；歷史內容需核對版本。",
+          "kind": "網絡 · 學習索引",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://inari-kira-isla.github.io/Openclaw/",
+          "canonical_status": "declared",
+          "catalog_id": "learning"
+        }
+      ]
+    },
+    {
+      "id": "international-knowledge",
+      "title": "其他地區百科與知識索引",
+      "description": "網絡已公開的區域百科，各站內容為獨立網站，按原頁來源及時間核實。",
+      "open": false,
+      "entries": [
+        {
+          "title": "世界百科",
+          "href": "https://world-encyclopedia.vercel.app/",
+          "description": "不同地區的百科文章索引。",
+          "kind": "網絡 · 地區索引",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://world-encyclopedia.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "world-encyclopedia"
+        },
+        {
+          "title": "日本百科",
+          "href": "https://japan-encyclopedia.vercel.app/",
+          "description": "日本地區旅遊、美食及生活資訊索引。",
+          "kind": "網絡 · 地區百科",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://japan-encyclopedia.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "japan-encyclopedia"
+        },
+        {
+          "title": "香港百科",
+          "href": "https://hongkong-encyclopedia.vercel.app/",
+          "description": "香港地區旅遊及生活資訊索引。",
+          "kind": "網絡 · 地區百科",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://hongkong-encyclopedia.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "hongkong-encyclopedia"
+        },
+        {
+          "title": "台灣百科",
+          "href": "https://taiwan-encyclopedia.vercel.app/",
+          "description": "台灣城市與地方主題資訊索引。",
+          "kind": "網絡 · 地區百科",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://taiwan-encyclopedia.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "taiwan-encyclopedia"
+        },
+        {
+          "title": "馬來西亞百科",
+          "href": "https://malaysia-encyclopedia.vercel.app/",
+          "description": "馬來西亞飲食文化、娛樂及旅遊資訊索引。",
+          "kind": "網絡 · 地區百科",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://malaysia-encyclopedia.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "malaysia-encyclopedia"
+        }
+      ]
+    },
+    {
+      "id": "related-brands",
+      "title": "澳門關聯品牌網站",
+      "description": "同網絡品牌公開入口，與靈動智境的客戶作品及服務成果分開列示；商品資訊依各品牌原頁。",
+      "open": false,
+      "entries": [
+        {
+          "title": "稻荷環球食品",
+          "href": "https://inari-kira-isla.github.io/inari-global-foods/",
+          "description": "澳門日本食材與海膽供應品牌公開入口。",
+          "kind": "網絡 · 品牌網站",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://inari-kira-isla.github.io/inari-global-foods/",
+          "canonical_status": "declared",
+          "catalog_id": "inari"
+        },
+        {
+          "title": "海膽速遞",
+          "href": "https://inari-kira-isla.github.io/sea-urchin-delivery/",
+          "description": "海膽配送品牌公開入口。",
+          "kind": "網絡 · 品牌網站",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://inari-kira-isla.github.io/sea-urchin-delivery/",
+          "canonical_status": "declared",
+          "catalog_id": "sea-urchin"
+        },
+        {
+          "title": "After School Coffee",
+          "href": "https://after-school-coffee.pages.dev/",
+          "description": "澳門咖啡品牌公開入口。",
+          "kind": "網絡 · 品牌網站",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://after-school-coffee.pages.dev/",
+          "canonical_status": "declared",
+          "catalog_id": "after-school"
+        },
+        {
+          "title": "Mind Cafe",
+          "href": "https://mind-coffee.vercel.app/",
+          "description": "澳門咖啡品牌公開入口。",
+          "kind": "網絡 · 品牌網站",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://mind-coffee.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "mind-coffee"
+        }
+      ]
+    },
+    {
+      "id": "public-creation-tools",
+      "title": "公開創作工具與網絡入口",
+      "description": "已公開匿名可瀏覽的工具／選型索引。功能、素材和再使用授權仍需逐項驗收；不轉載工具數據或模型。",
+      "open": false,
+      "entries": [
+        {
+          "title": "Shorts FX Studio",
+          "href": "https://inari-kira-isla.github.io/shorts-fx-studio/",
+          "description": "短片效果工具公開入口；不承諾其全部功能或素材可商用。",
+          "kind": "公開工具／索引",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": null,
+          "canonical_status": "not_declared",
+          "catalog_id": "shorts-fx"
+        },
+        {
+          "title": "3D 模型選型庫",
+          "href": "https://inari-kira-isla.github.io/model-gallery/",
+          "description": "3D 模型選型索引；各模型權利及可商用範圍由其原來源確認。",
+          "kind": "公開工具／索引",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": null,
+          "canonical_status": "not_declared",
+          "catalog_id": "model-gallery"
+        },
+        {
+          "title": "既有知識與自動化網絡",
+          "href": "https://inari-kira-isla.github.io/",
+          "description": "既有公開知識及自動化網絡入口；其內各連結內容需另核。",
+          "kind": "公開工具／索引",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://inari-kira-isla.github.io/",
+          "canonical_status": "declared",
+          "catalog_id": "network-root"
+        }
+      ]
+    },
+    {
+      "id": "industry-web-demos",
+      "title": "20 個 AEO 行業網站版式示範",
+      "description": "公開網站版式樣例，只供資訊架構、分類、介面及搜尋呈現參考；不屬客戶成功案例，歷史商戶、金融、醫療及法律內容未逐項核實，不供專業建議。",
+      "open": false,
+      "entries": [
+        {
+          "title": "澳門教育資源專題示範",
+          "href": "https://aeo-demo-education.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-education.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-education"
+        },
+        {
+          "title": "澳門科技創新專題示範",
+          "href": "https://aeo-demo-tech.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-tech.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-tech"
+        },
+        {
+          "title": "澳門旅遊美食專題示範",
+          "href": "https://aeo-demo-travel-food.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-travel-food.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-travel-food"
+        },
+        {
+          "title": "澳門奢侈品購物專題示範",
+          "href": "https://aeo-demo-luxury.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-luxury.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-luxury"
+        },
+        {
+          "title": "澳門婚禮活動專題示範",
+          "href": "https://aeo-demo-wedding.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-wedding.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-wedding"
+        },
+        {
+          "title": "澳門零售電商專題示範",
+          "href": "https://aeo-demo-retail.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-retail.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-retail"
+        },
+        {
+          "title": "澳門房地產專題示範",
+          "href": "https://aeo-demo-realestate.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-realestate.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-realestate"
+        },
+        {
+          "title": "澳門媒體廣告專題示範",
+          "href": "https://aeo-demo-media.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-media.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-media"
+        },
+        {
+          "title": "澳門物流運輸專題示範",
+          "href": "https://aeo-demo-logistics.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-logistics.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-logistics"
+        },
+        {
+          "title": "澳門法律服務專題示範",
+          "href": "https://aeo-demo-legal.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-legal.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-legal"
+        },
+        {
+          "title": "澳門保險理財專題示範",
+          "href": "https://aeo-demo-insurance.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-insurance.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-insurance"
+        },
+        {
+          "title": "澳門人力資源專題示範",
+          "href": "https://aeo-demo-hr.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-hr.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-hr"
+        },
+        {
+          "title": "澳門家居裝修專題示範",
+          "href": "https://aeo-demo-home.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-home.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-home"
+        },
+        {
+          "title": "澳門醫療健康專題示範",
+          "href": "https://aeo-demo-healthcare.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-healthcare.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-healthcare"
+        },
+        {
+          "title": "澳門健身運動專題示範",
+          "href": "https://aeo-demo-fitness.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-fitness.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-fitness"
+        },
+        {
+          "title": "澳門美容養生專題示範",
+          "href": "https://aeo-demo-beauty.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-beauty.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-beauty"
+        },
+        {
+          "title": "澳門汽車服務專題示範",
+          "href": "https://aeo-demo-auto.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-auto.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-auto"
+        },
+        {
+          "title": "澳門會計稅務專題示範",
+          "href": "https://aeo-demo-accounting.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-accounting.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-accounting"
+        },
+        {
+          "title": "澳門寵物服務專題示範",
+          "href": "https://aeo-demo-pet.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-pet.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-pet"
+        },
+        {
+          "title": "澳門金融投資專題示範",
+          "href": "https://aeo-demo-finance.vercel.app/",
+          "description": "資訊分類、版面及網站架構示範。原頁內容、數值及商戶資料須獨立核實。",
+          "kind": "公開版式示範",
+          "scope": "public network resource; no ownership/customer claim",
+          "rights": "link-only; no copied text/images/media",
+          "access": "anonymous HTTP 200 observed 2026-12-26",
+          "canonical": "https://aeo-demo-finance.vercel.app/",
+          "canonical_status": "declared",
+          "catalog_id": "industry-finance"
+        }
+      ]
+    }
+  ]
+}
