@@ -1468,6 +1468,10 @@
             {
               "url": "/tutorials/video-review-source-pts-evidence/",
               "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/video-paced-pause-timestamp-audit/",
+              "kind": "tutorial"
             }
           ],
           "exercise": "以完全虛構五秒時槽，試自然合格、稍長、過長、缺背景來源、模型估計無耳檢與影像封包雜湊不符；手算可用毫秒與速度，調整數值並讀回其模擬門檻。",
@@ -1508,6 +1512,10 @@
             {
               "url": "/tutorials/video-redub-streamcopy-audit/",
               "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/video-paced-pause-timestamp-audit/",
+              "kind": "tutorial"
             }
           ],
           "exercise": "操作六個原創例句：詞組最長優先、銀行與行路分義、未知行程、字庫缺失、ASR疑點、超長時槽。",
@@ -1523,6 +1531,51 @@
             "辨識同一漢字的不同詞義讀音",
             "按實際時間窗控制配音",
             "採用失敗關閉與證據分級"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paced-video",
+      "name": "剪片實戰｜節奏與時間戳",
+      "audience": "剪輯師、短片製作者與媒體工具學習者",
+      "path": [
+        {
+          "id": "SR-PACE-01",
+          "level": "intermediate",
+          "title": "剪片實戰｜保留畫格，重編節奏與時間戳",
+          "time": "建議 40 分鐘",
+          "requires": [
+            "SR-REDUB-01",
+            "SR-CANT-01"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/video-paced-pause-timestamp-audit/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/video-redub-streamcopy-audit/",
+              "kind": "tutorial"
+            },
+            {
+              "url": "/tutorials/cantonese-phrase-voice-qa/",
+              "kind": "tutorial"
+            }
+          ],
+          "exercise": "用五段虛構原創文字和毫秒長度，選擇普通敘述/轉折/結尾停頓、查看分段邊界與 PTS/DTS 重排序；試切錯聲音、字幕過密、封包缺失、時間戳碰撞等 HOLD。",
+          "checks": [
+            "語音段保持原樣，僅重排句間空白",
+            "分段時間映射連續且斜率為正",
+            "B幀的DTS與PTS順序有獨立驗證",
+            "新字幕不重疊且讀速合理",
+            "原包與語音雜湊、峰值、實測及人耳證據缺失HOLD"
+          ],
+          "deliverable": "五幕虛構EDL、時間戳映射、數值驗收清單及回退計畫。",
+          "objectives": [
+            "以語義分級控制停頓",
+            "理解解碼與顯示時間差異",
+            "驗收原畫面包及旁白保留並重排字幕"
           ]
         }
       ]
