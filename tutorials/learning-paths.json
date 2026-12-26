@@ -1192,6 +1192,95 @@
           ]
         }
       ]
+    },
+    {
+      "id": "erp",
+      "name": "雲端 POS／ERP 學習路線",
+      "audience": "一般中小企管理及開發人員",
+      "path": [
+        {
+          "id": "SR-ERP-01",
+          "level": "beginner",
+          "title": "初階｜商品草稿與銷售頁發布：價格何時生效？",
+          "time": "25 分鐘",
+          "requires": [],
+          "exercise": "執行離線 test_draft_not_published、test_publish、test_empty_price、test_explicit_zero 四題；填寫發布前後草稿、公開價及版本三欄。",
+          "checks": [
+            "草稿1300時已發布價格仍1200",
+            "發布後已發布1300且版本3",
+            "空白拒絕、0明確區分",
+            "不產生真交易或付款"
+          ],
+          "deliverable": "一份四列狀態表（開始、草稿、發布、錯輸）、四項測試收據。",
+          "objectives": [
+            "分辨草稿與已發布版本",
+            "用整數最小貨幣單位記錄售價",
+            "以重新讀回驗證發布"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/erp-product-draft-publish/",
+              "kind": "tutorial"
+            }
+          ]
+        },
+        {
+          "id": "SR-ERP-02",
+          "level": "intermediate",
+          "title": "中階｜CSV 批量商品更新：版本衝突和整批回滾",
+          "time": "40 分鐘",
+          "requires": [
+            "SR-ERP-01"
+          ],
+          "exercise": "執行 test_atomic_stale、test_unknown_second、test_replay、test_changed_payload；用測試CSV再製一份衝突報告。",
+          "checks": [
+            "第二列過期或未知商品時第一列不變",
+            "兩列成功一次才新增兩個稽核事件",
+            "相同鍵＋相同內容只回覆 replay",
+            "同一鍵改內容拒絕"
+          ],
+          "deliverable": "原始CSV、錯誤CSV、版本對照表、重試與稽核次數記錄。",
+          "objectives": [
+            "理解 expected_version",
+            "辨別全有全無與部分成功",
+            "以唯一請求鍵避免重複寫入"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/erp-csv-version-conflict/",
+              "kind": "tutorial"
+            }
+          ]
+        },
+        {
+          "id": "SR-ERP-03",
+          "level": "professional",
+          "title": "進階｜多租戶 ERP 安全：角色授權、資料隔離與稽核",
+          "time": "45 分鐘",
+          "requires": [
+            "SR-ERP-02"
+          ],
+          "exercise": "執行 test_cross_tenant、test_clerk_denied、test_revoked_replay；列出 deny/allow 矩陣及預期稽核。",
+          "checks": [
+            "同SKU不可跨租戶改寫",
+            "店員修改拒絕",
+            "撤權後不能因 replay 規則繞過授權",
+            "稽核只記必要欄位並獨立讀回"
+          ],
+          "deliverable": "角色×租戶×操作矩陣、三個負例收據、部署前待驗表。",
+          "objectives": [
+            "建立可信任的租戶及角色驗證",
+            "用同SKU跨租戶做負面測試",
+            "將稽核回執與真正讀回分開"
+          ],
+          "study": [
+            {
+              "url": "/tutorials/erp-tenant-access-audit/",
+              "kind": "tutorial"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
