@@ -1291,6 +1291,7 @@ def public_demo_data() -> dict[str, Any]:
 
 ARCHITECTURE_SOURCES_JSON = ROOT / "works" / "macau-architecture" / "sources.json"
 ARCHITECTURE_HUB = "/works/macau-architecture/"
+ARCHITECTURE_ATLAS = ARCHITECTURE_HUB + "atlas/"
 ARCHITECTURE_SLUGS = frozenset({"ruins-of-st-pauls","guia-lighthouse","dom-pedro-v-theatre","ka-ho-church","st-anthony-church","lou-kau-mansion"})
 
 
@@ -1307,21 +1308,21 @@ def public_architecture_data() -> dict[str, Any]:
 
 
 def public_architecture_schema() -> dict[str, Any]:
-    return {"@type":"CollectionPage","@id":SITE+ARCHITECTURE_HUB+"#webpage","name":"澳門建築影像誌","url":SITE+ARCHITECTURE_HUB,"description":"六篇公共史料建築文字及來源；盧家大屋另有已核授權的獨立32秒無聲現代相片圖解，原歷史影片仍在審核。"}
+    return {"@type":"CollectionPage","@id":SITE+ARCHITECTURE_HUB+"#webpage","name":"澳門建築影像誌","url":SITE+ARCHITECTURE_HUB,"description":"六篇公共史料建築文字及來源；盧家大屋另有已核授權的獨立32秒無聲現代相片圖解，原歷史影片仍在審核。","hasPart":{"@type":"CollectionPage","name":"澳門建築圖鑑","url":SITE+ARCHITECTURE_ATLAS}}
 
 
 def render_public_architecture_section() -> str:
     return f"""<section class="lp-section lp-section--flush" aria-labelledby="architecture-journal">
   <div class="lp-container">
     {render_chap("澳門建築影像誌", "六篇建築故事與公共來源；把已核史實、現代相片和歷史演繹分開。", "architecture-journal")}
-    <article class="sr-case-path"><div><span class="sr-status">公開文字、來源與相片圖解</span><h3>從建築看見城市的記憶</h3><p>探索大三巴牌坊、東望洋燈塔、崗頂劇院、九澳小堂、聖安多尼堂及盧家大屋。盧家大屋另有32秒已核授權的無聲現代相片圖解；不是原歷史母版，其餘原片均在權利及史實審核中。</p></div><div><a class="lp-btn lp-btn--pri" href="{ARCHITECTURE_HUB}">探索六個建築案例</a><a class="lp-more" href="{ARCHITECTURE_HUB}lou-kau-mansion/#photo-essay">盧家大屋・現代相片圖解 →</a><a class="lp-more" href="/tutorials/heritage-evidence-reconstruction-labels/">學習史料審核方法 →</a><a class="lp-more" href="{PUBLIC_ENQUIRY_URL}">建築影像合作 · 網上查詢 →</a></div></article>
+    <article class="sr-case-path"><div><span class="sr-status">公開文字、來源與相片圖解</span><h3>從建築看見城市的記憶</h3><p>探索大三巴牌坊、東望洋燈塔、崗頂劇院、九澳小堂、聖安多尼堂及盧家大屋。盧家大屋另有32秒已核授權的無聲現代相片圖解；不是原歷史母版，其餘原片均在權利及史實審核中。</p></div><div><a class="lp-btn lp-btn--pri" href="{ARCHITECTURE_HUB}">探索六個建築案例</a><a class="lp-more" href="{ARCHITECTURE_ATLAS}">搜尋澳門建築圖鑑（世遺22＋8及其他地標） →</a><a class="lp-more" href="{ARCHITECTURE_HUB}lou-kau-mansion/#photo-essay">盧家大屋・現代相片圖解 →</a><a class="lp-more" href="/tutorials/heritage-evidence-reconstruction-labels/">學習史料審核方法 →</a><a class="lp-more" href="{PUBLIC_ENQUIRY_URL}">建築影像合作 · 網上查詢 →</a></div></article>
   </div>
 </section>"""
 
 
 def public_architecture_sitemap(data: dict[str, Any]) -> str:
     rows = ["  <!-- PUBLIC-ARCHITECTURE-SITEMAP-START -->"]
-    for u in [data["hubCanonical"]]+[x["canonical"] for x in data["articles"]]:
+    for u in [data["hubCanonical"],SITE+ARCHITECTURE_ATLAS]+[x["canonical"] for x in data["articles"]]:
         rows.append(f"  <url><loc>{E(u)}</loc><lastmod>{E(data['reviewedAt'])}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>")
     rows.append("  <!-- PUBLIC-ARCHITECTURE-SITEMAP-END -->")
     return "\n".join(rows)+"\n"
@@ -2037,7 +2038,7 @@ def render_home_public_demos() -> str:
 
 def render_home_public_architecture() -> str:
     return home_block("architecture",f"""    <div class="sr-case-path" id="macau-architecture-journal">
-      <div><p class="sr-kicker">MACAU · ARCHITECTURAL STORYTELLING</p><h3>澳門建築影像誌</h3><p>六篇公開建築故事與官方資料來源，清楚標示現存建築、歷史資料與視覺演繹。盧家大屋有獨立的32秒無聲現代相片圖解；原歷史影片仍待權利與史實審核。從百科、案例及製作教學進入建築影像方案。</p><a class="lp-btn lp-btn--pri" href="{ARCHITECTURE_HUB}">探索六個建築案例</a></div>
+      <div><p class="sr-kicker">MACAU · ARCHITECTURAL STORYTELLING</p><h3>澳門建築影像誌</h3><p>六篇公開建築故事與官方資料來源，清楚標示現存建築、歷史資料與視覺演繹。盧家大屋有獨立的32秒無聲現代相片圖解；原歷史影片仍待權利與史實審核。從百科、案例及製作教學進入建築影像方案。</p><a class="lp-btn lp-btn--pri" href="{ARCHITECTURE_HUB}">探索六個建築案例</a> <a class="lp-more" href="{ARCHITECTURE_ATLAS}">搜尋澳門建築圖鑑 →</a></div>
       <ol><li><a href="https://cloudpipemo.com/macao">澳門百科 · 查閱城市知識 ↗</a></li><li><a href="#sr-case-title">大三巴牌坊 · 已核實作品成果數據 ↗</a></li><li><a href="{ARCHITECTURE_HUB}lou-kau-mansion/#photo-essay">盧家大屋 · 無聲現代相片圖解 ↗</a></li><li><a href="/tutorials/macao-cartoon-5-steps/">澳門動畫 · 另篇公開製作教學 ↗</a></li><li><a href="#contact">建築影像與三維空間 · 查詢方案 ↗</a></li></ol>
     </div>""")
 
@@ -2287,6 +2288,7 @@ def build(check: bool, portfolio_path: Path = PORTFOLIO_JSON, out_root: Path = R
     llms_entries += [(SITE+x["url"], x["name"]+"（原創概念示範，非客戶成果）") for x in demos]
     architecture = public_architecture_data()
     llms_entries.append((architecture["hubCanonical"], "澳門建築影像誌：六篇原創史料文字與公共來源；盧家大屋另有已核授權無聲相片圖解，原片仍審核"))
+    llms_entries.append((SITE+ARCHITECTURE_ATLAS, "澳門建築圖鑑：完整文化局世遺22個建築文物點及8個廣場，另選錄現代及其他地標；每項附公開來源與核對日，非完整城市建築清冊"))
     llms_entries += [(x["canonical"], x["title"]+"（公開文字與來源）" + ("；獨立32秒無聲現代相片圖解" if x["slug"]=="lou-kau-mansion" else "；原影片未公開")) for x in architecture["articles"]]
 
 
