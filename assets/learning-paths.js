@@ -21,6 +21,51 @@ form.addEventListener('change',clearSuggestion);
 form.addEventListener('reset',clearSuggestion);
 form.addEventListener('submit',e=>{e.preventDefault();const answers=['sr-q1','sr-q2','sr-q3'].map(name=>form.querySelector('input[name="'+name+'"]:checked')?.value);if(answers.some(a=>!a)){clearSuggestion();result.textContent='請先回答全部三題。';return}const [a,b,c]=answers;suggested=a==='yes'&&b==='yes'?(c==='yes'?'professional':'intermediate'):'beginner';const recommendations={beginner:'初級：先建立目標、實作及驗收的基本方法。',intermediate:'中級：你已有基礎，可練習組合技巧與修正。',professional:'專業：可嘗試完整交付與可重現的工作流程。'};result.textContent='建議 '+recommendations[suggested]+' 只是自評建議，不會跳過前置驗收。';apply.disabled=false});
 apply.addEventListener('click',()=>{if(!suggested)return;state.level=suggested;level.value=suggested;persist();refresh();level.focus();});
+// Search is independent of the saved learning plan. Only opening an exercise changes the visible route.
+function installIndexSearch() {
+  const panel=root.querySelector('#sr-index-search'),form=root.querySelector('#sr-index-form'),input=root.querySelector('#sr-index-query'),clear=root.querySelector('#sr-index-clear'),out=root.querySelector('#sr-index-status'),list=root.querySelector('#sr-index-results');
+  if(!panel||!form||!input||!clear||!out||!list)return;
+  const normalise=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\s+/g,' ').trim();
+  const labels={beginner:'初級',intermediate:'中級',professional:'專業'};
+  const records=[
+    ...els.map(e=>({id:e.id,track:e.dataset.track,level:e.dataset.level,title:e.querySelector('h4').textContent,kind:'練習',href:'#'+e.id,body:e.textContent})),
+    ...[...document.querySelectorAll('a.tcard')].map(e=>({id:'',title:e.querySelector('h3').textContent,kind:'教學',href:e.getAttribute('href'),body:e.textContent}))
+  ].map((r,index)=>({...r,index,search:normalise([r.id,r.title,r.track,r.level,labels[r.level],r.kind,r.body,r.href].filter(Boolean).join(' '))}));
+  let composing=false;
+  function openExercise(r,ev) {
+    if(ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+    const target=byId.get(r.id);if(!target)return;
+    ev.preventDefault();state.level='all';level.value='all';chooseTrack(r.track,false);
+    history.pushState(null,'','#'+r.id);
+    target.querySelector('details').open=true;
+    const heading=target.querySelector('h4');heading.tabIndex=-1;
+    target.scrollIntoView({block:'start',behavior:'instant'});
+    heading.focus({preventScroll:true});
+  }
+  function renderSearch() {
+    const q=normalise(input.value);list.replaceChildren();
+    if(!q){out.textContent='輸入關鍵詞或編號，搜尋全部學習方向。';return;}
+    const terms=q.split(' ').filter(Boolean);
+    const rank=r=>normalise(r.id)===q?0:normalise(r.title)===q?1:normalise(r.title).includes(q)?2:3;
+    const matches=records.filter(r=>terms.every(term=>r.search.includes(term))).sort((a,b)=>rank(a)-rank(b)||a.index-b.index);
+    out.textContent=matches.length?'找到 '+matches.length+' 筆（教學及練習分開列出）':'沒有符合的教學或練習。請試試其他關鍵詞。';
+    for(const r of matches){
+      const li=document.createElement('li'),a=document.createElement('a'),small=document.createElement('small');
+      a.href=r.href;a.textContent=r.title;small.textContent=[r.kind,r.id,labels[r.level]].filter(Boolean).join(' · ');
+      a.append(small);li.append(a);list.append(li);
+      if(r.id)a.addEventListener('click',ev=>openExercise(r,ev));
+    }
+  }
+  input.addEventListener('compositionstart',()=>{composing=true;});
+  input.addEventListener('compositionend',()=>{composing=false;renderSearch();});
+  input.addEventListener('input',()=>{if(!composing)renderSearch();});
+  input.addEventListener('search',()=>{if(!composing)renderSearch();});
+  form.addEventListener('submit',ev=>{ev.preventDefault();if(!composing)renderSearch();});
+  clear.addEventListener('click',()=>{input.value='';composing=false;renderSearch();input.focus();});
+  panel.hidden=false;
+  renderSearch();
+}
+installIndexSearch();
 const hash=location.hash.slice(1);let track=hash.startsWith('track-')?hash.slice(6):byId.get(hash)?.dataset.track;if(byId.has(hash))state.level='all';level.value=state.level;chooseTrack(activeTrack.has(track)?track:state.track,false);
 if(byId.has(hash))byId.get(hash).querySelector('details').open=true;
 })();
