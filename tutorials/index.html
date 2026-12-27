@@ -242,6 +242,21 @@
     .sec h2 { color: var(--cat); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
     .sec h2 small { font-size: 0.85rem; font-weight: 400; color: var(--text-light); }
     .sec .more { display: inline-block; margin-top: 14px; font-size: 0.95rem; }
+
+    .sr-index-search[hidden] { display: none; }
+    .sr-index-search { margin: 1rem 0 1.5rem; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); min-width: 0; }
+    .sr-index-search h3 { margin: 0 0 .5rem; }
+    .sr-index-search label { display: block; font-weight: 700; }
+    .sr-index-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; align-items: stretch; }
+    .sr-index-controls input { flex: 1 1 12rem; min-width: 0; width: 100%; min-height: 44px; padding: .5rem .75rem; font: inherit; border: 1px solid var(--text-light); border-radius: .5rem; color: var(--text); background: #fff; }
+    .sr-index-controls button { min-height: 44px; margin: 0; }
+    .sr-index-search :focus-visible { outline: 2px solid var(--cat); outline-offset: 3px; }
+    .sr-index-search output { display: block; color: var(--text-light); font-size: .92rem; }
+    .sr-index-results { list-style: none; margin: .5rem 0 0; padding: 0; }
+    .sr-index-results li { border-top: 1px solid var(--border); }
+    .sr-index-results a { display: grid; padding: .65rem .25rem; min-height: 44px; color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+    .sr-index-results small { font-weight: 400; color: var(--text-light); }
+    @media (max-width: 600px) { .sr-index-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; } }
   </style>
 </head>
 <body>
@@ -285,6 +300,15 @@
   </form>
   <p class="sr-micro">答案不會儲存或發送。可隨時改選下面的難度，之前的練習自查不受影響。</p>
 </details>
+<section id="sr-index-search" class="sr-index-search" role="search" aria-labelledby="sr-index-heading" hidden>
+  <h3 id="sr-index-heading">搜尋教學或練習編號</h3>
+  <form id="sr-index-form">
+    <label for="sr-index-query">關鍵詞或固定編號</label>
+    <div class="sr-index-controls"><input id="sr-index-query" type="search" placeholder="例如：粵語、WebGL、SR-ARCH-L03" autocomplete="off" aria-describedby="sr-index-status"><button type="button" class="sr-path-secondary" id="sr-index-clear">清除</button></div>
+  </form>
+  <output id="sr-index-status" aria-live="polite" aria-atomic="true">輸入關鍵詞或編號，搜尋全部學習方向。</output>
+  <ul id="sr-index-results" class="sr-index-results"></ul>
+</section>
 <h3>你想先做成甚麼？</h3><nav class="sr-role-nav" aria-label="學習方向"><a href="#track-ai" data-role-link="ai">AI 工具與工作流程</a><a href="#track-video" data-role-link="video">創意影像與動態設計</a><a href="#track-web" data-role-link="web">網站與內容設計</a><a href="#track-dev" data-role-link="dev">互動與程式原型</a><a href="#track-architecture" data-role-link="architecture">建築影像實戰｜由白模到網站</a><a href="#track-erp" data-role-link="erp">雲端 POS／ERP 學習路線</a><a href="#track-motion" data-role-link="motion">動態素材實戰｜互動、材質與版本</a><a href="#track-review" data-role-link="review">剪片證據實戰｜來源與時間戳</a><a href="#track-chunk" data-role-link="chunk">可驗證資料更新</a><a href="#track-redub" data-role-link="redub">剪片實戰｜保畫面、重新配音</a><a href="#track-cantonese-voice" data-role-link="cantonese-voice">粵語配音｜詞組、時槽與讀音證據</a><a href="#track-paced-video" data-role-link="paced-video">剪片實戰｜節奏與時間戳</a></nav>
 <div class="sr-progress"><label>難度 <select id="sr-level"><option value="all">全部</option><option value="beginner">初級</option><option value="intermediate">中級</option><option value="professional">專業</option></select></label><output id="sr-path-progress" aria-live="polite">學習自查載入中</output><button type="button" class="sr-path-secondary" id="sr-show-all" hidden>全部方向</button><a id="sr-next" href="#learning-paths" hidden>繼續練習</a></div>
 <noscript><p>你仍可閱讀全部練習及教材；開啟 JavaScript 方可使用篩選及本機自查。</p></noscript>
