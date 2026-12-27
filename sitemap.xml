@@ -685,6 +685,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://smartrealm.vercel.app/templates/visual-style-lab/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <!-- LANDING-END -->
   <!-- PUBLIC-DEMO-SITEMAP-START -->
   <url><loc>https://smartrealm.vercel.app/templates/immersive-bookstore/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
