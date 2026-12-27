@@ -1271,6 +1271,8 @@ PUBLIC_DEMOS_JSON = ROOT / "data" / "public-template-demos.json"
 PUBLIC_DEMO_ROUTES = frozenset({"/templates/immersive-bookstore/", "/templates/editing-effects/"})
 # Only this exact public enquiry destination is authorised here. No parameters or private owner links.
 PUBLIC_ENQUIRY_URL = "https://smartrealm-client-enquiry.cdsj5boy.chatgpt.site/"
+# Demo CTAs use only verified first-party project brief/contact anchors.
+DEMO_BRIEF_ANCHORS = {"immersive-bookstore": "#project-start", "editing-effects": "#contact"}
 
 
 def public_demo_data() -> dict[str, Any]:
@@ -1329,7 +1331,7 @@ def public_architecture_sitemap(data: dict[str, Any]) -> str:
 
 
 def render_public_demo_section(demos: list[dict[str, Any]]) -> str:
-    cards = "\n".join(f'<article class="sr-public-demo"><span class="lp-label">{E(x["kind"])} · 原創概念</span><h3>{E(x["name"])}</h3><p>{E(x["description"])}</p><p class="sr-public-demo-scope">{E(x["scope"])}</p><a class="lp-btn" href="{E(x["url"])}">{E(x["action"])}</a><a class="sr-demo-enquiry" href="{PUBLIC_ENQUIRY_URL}">有興趣用此模板 · 網上查詢 →</a></article>' for x in demos)
+    cards = "\n".join(f'<article class="sr-public-demo"><span class="lp-label">{E(x["kind"])} · 原創概念</span><h3>{E(x["name"])}</h3><p>{E(x["description"])}</p><p class="sr-public-demo-scope">{E(x["scope"])}</p><a class="lp-btn" href="{E(x["url"])}">{E(x["action"])}</a><a class="sr-demo-enquiry" href="/{DEMO_BRIEF_ANCHORS[x["id"]]}">項目需求／電郵草稿 →</a></article>' for x in demos)
     return f"""<section class="lp-section lp-section--flush" aria-labelledby="concept-demos">
   <div class="lp-container">
     {render_chap("原創互動概念示範", "獨立可操作的公開模板。這兩個入口與已審核客戶作品、原有靜態風格卡數量分開。", "concept-demos")}
@@ -2031,7 +2033,7 @@ def render_home_public_demos() -> str:
         anchor = "immersive-business-web" if x["id"] == "immersive-bookstore" else "editing-effects-case"
         rows.append(f"""    <article class="sr-case-path" id="{anchor}">
       <div><p class="sr-kicker">{E(x["kind"])} · 原創概念</p><h3>{E(x["name"])}</h3><p>{E(x["description"])}</p></div>
-      <div><span class="sr-status">可操作公開示範</span><p class="sr-portal-note">{E(x["scope"])}</p><a class="lp-more" href="{E(x["url"])}">{E(x["action"])} →</a><a class="lp-more" href="/templates/#concept-demos">看全部概念模板 →</a><a class="lp-more" href="{PUBLIC_ENQUIRY_URL}">有興趣用此模板 · 網上查詢 →</a></div>
+      <div><span class="sr-status">可操作公開示範</span><p class="sr-portal-note">{E(x["scope"])}</p><a class="lp-more" href="{E(x["url"])}">{E(x["action"])} →</a><a class="lp-more" href="/templates/#concept-demos">看全部概念模板 →</a><a class="lp-more" href="{DEMO_BRIEF_ANCHORS[x["id"]]}">項目需求／電郵草稿 →</a></div>
     </article>""")
     return home_block("public_demos","\n".join(rows))
 
