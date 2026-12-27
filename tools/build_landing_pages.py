@@ -1340,6 +1340,46 @@ def render_public_demo_section(demos: list[dict[str, Any]]) -> str:
 </section>"""
 
 
+# A separate procedural sample lab; never part of the 32 style cards or the 2 concept demos.
+VISUAL_LAB_ROUTE = "/templates/visual-style-lab/"
+VISUAL_LAB_NAME = "電影、漫畫與角色互動示意"
+VISUAL_LAB_DESCRIPTION = "9款原創無聲程序示意：3電影構圖、3漫畫風格、3角色；其中2款沿用既有漫畫編號。與原32款風格卡及2個概念示範分開。"
+VISUAL_LAB_IDS = frozenset({"FILM-A01","FILM-C01","FILM-E01","comic-bw-manga-panels","comic-hk-color-action","COMIC-cc13","CHAR-R01","CHAR-R02","CHAR-R10"})
+
+
+def public_visual_lab() -> dict[str, Any] | None:
+    """No discovery links or index entries until the exact independent lab is released."""
+    folder = ROOT / VISUAL_LAB_ROUTE.strip("/")
+    page = folder / "index.html"
+    if not page.is_file():
+        return None
+    source = page.read_text(encoding="utf-8")
+    assert f'<link rel="canonical" href="{SITE+VISUAL_LAB_ROUTE}">' in source
+    if '<meta name="robots" content="noindex,follow">' in source:
+        return None
+    assert '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">' in source
+    assert "noindex" not in source.lower()
+    ids = re.findall(r'data-id="([^"]+)"', source)
+    assert len(ids) == len(VISUAL_LAB_IDS) and set(ids) == VISUAL_LAB_IDS
+    assert all((folder / n).is_file() for n in ("visual.mjs","app.mjs","style.css"))
+    return {"url": VISUAL_LAB_ROUTE, "name": VISUAL_LAB_NAME, "description": VISUAL_LAB_DESCRIPTION, "updated": "2026-12-27"}
+
+
+def render_visual_lab_section(lab: dict[str, Any]) -> str:
+    return f"""<section class="lp-section lp-section--flush" aria-labelledby="visual-style-samples">
+  <div class="lp-container">
+    {render_chap("9款原創互動示意", lab["description"], "visual-style-samples")}
+    <p>可試玩拖曳、滑桿及取景，複製當前參數與核心方法。原創 Canvas 2D 概念示意；不是電影片段、客戶作品或第三方角色。</p>
+    <a class="lp-btn lp-btn--pri" href="{E(lab["url"])}">探索電影、漫畫與角色示意 →</a>
+  </div>
+</section>"""
+
+
+def visual_lab_schema(lab: dict[str, Any]) -> dict[str, Any]:
+    return {"@type": "WebPage", "@id": SITE+lab["url"]+"#webpage", "name": lab["name"],
+            "url": SITE+lab["url"], "description": lab["description"]}
+
+
 def public_demo_schema(demos: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [{"@type":"WebPage","@id":SITE+x["url"]+"#webpage","name":x["name"],"url":SITE+x["url"],"description":x["description"]+" "+x["scope"]} for x in demos]
 
@@ -1787,10 +1827,14 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
     mail_general = E(mailto(contact, contact["subject_general"]))
     items: list[dict[str, Any]] = tf["items"]
     demos = public_demo_data()["demos"]
+    visual_lab = public_visual_lab()
+    visual_section = "\n\n" + render_visual_lab_section(visual_lab) if visual_lab else ""
     counts = {k: sum(i["kind"] == k for i in items) for k in TEMPLATE_KINDS}
     jumps = "".join(f'<li class="lp-files"><a href="#{k}">{E(v["label"])}</a></li>'
                     for k, v in TEMPLATE_KINDS.items() if counts[k])
     jumps += '<li class="lp-files"><a href="#concept-demos">原創互動概念示範</a></li>'
+    if visual_lab:
+        jumps += '<li class="lp-files"><a href="#visual-style-samples">9款原創互動示意</a></li>'
 
     sections: list[str] = []
     for k, spec in TEMPLATE_KINDS.items():
@@ -1845,7 +1889,7 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
   </div>
 </section>
 
-{render_public_demo_section(demos)}
+{render_public_demo_section(demos)}{visual_section}
 
 {(chr(10) + chr(10)).join(sections)}
 
@@ -1872,7 +1916,7 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
             "description": TEMPLATES_DESCRIPTION,
             "inLanguage": "zh-Hant",
             "isPartOf": {"@type": "WebSite", "name": "靈動智境人工智能 SMART REALM AI", "url": f"{SITE}/"},
-            "hasPart": public_demo_schema(demos),
+            "hasPart": public_demo_schema(demos) + ([visual_lab_schema(visual_lab)] if visual_lab else []),
             "mainEntity": {
                 "@type": "ItemList",
                 "numberOfItems": len(items),
@@ -1883,7 +1927,7 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
         breadcrumb_ld([("首頁", f"{SITE}/"), ("模版庫", url)]),
     ]
     meta = {"title": TEMPLATES_TITLE, "description": TEMPLATES_DESCRIPTION, "canonical": url}
-    if not items and not demos:
+    if not items and not demos and not visual_lab:
         meta["robots"] = "noindex, follow"
     return page_document(meta, body, graph)
 
@@ -2288,6 +2332,10 @@ def build(check: bool, portfolio_path: Path = PORTFOLIO_JSON, out_root: Path = R
     if tf["items"] or demos:
         sm_entries.append((f"{SITE}/templates/", max(tf["updated"] or "", demo_data["updated"]), "0.6"))
     llms_entries += [(SITE+x["url"], x["name"]+"（原創概念示範，非客戶成果）") for x in demos]
+    visual_lab = public_visual_lab()
+    if visual_lab:
+        sm_entries.append((SITE+visual_lab["url"], visual_lab["updated"], "0.6"))
+        llms_entries.append((SITE+visual_lab["url"], visual_lab["name"]+"："+visual_lab["description"]))
     architecture = public_architecture_data()
     llms_entries.append((architecture["hubCanonical"], "澳門建築影像誌：六篇原創史料文字與公共來源；盧家大屋另有已核授權無聲相片圖解，原片仍審核"))
     llms_entries.append((SITE+ARCHITECTURE_ATLAS, "澳門建築圖鑑：完整文化局世遺22個建築文物點及8個廣場，另選錄現代及其他地標；每項附公開來源與核對日，非完整城市建築清冊"))
