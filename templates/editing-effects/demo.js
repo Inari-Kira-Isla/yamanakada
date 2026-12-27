@@ -41,6 +41,17 @@ for(const d of CATALOG){
  copy.addEventListener('click',async()=>{const t=recipe(d,param.value);selection.replaceChildren();const label=elem('label',{},d.id+' '+d.title+'｜可手動複製以下方法');const out=elem('textarea',{readOnly:true,value:t});label.append(out);selection.append(label);out.select();try{await navigator.clipboard.writeText(t);label.firstChild.textContent=d.id+' 已複製；可核對以下方法。'}catch(e){label.firstChild.textContent=d.id+' 未能自動複製，請選取文字手動複製。'}});
  render(it)
 }
-function filter(){const q=search.value.trim().toLowerCase(),g=group.value,l=level.value;let n=0;for(const it of devices.values()){const match=(g==='all'||it.data.group===g)&&(l==='all'||it.data.level===l)&&(!q||[it.data.id,it.data.title,it.data.tech,it.data.use].join(' ').toLowerCase().includes(q));it.card.hidden=!match;if(match){n++;render(it)}else it.playing=false}count.textContent=n+' 張可選模板／共 '+CATALOG.length+' 張';empty.hidden=!!n}
-for(const [e,k] of [[search,'input'],[group,'change'],[level,'change']])e.addEventListener(k,filter);filter();window.addEventListener('resize',()=>devices.forEach(it=>{if(!it.card.hidden)render(it)}));let previous=0;function tick(now){const delta=previous?Math.min(.1,(now-previous)/1000):0;previous=now;if(!document.hidden)devices.forEach(it=>{if(it.playing&&it.visible&&!it.card.hidden){it.time+=delta;if(it.time>=D){it.time=D;it.playing=false}render(it)}});requestAnimationFrame(tick)}requestAnimationFrame(tick)
+// Search state stays independent from authored preview time, parameters and copied recipe.
+const normalizeQuery=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\s+/g,' ').trim();
+const exactId=term=>/^ed[0-9]{3}$/.test(term);
+const clearSearch=document.querySelector('#clear-search');
+let composing=false;
+function filter(){const q=normalizeQuery(search.value),terms=q.split(' ').filter(Boolean),g=group.value,l=level.value;let n=0;for(const it of devices.values()){const data=it.data,fields=normalizeQuery([data.id,data.title,data.tech,data.use,data.recipe,data.group,data.level].join(' '));const textMatch=terms.every(term=>exactId(term)?term===normalizeQuery(data.id):fields.includes(term));const match=(g==='all'||data.group===g)&&(l==='all'||data.level===l)&&textMatch;it.card.hidden=!match;if(match){n++;render(it)}else it.playing=false}count.textContent=n+' 張可選模板／共 '+CATALOG.length+' 張'+(q?' · 已套用搜尋':'');empty.hidden=!!n;if(clearSearch)clearSearch.disabled=search.value.length===0}
+search.addEventListener('compositionstart',()=>{composing=true});
+search.addEventListener('compositionend',()=>{composing=false;filter()});
+search.addEventListener('input',()=>{if(!composing)filter()});
+search.addEventListener('search',()=>{if(!composing)filter()});
+for(const e of [group,level])e.addEventListener('change',()=>{if(!composing)filter()});
+if(clearSearch){clearSearch.hidden=false;clearSearch.addEventListener('click',()=>{search.value='';composing=false;filter();search.focus()})}
+filter();window.addEventListener('resize',()=>devices.forEach(it=>{if(!it.card.hidden)render(it)}));let previous=0;function tick(now){const delta=previous?Math.min(.1,(now-previous)/1000):0;previous=now;if(!document.hidden)devices.forEach(it=>{if(it.playing&&it.visible&&!it.card.hidden){it.time+=delta;if(it.time>=D){it.time=D;it.playing=false}render(it)}});requestAnimationFrame(tick)}requestAnimationFrame(tick)
 })();
