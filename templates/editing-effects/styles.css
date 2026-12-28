@@ -2,3 +2,6 @@
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){.cards{grid-template-columns:minmax(0,1fr)}.card-body{padding:13px}.filters{display:grid;grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 [hidden]{display:none!important}.buttons.static{grid-template-columns:minmax(0,1fr)}
+
+/* Image-backed previews retain the exact time/parameter controls. */
+.buttons{flex-wrap:wrap}.buttons button{flex:1 1 92px;min-height:44px}.preview-status{white-space:normal}canvas{display:block;width:100%;height:auto}#selection textarea{min-height:120px}
