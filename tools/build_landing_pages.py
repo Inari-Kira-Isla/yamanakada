@@ -1810,6 +1810,13 @@ def render_template_card(it: dict[str, Any], contact: dict[str, Any]) -> str:
             f'<a class="lp-btn lp-btn--sm" href="{href}">用呢款查詢</a></div></li>')
 
 
+def render_story_gallery(counts, demos, visual_lab):
+    # These are navigation shortcuts, not additional inventory records.
+    if not visual_lab or len(demos) < 2 or not all(counts.get(k) for k in ("site", "comic", "video")):
+        return ""
+    return "<section class=\"lp-section lp-section--flush\" aria-label=\"按類型探索模板\">\n  <div class=\"lp-container\">\n    <p class=\"sr-story-heading\"><strong>選一類開始試玩</strong> · 圖像示例、互動與靜態分類清楚標示</p>\n    <div class=\"sr-story-grid\">\n      <a class=\"sr-story-card\" href=\"/templates/editing-effects/\"><img src=\"/assets/templates/comic-hk-color-action.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"640\" height=\"320\"><span><strong>剪片動態</strong><small>12款｜10動態＋2靜態 →</small></span></a>\n      <a class=\"sr-story-card\" href=\"/templates/visual-style-lab/?id=comic-bw-manga-panels\"><img src=\"/assets/templates/comic-bw-manga-panels.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"640\" height=\"320\"><span><strong>漫畫互動</strong><small>3款互動，2款沿用舊編號 →</small></span></a>\n      <a class=\"sr-story-card\" href=\"#comic\"><img src=\"/assets/templates/comic-shoujo-sparkle.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"640\" height=\"320\"><span><strong>漫畫風格圖</strong><small>原有3張靜態風格圖 →</small></span></a>\n      <a class=\"sr-story-card\" href=\"/templates/visual-style-lab/?id=FILM-A01\"><span><strong>電影構圖</strong><small>3款程序示意；新原創電影圖候審 →</small></span></a>\n      <a class=\"sr-story-card\" href=\"/templates/visual-style-lab/?id=CHAR-R01\"><span><strong>角色構圖</strong><small>3款程序示意；新角色圖候審 →</small></span></a>\n      <a class=\"sr-story-card\" href=\"#site\"><span><strong>網站版式</strong><small>原有網站設計風格圖 →</small></span></a>\n      <a class=\"sr-story-card\" href=\"#video\"><span><strong>短片設計規則</strong><small>原有文字規則，非播放預覽 →</small></span></a>\n      <a class=\"sr-story-card\" href=\"/templates/immersive-bookstore/\"><span><strong>沉浸式書店</strong><small>原創互動概念示範 →</small></span></a>\n    </div>\n  </div>\n</section>"
+
+
 def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[str, Any]) -> str:
     """模版庫 /templates/：三類分區（#site、#comic、#video）；0 款＝整理中（noindex）。
 
@@ -1888,6 +1895,8 @@ def render_templates_index(tf: dict[str, Any], data: dict[str, Any], nav: dict[s
     </div>
   </div>
 </section>
+
+{render_story_gallery(counts, demos, visual_lab)}
 
 {render_public_demo_section(demos)}{visual_section}
 
